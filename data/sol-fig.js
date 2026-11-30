@@ -32,5 +32,5 @@ function draw(it){const k=it[0];
  if(k==='W'){const[,cx,cy,r,d1,d2,o,lb]=it,p=d=>[f(cx+r*Math.sin(d*Math.PI/180)),f(cy-r*Math.cos(d*Math.PI/180))],a=p(d1),b=p(d2),m=(d1+d2)/2,lx=f(cx+r*0.62*Math.sin(m*Math.PI/180)),ly=f(cy-r*0.62*Math.cos(m*Math.PI/180));
   return '<path d="M'+cx+' '+cy+' L'+a[0]+' '+a[1]+' A'+r+' '+r+' 0 '+(d2-d1>180?1:0)+' 1 '+b[0]+' '+b[1]+' Z" fill="currentColor" fill-opacity="'+o+'" stroke="currentColor" stroke-width="1.5"/>'+(lb?'<text x="'+lx+'" y="'+(ly+4)+'" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" font-family="Mukta,sans-serif" style="paint-order:stroke;stroke:var(--card,#fff);stroke-width:3px">'+lb+'</text>':'')}
  return ''}
-window.FIG=(w,h,items)=>'<svg viewBox="0 0 '+w+' '+h+'" width="'+w+'" xmlns="http://www.w3.org/2000/svg" role="img">'+items.map(draw).join('')+'</svg>';
+window.FIG=(w,h,items)=>'<svg viewBox="-10 -10 '+(w+20)+' '+(h+20)+'" width="'+(w+20)+'" xmlns="http://www.w3.org/2000/svg" role="img">'+items.map(draw).join('')+'</svg>';
 })();
