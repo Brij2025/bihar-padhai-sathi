@@ -179,6 +179,18 @@ footer{color:var(--mut);font-size:14px;border-top:2px solid var(--line)}
 <script src="data/gk-15.js"></script>
 <script src="data/gk-16.js"></script>
 <script src="data/gk-17.js"></script>
+<script src="data/ca-view.js"></script>
+<script src="data/ca-2026-01.js"></script>
+<script src="data/ca-2026-02.js"></script>
+<script src="data/ca-2026-03.js"></script>
+<script src="data/ca-2026-04.js"></script>
+<script src="data/ca-2026-05.js"></script>
+<script src="data/ca-2026-06.js"></script>
+<script src="data/ca-2026-07.js"></script>
+<script src="data/ca-2026-08.js"></script>
+<script src="data/ca-2026-09.js"></script>
+<script src="data/ca-2026-10.js"></script>
+<script src="data/ca-2026-11.js"></script>
 <script>
 {
 const K=['#c0261c','#1d7a46','#1f4fa8','#7a2a8c','#d9580f'];
@@ -201,7 +213,7 @@ const UI={home:['होम','Home'],ca:['करेंट अफेयर्स',
  right:['सही जवाब!','Correct!'],wrong:['गलत। सही जवाब:','Wrong. Correct answer:'],
  soonTxt:['इस कक्षा/विषय के अध्याय जल्द जोड़े जाएँगे। तब तक नीचे दी गई किताब पढ़ें।','Chapters for this will be added soon. Till then, read the book below.'],
  langNote:['NCERT किताब के सभी पाठ यहाँ हैं। बिहार बोर्ड की किताब (गोधूलि, Panorama, पीयूषम्) के पाठ अलग "BSEB" विषय में और व्याकरण अलग विषय में है। "जल्द" वाले पाठ जल्द जुड़ेंगे।','All NCERT lessons are here. Bihar Board book lessons (Godhuli, Panorama, Piyusham) are in the separate "BSEB" subject, and grammar is its own subject. Lessons marked "Coming soon" will be added soon.'],
- caLead:['करेंट अफेयर्स','Current Affairs'],caSub:['बिहार स्पेशल, भारत और दुनिया। रोज़, हफ्ते और महीने की खबरें + क्विज़।','Bihar special, India and the world. Daily, weekly and monthly news + quiz.'],
+ caLead:['करेंट अफेयर्स','Current Affairs'],caSub:['तारीख़ के हिसाब से ख़बरें: बिहार की हर बड़ी ख़बर, राजव्यवस्था, चुनाव, योजनाएँ, रक्षा, खेल, पुरस्कार... महीने की क्विज़ के साथ।','News by date: every big Bihar story, polity, elections, schemes, defence, sports, awards... with a monthly quiz.'],
  bihar:['बिहार स्पेशल','Bihar Special'],india:['भारत','India'],world:['अंतरराष्ट्रीय','International'],
  caNote:['अभी यहाँ नमूने के तौर पर ज़रूरी GK तथ्य हैं। असली रोज़ की खबरें बाद में यहीं जोड़ी जाएँगी।','These are sample GK facts for now. Real daily news will be added here later.'],
  caQuiz:['GK क्विज़','GK Quiz'],caBtn:['करेंट अफेयर्स पढ़ें','Read current affairs'],
@@ -256,17 +268,6 @@ const C10={
  sanskritb:[['मङ्गलम्','Mangalam'],['पाटलिपुत्रवैभवम्','Pataliputra Vaibhavam'],['अलसकथा','Alas Katha'],['संस्कृतसाहित्ये लेखिकाः','Women Writers in Sanskrit Literature'],['भारतमहिमा','Bharat Mahima'],['भारतीयसंस्काराः','Indian Sanskars'],['नीतिश्लोकाः','Niti Shlokas'],['कर्मवीरकथा','Karmaveer Katha'],['स्वामी दयानन्दः','Swami Dayanand'],['मन्दाकिनीवर्णनम्','Mandakini Varnanam'],['व्याघ्रपथिककथा','Vyaghra Pathik Katha'],['कर्णस्य दानवीरता','Karna\'s Generosity'],['विश्वशान्तिः','World Peace'],['शास्त्रकाराः','Shastrakaras']]
 };
 const FULL=window.CH;
-
-// Current affairs: sample static GK until real news entries are added.
-const CA={
- bihar:{facts:[['बिहार की राजधानी पटना है (पुराना नाम पाटलिपुत्र)।','Patna is the capital of Bihar (old name Pataliputra).'],['बिहार दिवस 22 मार्च को मनाया जाता है; 1912 में बिहार बंगाल से अलग हुआ।','Bihar Diwas is on 22 March; Bihar separated from Bengal in 1912.'],['नालंदा महाविहार के खंडहर 2016 में UNESCO विश्व धरोहर बने।','Nalanda Mahavihara ruins became a UNESCO World Heritage Site in 2016.'],['बोधगया का महाबोधि मंदिर 2002 में UNESCO विश्व धरोहर बना।','Mahabodhi Temple, Bodh Gaya became a UNESCO World Heritage Site in 2002.'],['मधुबनी (मिथिला) चित्रकला बिहार के मिथिला क्षेत्र की प्रसिद्ध लोक कला है।','Madhubani (Mithila) painting is a famous folk art of the Mithila region of Bihar.']],
-  quiz:[Q(['बिहार दिवस कब मनाया जाता है?','When is Bihar Diwas celebrated?'],[['22 मार्च','15 अगस्त','26 जनवरी','2 अक्टूबर'],['22 March','15 August','26 January','2 October']],0,['1912 में इसी दिन बिहार बंगाल प्रेसिडेंसी से अलग हुआ था।','On this day in 1912, Bihar was separated from the Bengal Presidency.']),
-   Q(['महाबोधि मंदिर कहाँ है?','Where is the Mahabodhi Temple?'],[['राजगीर','वैशाली','बोधगया','पटना'],['Rajgir','Vaishali','Bodh Gaya','Patna']],2,['बोधगया (गया ज़िला) में, जहाँ बुद्ध को ज्ञान मिला।','In Bodh Gaya (Gaya district), where Buddha attained enlightenment.'])]},
- india:{facts:[['भारत का संविधान 26 जनवरी 1950 को लागू हुआ।','The Constitution of India came into force on 26 January 1950.'],['चंद्रयान-3 ने 23 अगस्त 2023 को चाँद के दक्षिणी ध्रुव के पास लैंडिंग की; यह दिन राष्ट्रीय अंतरिक्ष दिवस है।','Chandrayaan-3 landed near the Moon\'s south pole on 23 August 2023; that day is National Space Day.'],['ISRO का मुख्यालय बेंगलुरु में है।','ISRO\'s headquarters is in Bengaluru.'],['भारत का राष्ट्रीय पशु बाघ है।','India\'s national animal is the tiger.']],
-  quiz:[Q(['भारत का संविधान कब लागू हुआ?','When did India\'s Constitution come into force?'],[['15 अगस्त 1947','26 नवंबर 1949','26 जनवरी 1950','2 अक्टूबर 1950'],['15 August 1947','26 November 1949','26 January 1950','2 October 1950']],2,['26 नवंबर 1949 को अपनाया गया, 26 जनवरी 1950 को लागू हुआ।','Adopted on 26 November 1949, came into force on 26 January 1950.'])]},
- world:{facts:[['संयुक्त राष्ट्र (UN) 1945 में बना; मुख्यालय न्यूयॉर्क में है।','The United Nations (UN) was formed in 1945; HQ is in New York.'],['विश्व स्वास्थ्य संगठन (WHO) का मुख्यालय जिनेवा में है।','The World Health Organization (WHO) is headquartered in Geneva.'],['G20 शिखर सम्मेलन 2023 नई दिल्ली में हुआ था।','The 2023 G20 Summit was held in New Delhi.']],
-  quiz:[Q(['WHO का मुख्यालय कहाँ है?','Where is the WHO headquarters?'],[['न्यूयॉर्क','पेरिस','जिनेवा','लंदन'],['New York','Paris','Geneva','London']],2,['WHO स्विट्ज़रलैंड के जिनेवा शहर में है।','WHO is in Geneva, Switzerland.'])]}
-};
 
 const app=document.getElementById('app');
 const crumb=a=>'<div class="crumb">'+a.map(x=>x[1]?'<a href="#'+x[1]+'">'+x[0]+'</a>':x[0]).join(' › ')+'</div>';
@@ -368,12 +369,8 @@ function chap(c,id,n){const s=subjOf(c).find(x=>x.id===id);const f=FULL[c+'-'+id
  app.innerHTML='<section class="band"><div class="wrap">'+crumb([[t(UI.home),'home'],[t(UI.cls)+' '+c,'c'+c],[t(s.n),'c'+c+'-'+id],[t(UI.chapters)+' '+n]])+'<h1 class="lead" style="max-width:22ch">'+n+'. '+t(ch)+'</h1><div class="two"><div><div class="box"><h2>'+t(UI.notes)+'</h2><ul>'+f.notes.map(x=>'<li>'+t(x)+'</li>').join('')+'</ul>'+(f.ex?'<h2 style="margin-top:16px">'+t(UI.examples)+'</h2><ul class="exl">'+f.ex.map(x=>'<li>'+t(x)+'</li>').join('')+'</ul>':'')+(f.terms?'<h2 style="margin-top:16px">'+t(UI.terms)+'</h2><ul class="terms">'+f.terms.map(x=>{const v=t(x),i=v.indexOf(':');return '<li>'+(i>0?'<b>'+v.slice(0,i)+'</b>'+v.slice(i):v)+'</li>'}).join('')+'</ul>':'')+'<div class="exp"><b>'+t(UI.remember)+':</b> '+t(f.key)+'</div></div>'+vid+books(s,c,n)+(window.SOL&&SOL[c+'-'+id+'-'+n]?'<div class="books"><a class="btn" style="background:var(--grn)" href="#c'+c+'-'+id+'-'+n+'-sol">✍️ '+t(['NCERT प्रश्नावली के हल (स्टेप बाय स्टेप)','NCERT Exercise Solutions (step by step)'])+'</a></div>':'')+'</div><div class="box quiz" id="qz"></div></div></div></section>';
  quizBox(f.quiz,document.getElementById('qz'))}
 
-let caTab='bihar';
-function ca(){const d=CA[caTab];app.innerHTML='<section class="band"><div class="wrap">'+crumb([[t(UI.home),'home'],[t(UI.ca)]])+'<h1 class="lead">'+t(UI.caLead)+'</h1><p class="sub">'+t(UI.caSub)+'</p><div class="tabs">'+['bihar','india','world'].map(k=>'<button data-t="'+k+'" aria-pressed="'+(k===caTab)+'">'+t(UI[k])+'</button>').join('')+'</div><div class="two"><div class="box"><h2>'+t(UI[caTab])+'</h2><ul class="facts">'+d.facts.map(x=>'<li>'+t(x)+'</li>').join('')+'</ul><p class="note">'+t(UI.caNote)+'</p></div><div class="box quiz" id="qz"></div></div></div></section>';
- app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{caTab=b.dataset.t;ca()});quizBox(d.quiz,document.getElementById('qz'))}
-
 function route(){const h=location.hash.slice(1);let m;
- if(h==='current-affairs')ca();
+ if(h==='current-affairs'||/^ca-\d/.test(h))window.CAVIEW(h,{t,quizBox,crumb,app,UI});
  else if(h==='gk'||h.startsWith('gk-'))window.GKVIEW(h,{t,quizBox,crumb,app,UI});
  else if((m=h.match(/^c(\d+)-(\w+)-(\d+)-sol$/))&&window.SOLVIEW)window.SOLVIEW(+m[1],m[2],+m[3],{t,crumb,app,UI,s:subjOf(+m[1]).find(x=>x.id===m[2])});
  else if(m=h.match(/^c(\d+)-(\w+)-(\d+)$/))chap(+m[1],m[2],+m[3]);

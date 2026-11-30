@@ -7,7 +7,7 @@ Free padhai website for Bihar students, class 6 to 10. Hamesha free rahegi (free
 - **Books:** NCERT aur BSEB (Bihar Board) ki official site ka link. PDF khud host nahi karenge.
 - **Har chapter me:** simple Hindi notes (English toggle ke saath), "Yaad rakhein" point, YouTube video (chhota, simple Hindi), MCQ test with explanation.
 - **Tests:** chapter MCQ, PYQ (pichhle saal ke prashn), model papers.
-- **Current Affairs:** Bihar Special, India, International — daily / weekly / monthly + quiz.
+- **Current Affairs:** date-wise news (data/ca-2026-MM.js, renderer data/ca-view.js): 16 categories, month + category filter, monthly compilation + quiz. Add news with CAM(month,[ [day,cats,hiHead,enHead,hiText,enText] ],[Q...]); bump CA_UPDATED.
 - **Language:** Hindi + English toggle. Mobile-first.
 - **Hosting:** free (GitHub Pages / Netlify / Vercel). Koi server ya database nahi chahiye abhi.
 
@@ -22,7 +22,7 @@ Free padhai website for Bihar students, class 6 to 10. Hamesha free rahegi (free
 - [ ] Real YouTube video IDs per chapter (`yt:'ID'`)
 - [ ] PYQ section (BSEB matric pichhle saal)
 - [ ] Model papers
-- [ ] Current Affairs: asli daily/weekly/monthly entries
+- [x] Current Affairs: Jan–Nov 2026 date-wise (256 news, 84 Bihar); keep adding new months
 
 ## Code kaise bana hai
 - `index.html` — poora app (design + pages). Koi build step nahi.
