@@ -135,7 +135,7 @@ const UI={home:['होम','Home'],ca:['करेंट अफेयर्स',
  lead:['अपनी कक्षा चुनें','Choose your class'],
  sub:['बिहार के कक्षा 6 से 10 के छात्रों के लिए — सरल नोट्स, वीडियो, और हर अध्याय का टेस्ट। बिल्कुल मुफ़्त।','For Bihar students of class 6 to 10: simple notes, videos and a test for every chapter. Completely free.'],
  cls:['कक्षा','Class'],subjects:['विषय','subjects'],chapters:['अध्याय','chapters'],
- ncert:['NCERT किताब पढ़ें','Read NCERT book'],bseb:['BSEB (बिहार बोर्ड) साइट','BSEB (Bihar Board) site'],
+ ncert:['NCERT किताब पढ़ें','Read NCERT book'],ncertCh:['यह पाठ NCERT किताब में पढ़ें','Read this chapter in the NCERT book'],bseb:['BSEB (बिहार बोर्ड) साइट','BSEB (Bihar Board) site'],
  ready:['नोट्स + टेस्ट','Notes + Test'],soon:['जल्द आ रहा है','Coming soon'],
  notes:['आसान नोट्स','Simple notes'],examples:['उदाहरण से समझें','Understand with examples'],remember:['याद रखें','Remember'],terms:['ज़रूरी शब्द और परिभाषाएँ','Key terms and definitions'],
  video:['वीडियो देखें (YouTube)','Watch video (YouTube)'],test:['अध्याय टेस्ट','Chapter test'],
@@ -226,7 +226,28 @@ function home(){app.innerHTML='<section class="band"><div class="wrap"><h1 class
 
 function cls(c){const S=subjOf(c);app.innerHTML='<section class="band"><div class="wrap">'+crumb([[t(UI.home),'home'],[t(UI.cls)+' '+c]])+'<h1 class="lead">'+t(UI.cls)+' '+c+'</h1><p class="sub">'+S.length+' '+t(UI.subjects)+'</p><div class="grid">'+S.map((s,i)=>'<a class="tile" style="--c:'+K[i%5]+'" href="#c'+c+'-'+s.id+'"><h3>'+t(s.n)+'</h3><p>'+(s.ch?s.ch.length+' '+t(UI.chapters):t(UI.soon))+'</p></a>').join('')+'</div></div></section>'}
 
-function books(s,c){return '<div class="books"><a class="btn" href="'+NCERT+'">📘 '+t(UI.ncert)+'</a><a class="btn alt" href="'+BSEB+'">'+t(UI.bseb)+'</a></div>'}
+// Direct links to the official NCERT e-book reader (ncert.nic.in/textbook.php?<code>=<chapter>-<total>).
+// Each book: [Hindi-medium code, English-medium code, total chapters, name, first site chapter, last site chapter].
+const NB={10:{
+ science:[['jhsc1','jesc1',13,['विज्ञान','Science'],1,13]],
+ maths:[['jhmh1','jemh1',14,['गणित','Mathematics'],1,14]],
+ sst:[['jhss3','jess3',5,['इतिहास: भारत और समकालीन विश्व-2','History: India and the Contemporary World II'],1,5],['jhss1','jess1',7,['भूगोल: समकालीन भारत-2','Geography: Contemporary India II'],6,12],['jhss4','jess4',5,['लोकतांत्रिक राजनीति-2','Democratic Politics II'],13,17],['jhss2','jess2',5,['आर्थिक विकास की समझ','Understanding Economic Development'],18,22]],
+ hindi:[['jhks1','jhks1',12,['क्षितिज-2','Kshitij II'],1,12],['jhkr1','jhkr1',3,['कृतिका-2','Kritika II'],13,15]],
+ english:[['jeff1','jeff1',9,['First Flight','First Flight'],1,9],['jefp1','jefp1',9,['Footprints without Feet','Footprints without Feet'],20,28]],
+ sanskrit:[['jhsk1','jhsk1',12,['शेमुषी-2','Shemushi II'],1,12]]}};
+// First Flight poems sit inside the prose units of the book.
+const POEM={10:1,11:1,12:2,13:3,14:3,15:4,16:4,17:5,18:6,19:7};
+const SSTB={1:1,4:2,5:4,7:3,8:5,9:6,11:8,12:7,13:10,15:9,16:11,17:12,29:13,30:14,31:16,32:17,34:18,36:20,38:19,39:21,40:22};
+const nurl=(b,n)=>NCERT+'?'+b[L?1:0]+'='+n+'-'+b[2];
+function bookFor(c,id,n){if(c==10&&id==='sstb'){if(!SSTB[n])return null;id='sst';n=SSTB[n]}
+ const bs=(NB[c]||{})[id];if(!bs)return null;if(id==='english'&&POEM[n])return [bs[0],POEM[n]];
+ const b=bs.find(b=>n>=b[4]&&n<=b[5]);return b?[b,n-b[4]+1]:null}
+function books(s,c,n){const a=u=>'<a class="btn" target="_blank" rel="noopener" href="'+u+'">📘 ';let h;
+ const hit=n&&bookFor(c,s.id,n);
+ if(hit)h=a(nurl(hit[0],hit[1]))+t(UI.ncertCh)+' ('+t(hit[0][3])+', '+t(UI.chapters)+' '+hit[1]+')</a>';
+ else if(!n&&(NB[c]||{})[s.id])h=NB[c][s.id].map(b=>a(nurl(b,1))+t(b[3])+'</a>').join('');
+ else h=a(NCERT)+t(UI.ncert)+'</a>';
+ return '<div class="books">'+h+'<a class="btn alt" target="_blank" rel="noopener" href="'+BSEB+'">'+t(UI.bseb)+'</a></div>'}
 
 function subj(c,id){const s=subjOf(c).find(x=>x.id===id);if(!s)return home();
  let body;if(s.ch){body='<ul class="chs">'+s.ch.map((ch,i)=>{const f=FULL[c+'-'+id+'-'+(i+1)];return '<li>'+(f?'<a href="#c'+c+'-'+id+'-'+(i+1)+'">':'<div>')+'<span class="n">'+(i+1)+'</span><span>'+t(ch)+'</span><span class="tag'+(f?'':' soon')+'">'+(f?t(UI.ready):t(UI.soon))+'</span>'+(f?'</a>':'</div>')+'</li>'}).join('')+'</ul>'}
@@ -243,7 +264,7 @@ function quizBox(qs,el){let i=0,sc=0;
 
 function chap(c,id,n){const s=subjOf(c).find(x=>x.id===id);const f=FULL[c+'-'+id+'-'+n];if(!s||!f)return subj(c,id);const ch=s.ch[n-1];const vq=f.v||('Class '+c+' '+ch[1].replace(/^[^:]+: /,'')+' Hindi');
  const vid=f.yt?'<div class="vid" style="display:block"><iframe src="https://www.youtube-nocookie.com/embed/'+f.yt+'" allowfullscreen title="video"></iframe></div>':'<a class="vid" href="'+yt(vq)+'"><i>▶</i><span><b>'+t(UI.video)+'</b><br><span class="small" style="color:#d8c9bf">'+vq+'</span></span></a>';
- app.innerHTML='<section class="band"><div class="wrap">'+crumb([[t(UI.home),'home'],[t(UI.cls)+' '+c,'c'+c],[t(s.n),'c'+c+'-'+id],[t(UI.chapters)+' '+n]])+'<h1 class="lead" style="max-width:22ch">'+n+'. '+t(ch)+'</h1><div class="two"><div><div class="box"><h2>'+t(UI.notes)+'</h2><ul>'+f.notes.map(x=>'<li>'+t(x)+'</li>').join('')+'</ul>'+(f.ex?'<h2 style="margin-top:16px">'+t(UI.examples)+'</h2><ul class="exl">'+f.ex.map(x=>'<li>'+t(x)+'</li>').join('')+'</ul>':'')+(f.terms?'<h2 style="margin-top:16px">'+t(UI.terms)+'</h2><ul class="terms">'+f.terms.map(x=>{const v=t(x),i=v.indexOf(':');return '<li>'+(i>0?'<b>'+v.slice(0,i)+'</b>'+v.slice(i):v)+'</li>'}).join('')+'</ul>':'')+'<div class="exp"><b>'+t(UI.remember)+':</b> '+t(f.key)+'</div></div>'+vid+books(s,c)+'</div><div class="box quiz" id="qz"></div></div></div></section>';
+ app.innerHTML='<section class="band"><div class="wrap">'+crumb([[t(UI.home),'home'],[t(UI.cls)+' '+c,'c'+c],[t(s.n),'c'+c+'-'+id],[t(UI.chapters)+' '+n]])+'<h1 class="lead" style="max-width:22ch">'+n+'. '+t(ch)+'</h1><div class="two"><div><div class="box"><h2>'+t(UI.notes)+'</h2><ul>'+f.notes.map(x=>'<li>'+t(x)+'</li>').join('')+'</ul>'+(f.ex?'<h2 style="margin-top:16px">'+t(UI.examples)+'</h2><ul class="exl">'+f.ex.map(x=>'<li>'+t(x)+'</li>').join('')+'</ul>':'')+(f.terms?'<h2 style="margin-top:16px">'+t(UI.terms)+'</h2><ul class="terms">'+f.terms.map(x=>{const v=t(x),i=v.indexOf(':');return '<li>'+(i>0?'<b>'+v.slice(0,i)+'</b>'+v.slice(i):v)+'</li>'}).join('')+'</ul>':'')+'<div class="exp"><b>'+t(UI.remember)+':</b> '+t(f.key)+'</div></div>'+vid+books(s,c,n)+'</div><div class="box quiz" id="qz"></div></div></div></section>';
  quizBox(f.quiz,document.getElementById('qz'))}
 
 let caTab='bihar';
