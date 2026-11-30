@@ -62,7 +62,7 @@ L('6-maths-3',[
 ],
  Y('सुपरसेल; पैलिंड्रोम (121); कापरेकर स्थिरांक 6174; आकलन; सम+सम = सम, विषम+विषम = सम, सम+विषम = विषम।','Supercell; palindrome (121); Kaprekar constant 6174; estimation; even+even = even, odd+odd = even, even+odd = odd.'),
  [Y('पैलिंड्रोम: आगे-पीछे एक जैसी संख्या।','Palindrome: reads the same both ways.'),Y('सुपरसेल: पड़ोसियों से बड़ी संख्या।','Supercell: number bigger than its neighbours.'),Y('कापरेकर स्थिरांक: 6174।','Kaprekar constant: 6174.'),Y('आकलन: लगभग सही अनुमान।','Estimation: a close guess.'),Y('अंकों का योग: संख्या के सभी अंकों का जोड़।','Digit sum: sum of all digits of a number.')],
- [Q(Y('पैलिंड्रोम संख्या:','A palindrome:'),S('4554','4545','4455','5445 नहीं','5454'),0,Y('4554 उलटने पर 4554।','4554 reversed is 4554.')),
+ [Q(Y('पैलिंड्रोम संख्या:','A palindrome:'),S('4554','4545','4455','5454'),0,Y('4554 उलटने पर 4554।','4554 reversed is 4554.')),
   Q(Y('कापरेकर स्थिरांक:','Kaprekar constant:'),S('6174','1729','4321','1000'),0,Y('द.रा. कापरेकर।','D.R. Kaprekar.')),
   Q(Y('विषम + विषम =','Odd + odd ='),M(['सम','even'],['विषम','odd'],['कभी सम कभी विषम','sometimes either'],['शून्य','zero']),0,Y('3+5 = 8।','3+5 = 8.')),
   Q(Y('सम + विषम =','Even + odd ='),M(['विषम','odd'],['सम','even'],['शून्य','zero'],['पैलिंड्रोम','palindrome']),0,Y('4+3 = 7।','4+3 = 7.')),
