@@ -316,9 +316,9 @@ const NB={10:{
 // Book names shown on subject cards and pages. NCERT names come from NB; BSEB-only books are listed here.
 const BN={10:{sstb:[['इतिहास की दुनिया भाग-2','Itihas ki Duniya Part 2'],['भारत: संसाधन एवं उपयोग','Bharat: Sansadhan evam Upyog'],['आपदा प्रबंधन','Aapda Prabandhan'],['लोकतांत्रिक राजनीति भाग-2','Loktantrik Rajniti Part 2'],['हमारी अर्थव्यवस्था भाग-2','Hamari Arthvyavastha Part 2']],hindib:[['गोधूलि भाग-2','Godhuli Part 2'],['वर्णिका भाग-2','Varnika Part 2']],englishb:[['Panorama Part II','Panorama Part II']],sanskritb:[['पीयूषम् द्वितीयो भागः','Piyusham Part 2']]}};
 // Small line under the book name: when the book/pattern came in. Only filled where known.
-const NEWB=['नई किताब (नया पैटर्न NCF-2023) सत्र ','New book (new pattern, NCF-2023) from session '];
 const RAT=['NCERT पाठ्यक्रम संशोधन (कटौती): सत्र 2023-24 से','NCERT syllabus rationalised: from session 2023-24'];
-const YR={6:{all:[NEWB[0]+'2024-25 से',NEWB[1]+'2024-25']},7:{all:[NEWB[0]+'2025-26 से',NEWB[1]+'2025-26']},8:{all:[NEWB[0]+'2025-26 से',NEWB[1]+'2025-26']},9:{science:RAT,maths:RAT},10:{science:RAT,maths:RAT}};
+const B68=['NCERT नई किताब (NCF-2023) · बिहार सरकारी स्कूल में सत्र 2025-26 से लागू','NCERT new book (NCF-2023) · in Bihar govt schools from session 2025-26'];
+const YR={6:{all:B68},7:{all:B68},8:{all:B68},9:{science:RAT,maths:RAT},10:{science:RAT,maths:RAT}};
 const bkYr=(c,id)=>{const y=(YR[c]||{})[id]||(YR[c]||{}).all;return y?'<small class="yr">'+t(y)+'</small>':''};
 const bkNames=(c,id)=>((NB[c]||{})[id]||[]).map(b=>b[3]).concat((BN[c]||{})[id]||[]).map(t).join(', ');
 // First Flight poems sit inside the prose units of the book.
