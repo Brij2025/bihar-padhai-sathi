@@ -1,5 +1,5 @@
-// Class 10 SST (BSEB): Bihar geography chapters 18-21 and map study 22.
-CH['10-sst-18']={
+// Class 10 SST, BSEB book section (sstb): chapters not covered by NCERT.
+CH['10-sstb-18']={
  notes:[
   ['बिहार कृषि प्रधान राज्य है: लगभग 75-80% लोग खेती पर निर्भर हैं। गंगा नदी बिहार को उत्तर बिहार और दक्षिण बिहार में बाँटती है।','Bihar is an agricultural state: about 75-80% of people depend on farming. The Ganga divides Bihar into North and South Bihar.'],
   ['बिहार में तीन फ़सल मौसम: खरीफ़ (बरसात में: धान, मक्का), रबी (जाड़े में: गेहूँ, चना, मसूर, सरसों), गरमा/ज़ायद (गर्मी में: मूँग, तरबूज, सब्ज़ी)।','Bihar has three crop seasons: Kharif (rainy: rice, maize), Rabi (winter: wheat, gram, lentil, mustard), Garma/Zaid (summer: moong, watermelon, vegetables).'],
@@ -27,7 +27,7 @@ CH['10-sst-18']={
   Q(['जूट की खेती बिहार के किस क्षेत्र में होती है?','Where is jute grown in Bihar?'],[['पूर्णिया-कटिहार','गया-औरंगाबाद','पटना-नालंदा','कैमूर-रोहतास'],['Purnia-Katihar','Gaya-Aurangabad','Patna-Nalanda','Kaimur-Rohtas']],0,['पूर्वी बिहार की नम ज़मीन में।','In the moist land of eastern Bihar.']),
   Q(['ज़र्दालू आम किस ज़िले का प्रसिद्ध है?','Zardalu mango is famous from which district?'],[['भागलपुर','सारण','गोपालगंज','मुंगेर'],['Bhagalpur','Saran','Gopalganj','Munger']],0,['भागलपुर का ज़र्दालू आम, GI टैग वाला।','Bhagalpur\'s Zardalu mango, with a GI tag.'])]};
 
-CH['10-sst-19']={
+CH['10-sstb-19']={
  notes:[
   ['2000 में झारखंड बनने के बाद ज़्यादातर खनिज (कोयला, लोहा, अभ्रक) झारखंड में चले गए। अब बिहार खनिज में कमज़ोर है।','After Jharkhand was formed in 2000, most minerals (coal, iron, mica) went to Jharkhand. Bihar is now poor in minerals.'],
   ['बिहार के बचे मुख्य खनिज: चूना पत्थर (रोहतास, कैमूर), पाइराइट्स (अमझोर, रोहतास), अभ्रक (नवादा, जमुई, गया), शोरा, सोना (जमुई के करमटिया में भंडार मिला)।','Main minerals left in Bihar: limestone (Rohtas, Kaimur), pyrites (Amjhor, Rohtas), mica (Nawada, Jamui, Gaya), saltpetre, gold (reserve found at Karmatiya, Jamui).'],
@@ -53,7 +53,7 @@ CH['10-sst-19']={
   Q(['बिहार में सोने का भंडार कहाँ मिला है?','Where has a gold reserve been found in Bihar?'],[['जमुई (करमटिया)','पटना','सहरसा','बक्सर'],['Jamui (Karmatiya)','Patna','Saharsa','Buxar']],0,['जमुई ज़िले के करमटिया क्षेत्र में।','In the Karmatiya area of Jamui district.']),
   Q(['झारखंड बनने के बाद बिहार में किसकी कमी हुई?','What did Bihar lose most after Jharkhand formed?'],[['उपजाऊ ज़मीन','खनिज','नदियाँ','जनसंख्या'],['Fertile land','Minerals','Rivers','Population']],1,['ज़्यादातर खनिज झारखंड में चले गए।','Most minerals went to Jharkhand.'])]};
 
-CH['10-sst-20']={
+CH['10-sstb-20']={
  notes:[
   ['बिहार के ज़्यादातर उद्योग खेती पर आधारित हैं: चीनी मिल, जूट मिल, चावल-आटा मिल, डेयरी (सुधा), तंबाकू (मुंगेर में सिगरेट कारखाना)।','Most Bihar industries are farm-based: sugar mills, jute mills, rice-flour mills, dairy (Sudha), tobacco (cigarette factory at Munger).'],
   ['चीनी उद्योग उत्तर बिहार (पश्चिम चंपारण, गोपालगंज, सीवान) में है। जूट मिल कटिहार और समस्तीपुर में। रेल इंजन कारखाना मढ़ौरा (सारण) और मधेपुरा में है।','Sugar industry is in North Bihar (West Champaran, Gopalganj, Siwan). Jute mills at Katihar and Samastipur. Rail engine factories at Marhaura (Saran) and Madhepura.'],
@@ -79,7 +79,7 @@ CH['10-sst-20']={
   Q(['विक्रमशिला सेतु कहाँ है?','Where is Vikramshila Setu?'],[['पटना','भागलपुर','बक्सर','मुंगेर'],['Patna','Bhagalpur','Buxar','Munger']],1,['भागलपुर में गंगा पर।','On the Ganga at Bhagalpur.']),
   Q(['जूट मिल बिहार में कहाँ है?','Where is a jute mill in Bihar?'],[['कटिहार','गया','आरा','सासाराम'],['Katihar','Gaya','Arrah','Sasaram']],0,['कटिहार और समस्तीपुर में।','At Katihar and Samastipur.'])]};
 
-CH['10-sst-21']={
+CH['10-sstb-21']={
  notes:[
   ['2011 की जनगणना में बिहार की जनसंख्या लगभग 10.4 करोड़ थी। जनसंख्या में बिहार देश में तीसरे स्थान पर है (उत्तर प्रदेश, महाराष्ट्र के बाद)।','In Census 2011 Bihar\'s population was about 10.4 crore. Bihar ranks third in India by population (after UP and Maharashtra).'],
   ['जनसंख्या घनत्व = प्रति वर्ग किमी कितने लोग। बिहार का घनत्व 1106 है, जो देश में सबसे ज़्यादा है (भारत का 382)।','Population density = people per sq km. Bihar\'s density is 1106, the highest in India (India: 382).'],
@@ -105,7 +105,7 @@ CH['10-sst-21']={
   Q(['बिहार में कम नगरीकरण का एक कारण क्या है?','One reason for low urbanisation in Bihar?'],[['उद्योगों की कमी','ज़्यादा उद्योग','ज़्यादा खनिज','समुद्र तट'],['Few industries','Many industries','Many minerals','Coastline']],0,['उद्योग और रोज़गार कम हैं।','Few industries and jobs.']),
   Q(['बिहार में सबसे ज़्यादा जनसंख्या घनत्व वाला ज़िला कौन सा है?','Highest density district in Bihar?'],[['शिवहर','कैमूर','पटना','गया'],['Sheohar','Kaimur','Patna','Gaya']],0,['शिवहर।','Sheohar.'])]};
 
-CH['10-sst-22']={
+CH['10-sstb-22']={
  notes:[
   ['उच्चावच = ज़मीन की ऊँचाई-नीचाई (पहाड़, पठार, घाटी, मैदान)। नक्शे पर इसे दिखाने को "उच्चावच निरूपण" कहते हैं।','Relief = the highs and lows of land (mountains, plateaus, valleys, plains). Showing it on a map is "relief representation".'],
   ['मुख्य विधियाँ: (1) हैश्यूर (छोटी रेखाएँ, ढाल ज़्यादा तो रेखाएँ घनी), (2) पर्वतीय छायाकरण (रोशनी-छाया से), (3) तल चिह्न (बेंच मार्क), (4) स्थानिक ऊँचाई (स्पॉट हाइट), (5) त्रिकोणमितीय स्टेशन, (6) स्तर रंजन (रंगों से), (7) समोच्च रेखाएँ।','Main methods: (1) hachures (short lines, denser on steeper slope), (2) hill shading (light and shadow), (3) bench mark, (4) spot height, (5) trigonometric station, (6) layer tinting (colours), (7) contour lines.'],

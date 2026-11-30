@@ -1,5 +1,5 @@
-// Class 10 SST (BSEB books): new chapters, batch 1. History 2, 3, 6; Geography 10, 14.
-CH['10-sst-2']={
+// Class 10 SST, BSEB book section (sstb): chapters not covered by NCERT.
+CH['10-sstb-2']={
  notes:[
   ['समाजवाद का मतलब: देश के कारखाने, ज़मीन और धन पर कुछ अमीर लोगों का नहीं, पूरे समाज (सरकार) का अधिकार हो, ताकि सबको बराबर फायदा मिले।','Socialism means factories, land and wealth belong to the whole society (government), not a few rich people, so everyone benefits equally.'],
   ['कार्ल मार्क्स और फ्रेडरिक एंगेल्स ने 1848 में "कम्युनिस्ट घोषणापत्र" लिखा। मार्क्स की किताब "दास कैपिटल" है। इन्हें वैज्ञानिक समाजवाद का जनक कहते हैं।','Karl Marx and Friedrich Engels wrote the "Communist Manifesto" in 1848. Marx wrote "Das Kapital". They are called fathers of scientific socialism.'],
@@ -27,7 +27,7 @@ CH['10-sst-2']={
   Q(['लेनिन का प्रसिद्ध नारा क्या था?','What was Lenin\'s famous slogan?'],[['करो या मरो','शांति, ज़मीन और रोटी','स्वराज मेरा जन्मसिद्ध अधिकार है','इंकलाब ज़िंदाबाद'],['Do or die','Peace, Land and Bread','Swaraj is my birthright','Inquilab Zindabad']],1,['यह नारा सैनिकों, किसानों और मज़दूरों को जोड़ने के लिए था।','It united soldiers, peasants and workers.']),
   Q(['भारत में योजना आयोग किस वर्ष बना?','When was the Planning Commission set up in India?'],[['1947','1950','1951','1965'],['1947','1950','1951','1965']],1,['1950 में; यह सोवियत योजना से प्रेरित था।','In 1950; inspired by Soviet planning.'])]};
 
-CH['10-sst-3']={
+CH['10-sstb-3']={
  notes:[
   ['हिन्द-चीन आज के तीन देशों का इलाका है: वियतनाम, लाओस और कंबोडिया। यह भारत और चीन के बीच है, इसलिए नाम "हिन्द-चीन"।','Indo-China is the area of three present countries: Vietnam, Laos and Cambodia. It lies between India and China, hence the name.'],
   ['19वीं सदी में फ्रांस ने यहाँ कब्ज़ा कर लिया। 1887 में "फ्रेंच इंडो-चाइना संघ" बना। फ्रांस ने यहाँ के चावल, रबर और लोगों का शोषण किया।','In the 19th century France occupied it. In 1887 the "French Indo-China Union" was formed. France exploited the rice, rubber and people.'],
@@ -54,7 +54,7 @@ CH['10-sst-3']={
   Q(['उत्तर से दक्षिण वियतनाम तक सामान पहुँचाने वाला रास्ता क्या कहलाया?','What was the supply route from North to South Vietnam called?'],[['रेशम मार्ग','हो ची मिन्ह मार्ग','ग्रैंड ट्रंक रोड','बर्मा रोड'],['Silk Route','Ho Chi Minh Trail','Grand Trunk Road','Burma Road']],1,['हो ची मिन्ह मार्ग।','The Ho Chi Minh Trail.']),
   Q(['फ्रांस ने हिन्द-चीन से मुख्य रूप से क्या लिया?','What did France mainly take from Indo-China?'],[['चाय और कॉफ़ी','चावल और रबर','सोना और हीरा','कपास और नील'],['Tea and coffee','Rice and rubber','Gold and diamond','Cotton and indigo']],1,['चावल की खेती और रबर बागान।','Rice farming and rubber plantations.'])]};
 
-CH['10-sst-6']={
+CH['10-sstb-6']={
  notes:[
   ['शहरीकरण का मतलब: लोगों का गाँव छोड़कर शहर में बसना और शहरों का बढ़ना। इसका सबसे बड़ा कारण औद्योगिक क्रांति (कारखाने) था।','Urbanisation means people moving from villages to cities and cities growing. Its biggest cause was the Industrial Revolution (factories).'],
   ['शहर बनने के कारण: कारखानों में काम, व्यापार, रेल-सड़क, अस्पताल-स्कूल जैसी सुविधाएँ और प्रशासन के दफ़्तर।','Why cities grow: factory jobs, trade, rail and roads, facilities like hospitals and schools, and government offices.'],
@@ -81,7 +81,7 @@ CH['10-sst-6']={
   Q(['औद्योगिक शहर का सबसे बड़ा उदाहरण कौन सा माना जाता है?','Which is the leading example of an industrial city?'],[['लंदन','रोम','एथेंस','काशी'],['London','Rome','Athens','Kashi']],0,['लंदन।','London.']),
   Q(['शहर बढ़ने का एक कारण क्या है?','One reason cities grow?'],[['रोज़गार और सुविधाएँ','खेती की ज़मीन','जंगल','नदी में बाढ़'],['Jobs and facilities','Farmland','Forests','River floods']],0,['रोज़गार, शिक्षा, इलाज जैसी सुविधाएँ।','Jobs, education, healthcare.'])]};
 
-CH['10-sst-10']={
+CH['10-sstb-10']={
  notes:[
   ['प्राकृतिक संसाधन वे चीज़ें हैं जो प्रकृति से मिलती हैं और हमारे काम आती हैं: भूमि, मिट्टी, जल, वन, खनिज। इस पाठ में मुख्य रूप से भूमि और मृदा (मिट्टी) है।','Natural resources come from nature and are useful: land, soil, water, forests, minerals. This chapter is mainly about land and soil.'],
   ['भारत में भूमि: लगभग 43% मैदान (खेती के लिए अच्छा), 30% पहाड़, 27% पठार। ज़मीन का सही उपयोग "भू-उपयोग" कहलाता है।','Land in India: about 43% plains (good for farming), 30% mountains, 27% plateaus. Proper use of land is called "land use".'],
@@ -107,7 +107,7 @@ CH['10-sst-10']={
   Q(['नदियों द्वारा लाई गई मिट्टी को क्या कहते हैं?','Soil brought by rivers is called?'],[['जलोढ़','काली','लाल','लैटेराइट'],['Alluvial','Black','Red','Laterite']],0,['जलोढ़ मिट्टी।','Alluvial soil.']),
   Q(['ढलान के आर-पार जुताई को क्या कहते हैं?','Ploughing across the slope is called?'],[['समोच्च जुताई','गहरी जुताई','झूम','सीढ़ी'],['Contour ploughing','Deep ploughing','Jhum','Terracing']],0,['समोच्च जुताई पानी को रोकती है।','Contour ploughing holds water back.'])]};
 
-CH['10-sst-14']={
+CH['10-sstb-14']={
  notes:[
   ['शक्ति (ऊर्जा) संसाधन वे हैं जिनसे बिजली या ताकत मिलती है: कोयला, पेट्रोलियम, प्राकृतिक गैस, जल-विद्युत, परमाणु, सौर, पवन, बायोगैस।','Power (energy) resources give electricity or power: coal, petroleum, natural gas, hydro, nuclear, solar, wind, biogas.'],
   ['दो प्रकार: (1) परंपरागत/अनवीकरणीय: कोयला, पेट्रोलियम, गैस (एक बार ख़त्म तो ख़त्म)। (2) गैर-परंपरागत/नवीकरणीय: सूर्य, हवा, पानी, बायोगैस (बार-बार मिलते हैं)।','Two types: (1) conventional/non-renewable: coal, petroleum, gas (once used, gone). (2) non-conventional/renewable: sun, wind, water, biogas (keep coming).'],
