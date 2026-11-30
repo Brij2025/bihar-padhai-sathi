@@ -15,7 +15,7 @@ Free padhai website for Bihar students, class 6 to 10. Hamesha free rahegi (free
 - [x] v1 site: Home → Class → Subject → Chapter, Current Affairs page, Hindi/English
 - [x] Class 10 Science: 13/13 chapters
 - [x] Class 10 Maths: 14/14 chapters
-- [ ] Class 10 Social Science (History 1/5, Geography 0/7, Civics 0/5, Economics 0/5)
+- [x] Class 10 Social Science: 22/22 (History 5, Geography 7, Civics 5, Economics 5)
 - [ ] Class 10 Hindi, English, Sanskrit (BSEB books)
 - [ ] Class 9, 8, 7, 6 — chapter lists + notes + MCQ
 - [ ] Real YouTube video IDs per chapter (`yt:'ID'`)
