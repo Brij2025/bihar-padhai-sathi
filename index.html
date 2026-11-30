@@ -95,6 +95,10 @@ footer{color:var(--mut);font-size:14px;border-top:2px solid var(--line)}
 <main id="app"></main>
 <footer class="band"><div class="wrap" id="foot"></div></footer>
 
+<script src="data/init.js"></script>
+<script src="data/c10-science.js"></script>
+<script src="data/c10-maths.js"></script>
+<script src="data/c10-sst.js"></script>
 <script>
 {
 const K=['#c0261c','#1d7a46','#1f4fa8','#7a2a8c','#d9580f'];
@@ -129,7 +133,6 @@ const BASE=[
  {id:'sst',n:['सामाजिक विज्ञान','Social Science']},{id:'hindi',n:['हिंदी','Hindi']},
  {id:'english',n:['अंग्रेज़ी','English']},{id:'sanskrit',n:['संस्कृत','Sanskrit']}];
 
-const Q=(q,o,a,e)=>({q,o,a,e});
 // Class 10 chapters (NCERT rationalised syllabus). "full" = notes + quiz filled.
 const C10={
  science:[
@@ -139,61 +142,7 @@ const C10={
  sst:[
   ['यूरोप में राष्ट्रवाद का उदय','The Rise of Nationalism in Europe'],['भारत में राष्ट्रवाद','Nationalism in India'],['भूमंडलीकृत विश्व का बनना','The Making of a Global World'],['औद्योगीकरण का युग','The Age of Industrialisation'],['मुद्रण संस्कृति और आधुनिक दुनिया','Print Culture and the Modern World']]
 };
-const FULL={
- 'science-1':{v:'Class 10 Chemical Reactions and Equations Hindi',
-  notes:[
-   ['रासायनिक अभिक्रिया में पुराने पदार्थ (अभिकारक) मिलकर नए पदार्थ (उत्पाद) बनाते हैं।','In a chemical reaction, old substances (reactants) change into new substances (products).'],
-   ['पहचान: रंग बदलना, गैस निकलना, गर्मी निकलना या अवक्षेप (ठोस) बनना।','Signs: change in colour, gas released, heat change, or a precipitate (solid) forms.'],
-   ['संतुलित समीकरण में दोनों तरफ हर तत्व के परमाणु बराबर होते हैं (द्रव्यमान संरक्षण का नियम)।','A balanced equation has equal atoms of each element on both sides (law of conservation of mass).'],
-   ['प्रकार: संयोजन, वियोजन, विस्थापन, द्वि-विस्थापन, और रेडॉक्स (ऑक्सीकरण-अपचयन)।','Types: combination, decomposition, displacement, double displacement, and redox (oxidation-reduction).'],
-   ['संक्षारण (लोहे पर जंग) और विकृतगंधिता (तेल वाला खाना खराब होना) ऑक्सीकरण के उदाहरण हैं।','Corrosion (rust on iron) and rancidity (oily food going bad) are examples of oxidation.']],
-  key:['CaO + H₂O → Ca(OH)₂ + ऊष्मा (बुझा हुआ चूना, संयोजन अभिक्रिया)','CaO + H₂O → Ca(OH)₂ + heat (slaked lime, combination reaction)'],
-  quiz:[
-   Q(['Fe + CuSO₄ → FeSO₄ + Cu किस प्रकार की अभिक्रिया है?','Fe + CuSO₄ → FeSO₄ + Cu is which type of reaction?'],[['संयोजन','वियोजन','विस्थापन','द्वि-विस्थापन'],['Combination','Decomposition','Displacement','Double displacement']],2,['लोहा, कॉपर से ज़्यादा क्रियाशील है, इसलिए वह कॉपर को उसके लवण से हटा देता है। इसे विस्थापन कहते हैं।','Iron is more reactive than copper, so it pushes copper out of its salt. This is displacement.']),
-   Q(['चिप्स के पैकेट में कौन सी गैस भरी जाती है ताकि वे खराब न हों?','Which gas is filled in chips packets so they do not go bad?'],[['ऑक्सीजन','नाइट्रोजन','हाइड्रोजन','कार्बन डाइऑक्साइड'],['Oxygen','Nitrogen','Hydrogen','Carbon dioxide']],1,['नाइट्रोजन क्रिया नहीं करती, इसलिए तेल का ऑक्सीकरण (विकृतगंधिता) रुक जाता है।','Nitrogen does not react, so oxidation of oil (rancidity) is stopped.']),
-   Q(['लोहे पर जंग लगने के लिए क्या ज़रूरी है?','What is needed for iron to rust?'],[['सिर्फ पानी','सिर्फ हवा','हवा और नमी दोनों','सिर्फ धूप'],['Only water','Only air','Both air and moisture','Only sunlight']],2,['जंग तब लगता है जब लोहा ऑक्सीजन (हवा) और नमी दोनों के संपर्क में आता है।','Rusting happens when iron meets both oxygen (air) and moisture.']),
-   Q(['2H₂O → 2H₂ + O₂ (बिजली से) किस प्रकार की अभिक्रिया है?','2H₂O → 2H₂ + O₂ (using electricity) is which type?'],[['वियोजन','संयोजन','विस्थापन','उदासीनीकरण'],['Decomposition','Combination','Displacement','Neutralisation']],0,['एक पदार्थ (पानी) टूटकर दो पदार्थ बनाता है, यह वियोजन है।','One substance (water) breaks into two, so it is decomposition.']),
-   Q(['रासायनिक समीकरण को संतुलित क्यों करते हैं?','Why do we balance a chemical equation?'],[['रंग दिखाने के लिए','द्रव्यमान संरक्षण के नियम के लिए','गैस दिखाने के लिए','ताप बताने के लिए'],['To show colour','To follow the law of conservation of mass','To show gas','To show temperature']],1,['अभिक्रिया में द्रव्यमान न बनता है न नष्ट होता है, इसलिए दोनों तरफ परमाणु बराबर होने चाहिए।','Mass is neither created nor destroyed, so atoms must be equal on both sides.'])]},
- 'science-5':{v:'Class 10 Life Processes Hindi',
-  notes:[
-   ['जैव प्रक्रम वे काम हैं जो जीवन बनाए रखते हैं: पोषण, श्वसन, परिवहन और उत्सर्जन।','Life processes keep us alive: nutrition, respiration, transportation and excretion.'],
-   ['पौधे प्रकाश संश्लेषण से भोजन बनाते हैं: CO₂ + पानी + धूप + क्लोरोफिल → ग्लूकोज़ + ऑक्सीजन।','Plants make food by photosynthesis: CO₂ + water + sunlight + chlorophyll → glucose + oxygen.'],
-   ['मनुष्य में पाचन मुँह से शुरू होता है; छोटी आँत में भोजन पूरी तरह पचता और सोखा जाता है।','In humans, digestion starts in the mouth; food is fully digested and absorbed in the small intestine.'],
-   ['हृदय में 4 कक्ष होते हैं, जो साफ़ और गंदे खून को अलग रखते हैं।','The heart has 4 chambers that keep oxygen-rich and oxygen-poor blood apart.'],
-   ['वृक्क (किडनी) की इकाई नेफ्रॉन है, जो खून को छानकर मूत्र बनाती है।','The unit of the kidney is the nephron, which filters blood to make urine.']],
-  key:['पौधे में पानी जाइलम से और भोजन फ्लोएम से चलता है।','In plants, water moves through xylem and food through phloem.'],
-  quiz:[
-   Q(['मनुष्य के हृदय में कितने कक्ष होते हैं?','How many chambers does the human heart have?'],[['2','3','4','5'],['2','3','4','5']],2,['दो अलिंद और दो निलय, कुल 4 कक्ष।','Two atria and two ventricles, 4 chambers in all.']),
-   Q(['किडनी की संरचनात्मक और कार्यात्मक इकाई क्या है?','What is the structural and functional unit of the kidney?'],[['न्यूरॉन','नेफ्रॉन','एल्वियोलाई','विलाई'],['Neuron','Nephron','Alveoli','Villi']],1,['नेफ्रॉन खून को छानते हैं। न्यूरॉन तंत्रिका कोशिका है।','Nephrons filter the blood. A neuron is a nerve cell.']),
-   Q(['पौधों में पानी किससे ऊपर जाता है?','Through which tissue does water move up in plants?'],[['फ्लोएम','जाइलम','रंध्र','मूल रोम'],['Phloem','Xylem','Stomata','Root hair']],1,['जाइलम पानी और खनिज ले जाता है; फ्लोएम भोजन ले जाता है।','Xylem carries water and minerals; phloem carries food.']),
-   Q(['भोजन का सबसे ज़्यादा अवशोषण कहाँ होता है?','Where is most of the food absorbed?'],[['आमाशय','छोटी आँत','बड़ी आँत','मुँह'],['Stomach','Small intestine','Large intestine','Mouth']],1,['छोटी आँत की दीवार पर विलाई (उँगली जैसे उभार) अवशोषण बढ़ाते हैं।','Villi (finger-like folds) on the small intestine wall increase absorption.']),
-   Q(['प्रकाश संश्लेषण में कौन सी गैस निकलती है?','Which gas is released in photosynthesis?'],[['ऑक्सीजन','कार्बन डाइऑक्साइड','नाइट्रोजन','हाइड्रोजन'],['Oxygen','Carbon dioxide','Nitrogen','Hydrogen']],0,['पौधा CO₂ लेता है और ऑक्सीजन छोड़ता है।','The plant takes in CO₂ and releases oxygen.'])]},
- 'maths-1':{v:'Class 10 Real Numbers Hindi',
-  notes:[
-   ['अंकगणित की आधारभूत प्रमेय: हर भाज्य संख्या को अभाज्य संख्याओं के गुणनफल के रूप में एक ही तरह से लिखा जा सकता है।','Fundamental Theorem of Arithmetic: every composite number can be written as a product of primes in exactly one way.'],
-   ['उदाहरण: 60 = 2 × 2 × 3 × 5 = 2² × 3 × 5।','Example: 60 = 2 × 2 × 3 × 5 = 2² × 3 × 5.'],
-   ['दो संख्याओं के लिए: HCF × LCM = दोनों संख्याओं का गुणनफल।','For two numbers: HCF × LCM = product of the two numbers.'],
-   ['√2, √3, √5 अपरिमेय संख्याएँ हैं; इन्हें p/q के रूप में नहीं लिखा जा सकता।','√2, √3, √5 are irrational; they cannot be written as p/q.']],
-  key:['HCF = सबसे छोटी घात वाले साझा अभाज्य; LCM = सबसे बड़ी घात वाले सभी अभाज्य।','HCF = common primes with smallest power; LCM = all primes with greatest power.'],
-  quiz:[
-   Q(['12 और 18 का HCF क्या है?','What is the HCF of 12 and 18?'],[['2','3','6','36'],['2','3','6','36']],2,['12 = 2²×3, 18 = 2×3²। साझा: 2×3 = 6।','12 = 2²×3, 18 = 2×3². Common: 2×3 = 6.']),
-   Q(['अगर HCF(a,b)=4 और a×b=96, तो LCM क्या होगा?','If HCF(a,b)=4 and a×b=96, what is the LCM?'],[['24','12','48','92'],['24','12','48','92']],0,['LCM = (a×b) ÷ HCF = 96 ÷ 4 = 24।','LCM = (a×b) ÷ HCF = 96 ÷ 4 = 24.']),
-   Q(['इनमें से कौन अपरिमेय संख्या है?','Which of these is irrational?'],[['√4','√9','√5','0.25'],['√4','√9','√5','0.25']],2,['√4=2 और √9=3 परिमेय हैं; √5 पूर्ण वर्ग नहीं है, इसलिए अपरिमेय है।','√4=2 and √9=3 are rational; 5 is not a perfect square, so √5 is irrational.']),
-   Q(['140 का अभाज्य गुणनखंड क्या है?','What is the prime factorisation of 140?'],[['2×70','2²×5×7','4×5×7','2×5×14'],['2×70','2²×5×7','4×5×7','2×5×14']],1,['140 = 2×2×5×7 = 2²×5×7। बाकी में 70, 4, 14 अभाज्य नहीं हैं।','140 = 2×2×5×7 = 2²×5×7. In others, 70, 4, 14 are not prime.'])]},
- 'sst-2':{v:'Class 10 Nationalism in India Hindi',
-  notes:[
-   ['1915 में गांधीजी दक्षिण अफ्रीका से भारत लौटे और सत्याग्रह का तरीका लाए।','Gandhiji returned from South Africa in 1915 and brought the method of Satyagraha.'],
-   ['1917 में चंपारण (बिहार) में नील किसानों के लिए गांधीजी का पहला सत्याग्रह हुआ।','In 1917, Gandhiji\'s first satyagraha in India was at Champaran (Bihar) for indigo farmers.'],
-   ['13 अप्रैल 1919 को अमृतसर के जलियाँवाला बाग में जनरल डायर ने गोली चलवाई।','On 13 April 1919, General Dyer ordered firing at Jallianwala Bagh, Amritsar.'],
-   ['1920 में असहयोग आंदोलन शुरू हुआ; 1922 में चौरी-चौरा घटना के बाद वापस लिया गया।','The Non-Cooperation Movement began in 1920 and was withdrawn in 1922 after Chauri Chaura.'],
-   ['1930 में दांडी मार्च (नमक सत्याग्रह) से सविनय अवज्ञा आंदोलन शुरू हुआ।','In 1930 the Dandi March (Salt Satyagraha) started the Civil Disobedience Movement.']],
-  key:['चंपारण 1917 → खेड़ा 1918 → अहमदाबाद 1918 → असहयोग 1920 → दांडी 1930','Champaran 1917 → Kheda 1918 → Ahmedabad 1918 → Non-Cooperation 1920 → Dandi 1930'],
-  quiz:[
-   Q(['गांधीजी का भारत में पहला सत्याग्रह कहाँ हुआ?','Where was Gandhiji\'s first satyagraha in India?'],[['खेड़ा','चंपारण','दांडी','अहमदाबाद'],['Kheda','Champaran','Dandi','Ahmedabad']],1,['1917 में बिहार के चंपारण में नील किसानों के लिए।','In 1917 at Champaran, Bihar, for indigo farmers.']),
-   Q(['असहयोग आंदोलन किस घटना के बाद वापस लिया गया?','After which event was the Non-Cooperation Movement withdrawn?'],[['जलियाँवाला बाग','चौरी-चौरा','दांडी मार्च','साइमन कमीशन'],['Jallianwala Bagh','Chauri Chaura','Dandi March','Simon Commission']],1,['1922 में चौरी-चौरा में हिंसा हुई, इसलिए गांधीजी ने आंदोलन रोक दिया।','Violence at Chauri Chaura in 1922 made Gandhiji stop the movement.']),
-   Q(['दांडी मार्च किस वर्ष हुआ?','In which year was the Dandi March?'],[['1919','1920','1930','1942'],['1919','1920','1930','1942']],2,['12 मार्च 1930 को साबरमती से शुरू, नमक कानून तोड़ने के लिए।','Started on 12 March 1930 from Sabarmati to break the salt law.']),
-   Q(['जलियाँवाला बाग हत्याकांड कब हुआ?','When did the Jallianwala Bagh massacre happen?'],[['13 अप्रैल 1919','15 अगस्त 1947','26 जनवरी 1930','8 अगस्त 1942'],['13 April 1919','15 August 1947','26 January 1930','8 August 1942']],0,['बैसाखी के दिन, अमृतसर में।','On Baisakhi day, in Amritsar.'])]}
-};
+const FULL=window.CH;
 
 // Current affairs: sample static GK until real news entries are added.
 const CA={
@@ -224,7 +173,7 @@ function cls(c){const S=subjOf(c);app.innerHTML='<section class="band"><div clas
 function books(s,c){return '<div class="books"><a class="btn" href="'+NCERT+'">📘 '+t(UI.ncert)+'</a><a class="btn alt" href="'+BSEB+'">'+t(UI.bseb)+'</a></div>'}
 
 function subj(c,id){const s=subjOf(c).find(x=>x.id===id);if(!s)return home();
- let body;if(s.ch){body='<ul class="chs">'+s.ch.map((ch,i)=>{const f=FULL[id+'-'+(i+1)];return '<li>'+(f?'<a href="#c'+c+'-'+id+'-'+(i+1)+'">':'<div>')+'<span class="n">'+(i+1)+'</span><span>'+t(ch)+'</span><span class="tag'+(f?'':' soon')+'">'+(f?t(UI.ready):t(UI.soon))+'</span>'+(f?'</a>':'</div>')+'</li>'}).join('')+'</ul>'}
+ let body;if(s.ch){body='<ul class="chs">'+s.ch.map((ch,i)=>{const f=FULL[c+'-'+id+'-'+(i+1)];return '<li>'+(f?'<a href="#c'+c+'-'+id+'-'+(i+1)+'">':'<div>')+'<span class="n">'+(i+1)+'</span><span>'+t(ch)+'</span><span class="tag'+(f?'':' soon')+'">'+(f?t(UI.ready):t(UI.soon))+'</span>'+(f?'</a>':'</div>')+'</li>'}).join('')+'</ul>'}
  else body='<p class="note">'+t(UI.soonTxt)+'</p>';
  app.innerHTML='<section class="band"><div class="wrap">'+crumb([[t(UI.home),'home'],[t(UI.cls)+' '+c,'c'+c],[t(s.n)]])+'<h1 class="lead">'+t(s.n)+'</h1>'+books(s,c)+body+'</div></section>'}
 
@@ -235,8 +184,8 @@ function quizBox(qs,el){let i=0,sc=0;
    el.querySelector('#ex').innerHTML='<div class="exp"><b>'+(k===q.a?t(UI.right):t(UI.wrong)+' '+'ABCD'[q.a])+'</b><br>'+t(q.e)+'</div><div class="row"><span></span><button class="btn" id="qn">'+t(UI.next)+' →</button></div>';el.querySelector('#qn').onclick=()=>{i++;draw()}})};
  draw()}
 
-function chap(c,id,n){const s=subjOf(c).find(x=>x.id===id);const f=FULL[id+'-'+n];if(!s||!f)return subj(c,id);const ch=s.ch[n-1];
- const vid=f.yt?'<div class="vid" style="display:block"><iframe src="https://www.youtube-nocookie.com/embed/'+f.yt+'" allowfullscreen title="video"></iframe></div>':'<a class="vid" href="'+yt(f.v)+'"><i>▶</i><span><b>'+t(UI.video)+'</b><br><span class="small" style="color:#d8c9bf">'+f.v+'</span></span></a>';
+function chap(c,id,n){const s=subjOf(c).find(x=>x.id===id);const f=FULL[c+'-'+id+'-'+n];if(!s||!f)return subj(c,id);const ch=s.ch[n-1];const vq=f.v||('Class '+c+' '+ch[1]+' Hindi');
+ const vid=f.yt?'<div class="vid" style="display:block"><iframe src="https://www.youtube-nocookie.com/embed/'+f.yt+'" allowfullscreen title="video"></iframe></div>':'<a class="vid" href="'+yt(vq)+'"><i>▶</i><span><b>'+t(UI.video)+'</b><br><span class="small" style="color:#d8c9bf">'+vq+'</span></span></a>';
  app.innerHTML='<section class="band"><div class="wrap">'+crumb([[t(UI.home),'home'],[t(UI.cls)+' '+c,'c'+c],[t(s.n),'c'+c+'-'+id],[t(UI.chapters)+' '+n]])+'<h1 class="lead" style="max-width:22ch">'+n+'. '+t(ch)+'</h1><div class="two"><div><div class="box"><h2>'+t(UI.notes)+'</h2><ul>'+f.notes.map(x=>'<li>'+t(x)+'</li>').join('')+'</ul><div class="exp"><b>'+t(UI.remember)+':</b> '+t(f.key)+'</div></div>'+vid+books(s,c)+'</div><div class="box quiz" id="qz"></div></div></div></section>';
  quizBox(f.quiz,document.getElementById('qz'))}
 

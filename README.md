@@ -6,9 +6,5 @@ Bihar ke class 6 se 10 ke chhatron ke liye free padhai website: aasaan notes, Yo
 Koi build step nahi hai. `index.html` ko browser me kholo, ya kisi bhi free static hosting (Netlify, Vercel, GitHub Pages) par daal do.
 
 ## Naya content kaise jode
-`index.html` ke andar `<script>` me ye data objects hain:
-- `C10` — class 10 ke har subject ke chapters ki list
-- `FULL` — chapter ke notes + MCQ, key jaise `science-1` (subject-chapter number)
-- `CA` — current affairs (bihar / india / world) ke tathya aur quiz
-
-Chapter me video lagane ke liye `FULL` entry me `yt:'YOUTUBE_VIDEO_ID'` jodo.
+Chapter ke notes + MCQ `data/` folder me hain (jaise `data/c10-science.js`). Format aur aage ka plan [ROADMAP.md](ROADMAP.md) me hai.
+Chapter me video lagane ke liye us chapter me `yt:'YOUTUBE_VIDEO_ID'` jodo.
