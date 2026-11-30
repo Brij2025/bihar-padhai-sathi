@@ -44,6 +44,7 @@ a{color:var(--red)}
 .tile h3{font-size:22px}
 .tile p{margin:4px 0 0;color:var(--mut);font-size:15px}
 .tile p.bk{color:var(--ink);font-weight:600}
+.yr{display:block;font-size:12px;font-weight:400;color:var(--mut)}
 .tile:hover{border-color:var(--c,var(--red))}
 .terms li{margin:6px 0}.terms b{color:var(--red)}
 .books{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
@@ -259,7 +260,10 @@ const CA={
 const app=document.getElementById('app');
 const crumb=a=>'<div class="crumb">'+a.map(x=>x[1]?'<a href="#'+x[1]+'">'+x[0]+'</a>':x[0]).join(' › ')+'</div>';
 const LISTS=Object.assign({10:C10},window.LIST||{});
-const subjOf=c=>BASE.map(s=>({...s,ch:(LISTS[c]&&LISTS[c][s.id])||null})).filter(s=>!s.opt||s.ch);
+// Only books used in Bihar government schools are shown. HIDE lists subjects whose book is not prescribed there (data kept, just not shown).
+const HIDE={10:['sst','hindi','english','sanskrit']};
+const RN={sstb:['सामाजिक विज्ञान','Social Science'],hindib:['हिंदी','Hindi'],englishb:['अंग्रेज़ी','English'],sanskritb:['संस्कृत','Sanskrit']};
+const subjOf=c=>BASE.filter(s=>!(HIDE[c]||[]).includes(s.id)).map(s=>({...s,n:(HIDE[c]&&RN[s.id])||s.n,ch:(LISTS[c]&&LISTS[c][s.id])||null})).filter(s=>!s.opt||s.ch);
 
 // Madhubani-style border strip
 function border(){const s=document.getElementById('bd');const W=s.clientWidth||800;let h='';for(let x=0;x<W+22;x+=22){h+='<circle cx="'+(x+11)+'" cy="11" r="6" fill="#c0261c"/><circle cx="'+(x+11)+'" cy="11" r="2.4" fill="#f4b400"/><path d="M'+x+' 0 L'+(x+11)+' 5 L'+(x+22)+' 0 M'+x+' 22 L'+(x+11)+' 17 L'+(x+22)+' 22" stroke="#1d1410" stroke-width="2" fill="none"/>'}s.innerHTML=h}
@@ -270,7 +274,7 @@ function cover(c,i){const col=K[i%5];let p='';for(let k=0;k<6;k++)p+='<circle cx
 
 function home(){app.innerHTML='<section class="band"><div class="wrap"><h1 class="lead">'+t(UI.lead)+'</h1><p class="sub">'+t(UI.sub)+'</p><div class="covers">'+[6,7,8,9,10].map(cover).join('')+'</div><p class="small" style="margin-top:14px">'+t(UI.sample)+'</p></div></section><section class="band cab"><div class="wrap"><div><h2>'+t(UI.caLead)+'</h2><p style="margin:4px 0 0">'+t(UI.caSub)+'</p></div><a class="btn" href="#current-affairs">'+t(UI.caBtn)+' →</a></div></section><section class="band cab" style="background:var(--grn);color:#fff"><div class="wrap"><div><h2>'+t(UI.gkLead)+'</h2><p style="margin:4px 0 0">'+t(UI.gkSub)+'</p></div><a class="btn" href="#gk">'+t(UI.gkBtn)+' →</a></div></section>'}
 
-function cls(c){const S=subjOf(c);app.innerHTML='<section class="band"><div class="wrap">'+crumb([[t(UI.home),'home'],[t(UI.cls)+' '+c]])+'<h1 class="lead">'+t(UI.cls)+' '+c+'</h1><p class="sub">'+S.length+' '+t(UI.subjects)+'</p><div class="grid">'+S.map((s,i)=>'<a class="tile" style="--c:'+K[i%5]+'" href="#c'+c+'-'+s.id+'"><h3>'+t(s.n)+'</h3>'+(bkNames(c,s.id)?'<p class="bk">📖 '+bkNames(c,s.id)+'</p>':'')+'<p>'+(s.ch?s.ch.length+' '+t(UI.chapters):t(UI.soon))+'</p></a>').join('')+'</div></div></section>'}
+function cls(c){const S=subjOf(c);app.innerHTML='<section class="band"><div class="wrap">'+crumb([[t(UI.home),'home'],[t(UI.cls)+' '+c]])+'<h1 class="lead">'+t(UI.cls)+' '+c+'</h1><p class="sub">'+S.length+' '+t(UI.subjects)+'</p><div class="grid">'+S.map((s,i)=>'<a class="tile" style="--c:'+K[i%5]+'" href="#c'+c+'-'+s.id+'"><h3>'+t(s.n)+'</h3>'+(bkNames(c,s.id)?'<p class="bk">📖 '+bkNames(c,s.id)+bkYr(c,s.id)+'</p>':'')+'<p>'+(s.ch?s.ch.length+' '+t(UI.chapters):t(UI.soon))+'</p></a>').join('')+'</div></div></section>'}
 
 // Direct links to the official NCERT e-book reader (ncert.nic.in/textbook.php?<code>=<chapter>-<total>).
 // Each book: [Hindi-medium code, English-medium code, total chapters, name, first site chapter, last site chapter].
@@ -311,6 +315,11 @@ const NB={10:{
  sanskrit:[['fsde1','fsde1',16,['दीपकम्','Deepakam'],1,16]]}};
 // Book names shown on subject cards and pages. NCERT names come from NB; BSEB-only books are listed here.
 const BN={10:{sstb:[['इतिहास की दुनिया भाग-2','Itihas ki Duniya Part 2'],['भारत: संसाधन एवं उपयोग','Bharat: Sansadhan evam Upyog'],['आपदा प्रबंधन','Aapda Prabandhan'],['लोकतांत्रिक राजनीति भाग-2','Loktantrik Rajniti Part 2'],['हमारी अर्थव्यवस्था भाग-2','Hamari Arthvyavastha Part 2']],hindib:[['गोधूलि भाग-2','Godhuli Part 2'],['वर्णिका भाग-2','Varnika Part 2']],englishb:[['Panorama Part II','Panorama Part II']],sanskritb:[['पीयूषम् द्वितीयो भागः','Piyusham Part 2']]}};
+// Small line under the book name: when the book/pattern came in. Only filled where known.
+const NEWB=['नई किताब (नया पैटर्न NCF-2023) सत्र ','New book (new pattern, NCF-2023) from session '];
+const RAT=['NCERT पाठ्यक्रम संशोधन (कटौती): सत्र 2023-24 से','NCERT syllabus rationalised: from session 2023-24'];
+const YR={6:{all:[NEWB[0]+'2024-25 से',NEWB[1]+'2024-25']},7:{all:[NEWB[0]+'2025-26 से',NEWB[1]+'2025-26']},8:{all:[NEWB[0]+'2025-26 से',NEWB[1]+'2025-26']},9:{science:RAT,maths:RAT},10:{science:RAT,maths:RAT}};
+const bkYr=(c,id)=>{const y=(YR[c]||{})[id]||(YR[c]||{}).all;return y?'<small class="yr">'+t(y)+'</small>':''};
 const bkNames=(c,id)=>((NB[c]||{})[id]||[]).map(b=>b[3]).concat((BN[c]||{})[id]||[]).map(t).join(', ');
 // First Flight poems sit inside the prose units of the book.
 // Class 10: First Flight poems; class 9: Beehive poems (site lesson -> book unit).
@@ -332,7 +341,7 @@ function subj(c,id){const s=subjOf(c).find(x=>x.id===id);if(!s)return home();
  let body;if(s.ch){body='<ul class="chs">'+s.ch.map((ch,i)=>{const f=FULL[c+'-'+id+'-'+(i+1)];return '<li>'+(f?'<a href="#c'+c+'-'+id+'-'+(i+1)+'">':'<div>')+'<span class="n">'+(i+1)+'</span><span>'+t(ch)+'</span><span class="tag'+(f?'':' soon')+'">'+(f?t(UI.ready):t(UI.soon))+'</span>'+(f?'</a>':'</div>')+'</li>'}).join('')+(id==='maths'&&(NB[c]||{}).maths?NB[c].maths.map(b=>'<li><a href="https://ncert.nic.in/textbook/pdf/'+b[L?1:0]+'an.pdf" target="_blank" rel="noopener"><span class="n">🔑</span><span><b>'+t(['उत्तर कुंजी (Answer Key)','Answer Key'])+'</b>'+(NB[c].maths.length>1?' – '+t(b[3]):'')+'</span><span class="tag">'+t(['NCERT PDF ↗','NCERT PDF ↗'])+'</span></a></li>').join(''):'')+'</ul>'}
  else body='<p class="note">'+t(UI.soonTxt)+'</p>';
  if(s.ch&&['hindi','english','sanskrit','hindib','englishb','sanskritb','sstb'].includes(id))body='<p class="note">'+t(UI.langNote)+'</p>'+body;
- app.innerHTML='<section class="band"><div class="wrap">'+crumb([[t(UI.home),'home'],[t(UI.cls)+' '+c,'c'+c],[t(s.n)]])+'<h1 class="lead">'+t(s.n)+'</h1>'+(bkNames(c,id)?'<p class="sub bk">📖 '+t(['किताब: ','Book: '])+'<b>'+bkNames(c,id)+'</b></p>':'')+books(s,c)+body+'</div></section>'}
+ app.innerHTML='<section class="band"><div class="wrap">'+crumb([[t(UI.home),'home'],[t(UI.cls)+' '+c,'c'+c],[t(s.n)]])+'<h1 class="lead">'+t(s.n)+'</h1>'+(bkNames(c,id)?'<p class="sub bk">📖 '+t(['किताब: ','Book: '])+'<b>'+bkNames(c,id)+'</b>'+bkYr(c,id)+'</p>':'')+books(s,c)+body+'</div></section>'}
 
 const FIX=/उपर्युक्त|ऊपर के|above|दोनों|both|इनमें से कोई|none of|कोई नहीं/i;
 function mix(q){if(!q||!Array.isArray(q.o)||!Array.isArray(q.o[0])||!Array.isArray(q.o[1]))return q;const o=q.o,n=o[0].length,free=[...Array(n).keys()].filter(k=>!FIX.test(o[0][k]+' '+o[1][k])),sh=free.slice();for(let k=sh.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[sh[k],sh[j]]=[sh[j],sh[k]]}const p=[...Array(n).keys()];free.forEach((f,k)=>p[f]=sh[k]);return Object.assign({},q,{o:[p.map(k=>o[0][k]),p.map(k=>o[1][k])],a:p.indexOf(q.a)})}
