@@ -55,6 +55,8 @@ a{color:var(--red)}
 .box h2{font-size:24px;margin-bottom:8px}
 .box ul{margin:0;padding-left:20px}
 .box li{margin:6px 0}
+.exl{list-style:none;padding:0!important}
+.exl li{padding:10px 12px;border-radius:10px;background:var(--bg);border:2px solid var(--line);margin:8px 0}
 .vid{display:flex;align-items:center;gap:14px;margin-top:16px;padding:14px;border-radius:12px;background:#1d1410;color:#fff;text-decoration:none}
 .vid i{flex:none;width:54px;height:38px;border-radius:10px;background:#e62117;display:grid;place-items:center;font-style:normal;font-size:18px}
 .vid iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px}
@@ -99,6 +101,7 @@ footer{color:var(--mut);font-size:14px;border-top:2px solid var(--line)}
 <script src="data/c10-science.js"></script>
 <script src="data/c10-maths.js"></script>
 <script src="data/c10-sst.js"></script>
+<script src="data/c10-lang.js"></script>
 <script>
 {
 const K=['#c0261c','#1d7a46','#1f4fa8','#7a2a8c','#d9580f'];
@@ -115,11 +118,12 @@ const UI={home:['होम','Home'],ca:['करेंट अफेयर्स',
  cls:['कक्षा','Class'],subjects:['विषय','subjects'],chapters:['अध्याय','chapters'],
  ncert:['NCERT किताब पढ़ें','Read NCERT book'],bseb:['BSEB (बिहार बोर्ड) साइट','BSEB (Bihar Board) site'],
  ready:['नोट्स + टेस्ट','Notes + Test'],soon:['जल्द आ रहा है','Coming soon'],
- notes:['आसान नोट्स','Simple notes'],remember:['याद रखें','Remember'],
+ notes:['आसान नोट्स','Simple notes'],examples:['उदाहरण से समझें','Understand with examples'],remember:['याद रखें','Remember'],
  video:['वीडियो देखें (YouTube)','Watch video (YouTube)'],test:['अध्याय टेस्ट','Chapter test'],
  next:['अगला सवाल','Next question'],score:['आपका स्कोर','Your score'],again:['फिर से करें','Try again'],
  right:['सही जवाब!','Correct!'],wrong:['गलत। सही जवाब:','Wrong. Correct answer:'],
  soonTxt:['इस कक्षा/विषय के अध्याय जल्द जोड़े जाएँगे। तब तक नीचे दी गई किताब पढ़ें।','Chapters for this will be added soon. Till then, read the book below.'],
+ langNote:['अभी यहाँ बोर्ड परीक्षा के लिए ज़रूरी व्याकरण है। किताब के पाठ BSEB की किताब से पढ़ें (ऊपर लिंक)। पाठ के सवाल जल्द जुड़ेंगे।','For now this has the grammar needed for the board exam. Read the book lessons from the BSEB book (link above). Lesson questions will be added soon.'],
  caLead:['करेंट अफेयर्स','Current Affairs'],caSub:['बिहार स्पेशल, भारत और दुनिया। रोज़, हफ्ते और महीने की खबरें + क्विज़।','Bihar special, India and the world. Daily, weekly and monthly news + quiz.'],
  bihar:['बिहार स्पेशल','Bihar Special'],india:['भारत','India'],world:['अंतरराष्ट्रीय','International'],
  caNote:['अभी यहाँ नमूने के तौर पर ज़रूरी GK तथ्य हैं। असली रोज़ की खबरें बाद में यहीं जोड़ी जाएँगी।','These are sample GK facts for now. Real daily news will be added here later.'],
@@ -143,7 +147,10 @@ const C10={
   ['इतिहास: यूरोप में राष्ट्रवाद का उदय','History: The Rise of Nationalism in Europe'],['इतिहास: भारत में राष्ट्रवाद','History: Nationalism in India'],['इतिहास: भूमंडलीकृत विश्व का बनना','History: The Making of a Global World'],['इतिहास: औद्योगीकरण का युग','History: The Age of Industrialisation'],['इतिहास: मुद्रण संस्कृति और आधुनिक दुनिया','History: Print Culture and the Modern World'],
   ['भूगोल: संसाधन एवं विकास','Geography: Resources and Development'],['भूगोल: वन एवं वन्य जीव संसाधन','Geography: Forest and Wildlife Resources'],['भूगोल: जल संसाधन','Geography: Water Resources'],['भूगोल: कृषि','Geography: Agriculture'],['भूगोल: खनिज तथा ऊर्जा संसाधन','Geography: Minerals and Energy Resources'],['भूगोल: विनिर्माण उद्योग','Geography: Manufacturing Industries'],['भूगोल: राष्ट्रीय अर्थव्यवस्था की जीवन रेखाएँ','Geography: Lifelines of National Economy'],
   ['राजनीति विज्ञान: सत्ता की साझेदारी','Political Science: Power Sharing'],['राजनीति विज्ञान: संघवाद','Political Science: Federalism'],['राजनीति विज्ञान: जाति, धर्म और लैंगिक मसले','Political Science: Gender, Religion and Caste'],['राजनीति विज्ञान: राजनीतिक दल','Political Science: Political Parties'],['राजनीति विज्ञान: लोकतंत्र के परिणाम','Political Science: Outcomes of Democracy'],
-  ['अर्थशास्त्र: विकास','Economics: Development'],['अर्थशास्त्र: भारतीय अर्थव्यवस्था के क्षेत्रक','Economics: Sectors of the Indian Economy'],['अर्थशास्त्र: मुद्रा और साख','Economics: Money and Credit'],['अर्थशास्त्र: वैश्वीकरण और भारतीय अर्थव्यवस्था','Economics: Globalisation and the Indian Economy'],['अर्थशास्त्र: उपभोक्ता अधिकार','Economics: Consumer Rights']]
+  ['अर्थशास्त्र: विकास','Economics: Development'],['अर्थशास्त्र: भारतीय अर्थव्यवस्था के क्षेत्रक','Economics: Sectors of the Indian Economy'],['अर्थशास्त्र: मुद्रा और साख','Economics: Money and Credit'],['अर्थशास्त्र: वैश्वीकरण और भारतीय अर्थव्यवस्था','Economics: Globalisation and the Indian Economy'],['अर्थशास्त्र: उपभोक्ता अधिकार','Economics: Consumer Rights']],
+ hindi:[['व्याकरण: संधि','Grammar: Sandhi'],['व्याकरण: समास','Grammar: Samas'],['व्याकरण: अलंकार','Grammar: Alankar'],['व्याकरण: रस','Grammar: Ras'],['व्याकरण: वाक्य के भेद','Grammar: Types of Sentences'],['व्याकरण: मुहावरे और लोकोक्तियाँ','Grammar: Muhavare and Lokoktiyan']],
+ english:[['Grammar: Tenses','Grammar: Tenses'],['Grammar: Active and Passive Voice','Grammar: Active and Passive Voice'],['Grammar: Direct and Indirect Speech','Grammar: Direct and Indirect Speech'],['Grammar: Articles (a, an, the)','Grammar: Articles (a, an, the)'],['Writing: Letter and Application','Writing: Letter and Application']],
+ sanskrit:[['व्याकरण: शब्द रूप','Grammar: Shabd Roop (noun forms)'],['व्याकरण: धातु रूप','Grammar: Dhatu Roop (verb forms)'],['व्याकरण: कारक और विभक्ति','Grammar: Karak and Vibhakti'],['व्याकरण: प्रत्यय','Grammar: Pratyay (suffixes)']]
 };
 const FULL=window.CH;
 
@@ -178,6 +185,7 @@ function books(s,c){return '<div class="books"><a class="btn" href="'+NCERT+'">�
 function subj(c,id){const s=subjOf(c).find(x=>x.id===id);if(!s)return home();
  let body;if(s.ch){body='<ul class="chs">'+s.ch.map((ch,i)=>{const f=FULL[c+'-'+id+'-'+(i+1)];return '<li>'+(f?'<a href="#c'+c+'-'+id+'-'+(i+1)+'">':'<div>')+'<span class="n">'+(i+1)+'</span><span>'+t(ch)+'</span><span class="tag'+(f?'':' soon')+'">'+(f?t(UI.ready):t(UI.soon))+'</span>'+(f?'</a>':'</div>')+'</li>'}).join('')+'</ul>'}
  else body='<p class="note">'+t(UI.soonTxt)+'</p>';
+ if(s.ch&&['hindi','english','sanskrit'].includes(id))body='<p class="note">'+t(UI.langNote)+'</p>'+body;
  app.innerHTML='<section class="band"><div class="wrap">'+crumb([[t(UI.home),'home'],[t(UI.cls)+' '+c,'c'+c],[t(s.n)]])+'<h1 class="lead">'+t(s.n)+'</h1>'+books(s,c)+body+'</div></section>'}
 
 function quizBox(qs,el){let i=0,sc=0;
@@ -189,7 +197,7 @@ function quizBox(qs,el){let i=0,sc=0;
 
 function chap(c,id,n){const s=subjOf(c).find(x=>x.id===id);const f=FULL[c+'-'+id+'-'+n];if(!s||!f)return subj(c,id);const ch=s.ch[n-1];const vq=f.v||('Class '+c+' '+ch[1].replace(/^[^:]+: /,'')+' Hindi');
  const vid=f.yt?'<div class="vid" style="display:block"><iframe src="https://www.youtube-nocookie.com/embed/'+f.yt+'" allowfullscreen title="video"></iframe></div>':'<a class="vid" href="'+yt(vq)+'"><i>▶</i><span><b>'+t(UI.video)+'</b><br><span class="small" style="color:#d8c9bf">'+vq+'</span></span></a>';
- app.innerHTML='<section class="band"><div class="wrap">'+crumb([[t(UI.home),'home'],[t(UI.cls)+' '+c,'c'+c],[t(s.n),'c'+c+'-'+id],[t(UI.chapters)+' '+n]])+'<h1 class="lead" style="max-width:22ch">'+n+'. '+t(ch)+'</h1><div class="two"><div><div class="box"><h2>'+t(UI.notes)+'</h2><ul>'+f.notes.map(x=>'<li>'+t(x)+'</li>').join('')+'</ul><div class="exp"><b>'+t(UI.remember)+':</b> '+t(f.key)+'</div></div>'+vid+books(s,c)+'</div><div class="box quiz" id="qz"></div></div></div></section>';
+ app.innerHTML='<section class="band"><div class="wrap">'+crumb([[t(UI.home),'home'],[t(UI.cls)+' '+c,'c'+c],[t(s.n),'c'+c+'-'+id],[t(UI.chapters)+' '+n]])+'<h1 class="lead" style="max-width:22ch">'+n+'. '+t(ch)+'</h1><div class="two"><div><div class="box"><h2>'+t(UI.notes)+'</h2><ul>'+f.notes.map(x=>'<li>'+t(x)+'</li>').join('')+'</ul>'+(f.ex?'<h2 style="margin-top:16px">'+t(UI.examples)+'</h2><ul class="exl">'+f.ex.map(x=>'<li>'+t(x)+'</li>').join('')+'</ul>':'')+'<div class="exp"><b>'+t(UI.remember)+':</b> '+t(f.key)+'</div></div>'+vid+books(s,c)+'</div><div class="box quiz" id="qz"></div></div></div></section>';
  quizBox(f.quiz,document.getElementById('qz'))}
 
 let caTab='bihar';
