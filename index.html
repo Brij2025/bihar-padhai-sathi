@@ -164,7 +164,7 @@ const UI={home:['होम','Home'],ca:['करेंट अफेयर्स',
  caNote:['अभी यहाँ नमूने के तौर पर ज़रूरी GK तथ्य हैं। असली रोज़ की खबरें बाद में यहीं जोड़ी जाएँगी।','These are sample GK facts for now. Real daily news will be added here later.'],
  caQuiz:['GK क्विज़','GK Quiz'],caBtn:['करेंट अफेयर्स पढ़ें','Read current affairs'],
  foot:['मुफ़्त शिक्षा, बिहार के हर बच्चे के लिए। किताबें NCERT/BSEB की आधिकारिक साइट से।','Free learning for every child in Bihar. Books link to official NCERT/BSEB sites.'],
- sample:['यह शुरुआती वर्ज़न है: अभी कक्षा 10 के 4 अध्याय पूरे भरे हैं।','This is an early version: 4 chapters of class 10 are filled for now.']};
+ sample:['कक्षा 9 और 10 के सभी विषय भरे हैं। कक्षा 6, 7, 8 जल्द आ रही हैं।','Classes 9 and 10 are filled for all subjects. Classes 6, 7 and 8 are coming soon.']};
 
 // Subjects for every class. Classes 6-9 get book links now; chapters are added later.
 const BASE=[
@@ -250,13 +250,21 @@ const NB={10:{
  sst:[['jhss3','jess3',5,['इतिहास: भारत और समकालीन विश्व-2','History: India and the Contemporary World II'],1,5],['jhss1','jess1',7,['भूगोल: समकालीन भारत-2','Geography: Contemporary India II'],6,12],['jhss4','jess4',5,['लोकतांत्रिक राजनीति-2','Democratic Politics II'],13,17],['jhss2','jess2',5,['आर्थिक विकास की समझ','Understanding Economic Development'],18,22]],
  hindi:[['jhks1','jhks1',12,['क्षितिज-2','Kshitij II'],1,12],['jhkr1','jhkr1',3,['कृतिका-2','Kritika II'],13,15]],
  english:[['jeff1','jeff1',9,['First Flight','First Flight'],1,9],['jefp1','jefp1',9,['Footprints without Feet','Footprints without Feet'],20,28]],
- sanskrit:[['jhsk1','jhsk1',12,['शेमुषी-2','Shemushi II'],1,12]]}};
+ sanskrit:[['jhsk1','jhsk1',12,['शेमुषी-2','Shemushi II'],1,12]]},
+9:{
+ science:[['ihsc1','iesc1',12,['विज्ञान','Science'],1,12]],
+ maths:[['ihmh1','iemh1',12,['गणित','Mathematics'],1,12]],
+ sst:[['ihss3','iess3',5,['इतिहास: भारत और समकालीन विश्व-1','History: India and the Contemporary World I'],1,5],['ihss1','iess1',6,['भूगोल: समकालीन भारत-1','Geography: Contemporary India I'],6,11],['ihss4','iess4',5,['लोकतांत्रिक राजनीति-1','Democratic Politics I'],12,16],['ihss2','iess2',4,['अर्थशास्त्र','Economics'],17,20]],
+ hindi:[['ihks1','ihks1',13,['क्षितिज-1','Kshitij I'],1,13],['ihkr1','ihkr1',3,['कृतिका-1','Kritika I'],14,16]],
+ english:[['iebe1','iebe1',9,['Beehive','Beehive'],1,9],['iemo1','iemo1',8,['Moments','Moments'],18,25]],
+ sanskrit:[['ihsk1','ihsk1',10,['शेमुषी-1','Shemushi I'],1,10]]}};
 // First Flight poems sit inside the prose units of the book.
-const POEM={10:1,11:1,12:2,13:3,14:3,15:4,16:4,17:5,18:6,19:7};
+// Class 10: First Flight poems; class 9: Beehive poems (site lesson -> book unit).
+const POEM={10:{10:1,11:1,12:2,13:3,14:3,15:4,16:4,17:5,18:6,19:7},9:{10:1,11:2,12:3,13:4,14:5,15:6,16:7,17:8}};
 const SSTB={1:1,4:2,5:4,7:3,8:5,9:6,11:8,12:7,13:10,15:9,16:11,17:12,29:13,30:14,31:16,32:17,34:18,36:20,38:19,39:21,40:22};
 const nurl=(b,n)=>NCERT+'?'+b[L?1:0]+'='+n+'-'+b[2];
 function bookFor(c,id,n){if(c==10&&id==='sstb'){if(!SSTB[n])return null;id='sst';n=SSTB[n]}
- const bs=(NB[c]||{})[id];if(!bs)return null;if(id==='english'&&POEM[n])return [bs[0],POEM[n]];
+ const bs=(NB[c]||{})[id];if(!bs)return null;const P=POEM[c];if(id==='english'&&P&&P[n])return [bs[0],P[n]];
  const b=bs.find(b=>n>=b[4]&&n<=b[5]);return b?[b,n-b[4]+1]:null}
 function books(s,c,n){const a=u=>'<a class="btn" target="_blank" rel="noopener" href="'+u+'">📘 ';let h;
  const hit=n&&bookFor(c,s.id,n);
