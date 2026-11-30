@@ -1,5 +1,5 @@
 // Class 10 Hindi, English, Sanskrit: board-exam grammar topics.
-CH['10-hindi-1']={
+CH['10-hindigr-1']={
   notes:[
    ['दो वर्णों के पास आने से जो बदलाव (विकार) होता है, उसे संधि कहते हैं। इसके तीन भेद: स्वर संधि, व्यंजन संधि, विसर्ग संधि।','Sandhi is the change when two letters come together. Three types: vowel (swar), consonant (vyanjan) and visarg sandhi.'],
    ['स्वर संधि के भेद: दीर्घ (विद्या + आलय = विद्यालय), गुण (देव + इंद्र = देवेंद्र), वृद्धि (सदा + एव = सदैव), यण (इति + आदि = इत्यादि), अयादि (ने + अन = नयन)।','Types of vowel sandhi: deergh (vidya + aalay = vidyalay), gun (dev + indra = devendra), vriddhi (sada + ev = sadaiv), yan (iti + aadi = ityadi), ayadi (ne + an = nayan).'],
@@ -11,7 +11,7 @@ CH['10-hindi-1']={
    Q(['"सदैव" का संधि-विच्छेद?','Split "sadaiv".'],[['सद + ऐव','सदा + एव','सदै + व','स + दैव'],['Sad + aiv','Sada + ev','Sadai + v','Sa + daiv']],1,['आ + ए = ऐ, यह वृद्धि संधि है।','aa + e = ai, this is vriddhi sandhi.']),
    Q(['"इत्यादि" में कौन सी संधि है?','Which sandhi is in "ityadi"?'],[['दीर्घ','गुण','यण','अयादि'],['Deergh','Gun','Yan','Ayadi']],2,['इति + आदि: इ + आ = या, यह यण संधि है।','Iti + aadi: i + aa = ya, this is yan sandhi.']),
    Q(['"जगदीश" किस प्रकार की संधि है?','What kind of sandhi is "jagdeesh"?'],[['स्वर','व्यंजन','विसर्ग','कोई नहीं'],['Vowel','Consonant','Visarg','None']],1,['जगत् + ईश: त् बदलकर द् हो गया, यह व्यंजन संधि है।','Jagat + eesh: t changes to d, so it is consonant sandhi.'])]};
-CH['10-hindi-2']={
+CH['10-hindigr-2']={
   notes:[
    ['समास: दो या ज़्यादा शब्दों को जोड़कर छोटा नया शब्द बनाना। अलग करना "समास-विग्रह" कहलाता है।','Samas: joining two or more words into a short new word. Splitting it is called "samas-vigrah".'],
    ['अव्ययीभाव (पहला पद अव्यय/प्रधान): प्रतिदिन, यथाशक्ति। तत्पुरुष (दूसरा पद प्रधान): राजपुत्र = राजा का पुत्र।','Avyayibhav (first word main): pratidin, yathashakti. Tatpurush (second word main): rajputra = son of the king.'],
@@ -23,7 +23,7 @@ CH['10-hindi-2']={
    Q(['"दशानन" में कौन सा समास है?','Which samas is "dashanan"?'],[['द्विगु','कर्मधारय','बहुव्रीहि','अव्ययीभाव'],['Dwigu','Karmadharay','Bahuvreehi','Avyayibhav']],2,['दस मुख वाला = रावण; तीसरा अर्थ, इसलिए बहुव्रीहि।','The one with ten faces = Ravan; a third meaning, so bahuvreehi.']),
    Q(['"प्रतिदिन" में कौन सा समास है?','Which samas is "pratidin"?'],[['अव्ययीभाव','तत्पुरुष','द्वंद्व','द्विगु'],['Avyayibhav','Tatpurush','Dwandwa','Dwigu']],0,['"प्रति" अव्यय है और पहला पद प्रधान है।','"Prati" is an indeclinable and the first word is main.']),
    Q(['"चौराहा" में कौन सा समास है?','Which samas is "chauraha"?'],[['द्विगु','द्वंद्व','कर्मधारय','बहुव्रीहि'],['Dwigu','Dwandwa','Karmadharay','Bahuvreehi']],0,['चार राहों का समूह; पहला पद संख्या, इसलिए द्विगु।','A group of four roads; the first word is a number, so dwigu.'])]};
-CH['10-hindi-3']={
+CH['10-hindigr-3']={
   notes:[
    ['अलंकार काव्य की शोभा बढ़ाते हैं। दो भेद: शब्दालंकार (अनुप्रास, यमक, श्लेष) और अर्थालंकार (उपमा, रूपक, उत्प्रेक्षा, अतिशयोक्ति)।','Alankars make poetry beautiful. Two types: shabdalankar (anupras, yamak, shlesh) and arthalankar (upma, roopak, utpreksha, atishayokti).'],
    ['अनुप्रास: एक वर्ण बार-बार, "चारु चंद्र की चंचल किरणें"। यमक: एक शब्द बार-बार अलग अर्थ में, "कनक कनक ते सौ गुनी" (सोना, धतूरा)।','Anupras: one letter repeated, "charu chandra ki chanchal kirnen". Yamak: one word repeated with different meanings, "kanak kanak te sau guni" (gold, dhatura).'],
@@ -35,7 +35,7 @@ CH['10-hindi-3']={
    Q(['"चारु चंद्र की चंचल किरणें" में कौन सा अलंकार है?','Which alankar is in "charu chandra ki chanchal kirnen"?'],[['अनुप्रास','यमक','श्लेष','उत्प्रेक्षा'],['Anupras','Yamak','Shlesh','Utpreksha']],0,['"च" वर्ण बार-बार आया है।','The letter "ch" is repeated.']),
    Q(['"मुख चंद्रमा के समान सुंदर है" में कौन सा अलंकार है?','Which alankar is in "the face is as beautiful as the moon"?'],[['रूपक','उपमा','यमक','अतिशयोक्ति'],['Roopak','Upma','Yamak','Atishayokti']],1,['"समान" वाचक शब्द से तुलना, इसलिए उपमा।','Comparison with "saman", so upma.']),
    Q(['"चरण-कमल बंदौं हरि राई" में कौन सा अलंकार है?','Which alankar is in "charan-kamal bandaun hari rai"?'],[['उपमा','रूपक','अनुप्रास','उत्प्रेक्षा'],['Upma','Roopak','Anupras','Utpreksha']],1,['चरण को ही कमल मान लिया गया, कोई वाचक शब्द नहीं: रूपक।','The feet are treated as lotus itself, no comparison word: roopak.'])]};
-CH['10-hindi-4']={
+CH['10-hindigr-4']={
   notes:[
    ['काव्य पढ़कर जो आनंद मिलता है, उसे रस कहते हैं। रस के चार अंग: स्थायी भाव, विभाव, अनुभाव, संचारी भाव।','The joy felt from poetry is called ras. Four parts: sthayi bhav, vibhav, anubhav, sanchari bhav.'],
    ['रस और स्थायी भाव: श्रृंगार-रति, हास्य-हास, करुण-शोक, रौद्र-क्रोध, वीर-उत्साह।','Ras and sthayi bhav: shringar-rati, hasya-haas, karun-shok, raudra-krodh, veer-utsah.'],
@@ -47,7 +47,7 @@ CH['10-hindi-4']={
    Q(['वीर रस का स्थायी भाव?','Sthayi bhav of veer ras?'],[['उत्साह','रति','विस्मय','निर्वेद'],['Utsah','Rati','Vismay','Nirved']],0,['युद्ध, दान, दया का उत्साह वीर रस बनाता है।','Enthusiasm for battle, charity or kindness creates veer ras.']),
    Q(['"रसराज" किस रस को कहते हैं?','Which ras is called "rasraj"?'],[['वीर','श्रृंगार','शांत','करुण'],['Veer','Shringar','Shant','Karun']],1,['श्रृंगार में सबसे ज़्यादा भाव शामिल होते हैं।','Shringar includes the widest range of feelings.']),
    Q(['हास्य रस का स्थायी भाव?','Sthayi bhav of hasya ras?'],[['हास','शोक','भय','क्रोध'],['Haas','Shok','Bhay','Krodh']],0,['हँसी (हास) से हास्य रस।','Laughter (haas) gives hasya ras.'])]};
-CH['10-hindi-5']={
+CH['10-hindigr-5']={
   notes:[
    ['रचना के आधार पर वाक्य तीन प्रकार: सरल, संयुक्त, मिश्र।','By structure, sentences are of three kinds: simple, compound, complex.'],
    ['सरल वाक्य: एक ही मुख्य क्रिया, जैसे "बच्चा पढ़ रहा है।"','Simple sentence: one main verb, e.g. "The child is studying."'],
@@ -59,7 +59,7 @@ CH['10-hindi-5']={
    Q(['"राम आया और श्याम गया" कौन सा वाक्य है?','"Ram came and Shyam left" is which kind?'],[['सरल','संयुक्त','मिश्र','आज्ञावाचक'],['Simple','Compound','Complex','Imperative']],1,['दो स्वतंत्र वाक्य "और" से जुड़े।','Two independent clauses joined by "and".']),
    Q(['"शायद आज बारिश हो" अर्थ के आधार पर कौन सा वाक्य है?','"Maybe it will rain today" is which kind by meaning?'],[['इच्छावाचक','संदेहवाचक','निषेधवाचक','विधानवाचक'],['Wish','Doubt','Negative','Affirmative']],1,['"शायद" संदेह दिखाता है।','"Maybe" shows doubt.']),
    Q(['"बच्चा पढ़ रहा है" कौन सा वाक्य है?','"The child is studying" is which kind?'],[['सरल','संयुक्त','मिश्र','संकेतवाचक'],['Simple','Compound','Complex','Conditional']],0,['एक ही मुख्य क्रिया है।','It has only one main verb.'])]};
-CH['10-hindi-6']={
+CH['10-hindigr-6']={
   notes:[
    ['मुहावरा: वाक्यांश जो अपना खास अर्थ देता है, पूरा वाक्य नहीं होता। लोकोक्ति: पूरा वाक्य, अनुभव पर आधारित।','Muhavara: a phrase with a special meaning, not a full sentence. Lokokti: a full saying based on experience.'],
    ['आँख का तारा = बहुत प्यारा; नौ दो ग्यारह होना = भाग जाना; दाँत खट्टे करना = बुरी तरह हराना।','Aankh ka tara = very dear; nau do gyarah hona = to run away; daant khatte karna = to defeat badly.'],
@@ -71,7 +71,7 @@ CH['10-hindi-6']={
    Q(['"आँख का तारा" का अर्थ?','Meaning of "aankh ka tara"?'],[['बहुत प्यारा','आँख का रोग','तारा देखना','दुश्मन'],['Very dear','Eye disease','Watching stars','Enemy']],0,['इकलौता बेटा माँ की आँख का तारा है।','The only son is the apple of his mother\'s eye.']),
    Q(['"अधजल गगरी छलकत जाय" का अर्थ?','Meaning of "adhjal gagri chhalkat jaay"?'],[['पानी बचाओ','कम ज्ञान वाला ज़्यादा दिखावा करता है','घड़ा टूट गया','मेहनत का फल'],['Save water','The half-learned show off more','The pot broke','Fruit of hard work']],1,['आधी भरी गगरी ज़्यादा छलकती है, वैसे ही अधूरा ज्ञान ज़्यादा बोलता है।','A half-filled pot spills more, just as half-knowledge talks more.']),
    Q(['"दाँत खट्टे करना" का अर्थ?','Meaning of "daant khatte karna"?'],[['खट्टा खाना','बुरी तरह हराना','दाँत का दर्द','डर जाना'],['Eat sour food','Defeat badly','Toothache','Get scared']],1,['भारतीय सेना ने दुश्मन के दाँत खट्टे कर दिए।','The Indian army defeated the enemy badly.'])]};
-CH['10-english-1']={
+CH['10-englishgr-1']={
   notes:[
    ['Tense बताता है काम कब हुआ: Present, Past, Future। हर एक के 4 रूप: Simple, Continuous, Perfect, Perfect Continuous।','Tense shows when an action happens: Present, Past, Future. Each has 4 forms: Simple, Continuous, Perfect, Perfect Continuous.'],
    ['Simple Present: V1 (he/she/it के साथ V1 + s/es) — She goes to school. Present Continuous: is/am/are + V-ing — They are playing.','Simple Present: V1 (V1 + s/es with he/she/it) — She goes to school. Present Continuous: is/am/are + V-ing — They are playing.'],
@@ -83,7 +83,7 @@ CH['10-english-1']={
    Q(['They ___ playing football now.','They ___ playing football now.'],[['is','am','are','was'],['is','am','are','was']],2,['"now" → Present Continuous; they के साथ are।','"now" → Present Continuous; with they use are.']),
    Q(['I have ___ my homework.','I have ___ my homework.'],[['finish','finished','finishing','finishes'],['finish','finished','finishing','finishes']],1,['have + V3 (finished) = Present Perfect।','have + V3 (finished) = Present Perfect.']),
    Q(['He ___ a letter yesterday.','He ___ a letter yesterday.'],[['writes','wrote','written','will write'],['writes','wrote','written','will write']],1,['"yesterday" → Simple Past (V2 = wrote)।','"yesterday" → Simple Past (V2 = wrote).'])]};
-CH['10-english-2']={
+CH['10-englishgr-2']={
   notes:[
    ['Active voice में कर्ता (subject) काम करता है; Passive में object आगे आता है और "by" के साथ कर्ता बाद में।','In active voice the subject does the action; in passive the object comes first and the doer comes after "by".'],
    ['Passive का नियम: Object + be (tense के अनुसार) + V3 + by + subject।','Passive rule: Object + be (as per tense) + V3 + by + subject.'],
@@ -95,7 +95,7 @@ CH['10-english-2']={
    Q(['Passive of "She was singing a song."','Passive of "She was singing a song."'],[['A song was sung by her.','A song was being sung by her.','A song is sung by her.','A song has been sung by her.'],['A song was sung by her.','A song was being sung by her.','A song is sung by her.','A song has been sung by her.']],1,['Past Continuous → was/were + being + V3।','Past Continuous → was/were + being + V3.']),
    Q(['Passive of "Open the door."','Passive of "Open the door."'],[['The door is opened.','Let the door be opened.','The door was opened.','Door open.'],['The door is opened.','Let the door be opened.','The door was opened.','Door open.']],1,['Imperative → Let + object + be + V3।','Imperative → Let + object + be + V3.']),
    Q(['Passive of "They will help us."','Passive of "They will help us."'],[['We will be helped by them.','Us will be helped by them.','We will help them.','We are helped by them.'],['We will be helped by them.','Us will be helped by them.','We will help them.','We are helped by them.']],0,['Future → will be + V3; us → we, they → them।','Future → will be + V3; us → we, they → them.'])]};
-CH['10-english-3']={
+CH['10-englishgr-3']={
   notes:[
    ['Direct speech में बोले गए शब्द quotation marks में; Indirect में अपने शब्दों में, अक्सर "that" के साथ।','Direct speech gives the exact words in quotation marks; indirect speech reports them, often with "that".'],
    ['Reporting verb: said to → told (statement), asked (question), ordered/requested (command/request)।','Reporting verb: said to → told (statement), asked (question), ordered/requested (command/request).'],
@@ -107,7 +107,7 @@ CH['10-english-3']={
    Q(['She said, "I will go tomorrow."','She said, "I will go tomorrow."'],[['She said that she will go tomorrow.','She said that she would go the next day.','She said that I would go tomorrow.','She asked to go tomorrow.'],['She said that she will go tomorrow.','She said that she would go the next day.','She said that I would go tomorrow.','She asked to go tomorrow.']],1,['will → would, tomorrow → the next day।','will → would, tomorrow → the next day.']),
    Q(['He said to me, "Where do you live?"','He said to me, "Where do you live?"'],[['He asked me where I lived.','He told me where do I live.','He asked me where did I live.','He said me where I live.'],['He asked me where I lived.','He told me where do I live.','He asked me where did I live.','He said me where I live.']],0,['Question → asked; do you live → I lived (statement order)।','Question → asked; do you live → I lived (statement order).']),
    Q(['"Please help me," she said to him.','"Please help me," she said to him.'],[['She told him to help me.','She requested him to help her.','She asked help.','She said him please help.'],['She told him to help me.','She requested him to help her.','She asked help.','She said him please help.']],1,['Please → requested + to; me → her।','Please → requested + to; me → her.'])]};
-CH['10-english-4']={
+CH['10-englishgr-4']={
   notes:[
    ['"a" consonant (व्यंजन) की आवाज़ से पहले: a book, a university (यू की आवाज़), a one-rupee note (वन की आवाज़)।','"a" before a consonant sound: a book, a university ("yoo" sound), a one-rupee note ("won" sound).'],
    ['"an" vowel (स्वर) की आवाज़ से पहले: an apple, an hour (h silent), an honest man, an MLA (एम की आवाज़)।','"an" before a vowel sound: an apple, an hour (silent h), an honest man, an MLA ("em" sound).'],
@@ -119,7 +119,7 @@ CH['10-english-4']={
    Q(['She studies in ___ university.','She studies in ___ university.'],[['a','an','the','no article'],['a','an','the','no article']],0,['university की आवाज़ "यू" (consonant) से शुरू होती है।','University starts with a "yoo" (consonant) sound.']),
    Q(['___ sun rises in the east.','___ sun rises in the east.'],[['A','An','The','No article'],['A','An','The','No article']],2,['सूरज एक ही है (अनोखा), इसलिए the।','There is only one sun (unique), so the.']),
    Q(['I waited for ___ hour.','I waited for ___ hour.'],[['a','an','the','no article'],['a','an','the','no article']],1,['hour में h silent है।','The h in hour is silent.'])]};
-CH['10-english-5']={
+CH['10-englishgr-5']={
   notes:[
    ['Formal letter / Application (प्रधानाचार्य, अधिकारी को): To, The Principal, school का नाम और पता → Date → Subject → Sir/Madam → Body → Yours obediently → नाम, class, roll no.','Formal letter / application (to principal, officer): To, The Principal, school name and address → Date → Subject → Sir/Madam → Body → Yours obediently → name, class, roll no.'],
    ['Subject line एक लाइन में साफ़ बताओ, जैसे "Application for sick leave"।','State the subject clearly in one line, e.g. "Application for sick leave".'],
@@ -131,7 +131,7 @@ CH['10-english-5']={
    Q(['Formal letter में कौन सा हिस्सा ज़रूरी है जो informal में नहीं होता?','Which part is needed in a formal letter but not informal?'],[['Date','Subject','Name','Body'],['Date','Subject','Name','Body']],1,['Subject line पढ़ने वाले को तुरंत विषय बताती है।','The subject line tells the reader the topic at once.']),
    Q(['दोस्त को letter किस तरह का है?','A letter to a friend is?'],[['Formal','Informal','Application','Notice'],['Formal','Informal','Application','Notice']],1,['परिवार और दोस्तों को informal letter।','Letters to family and friends are informal.']),
    Q(['Sick leave application का सही subject?','Correct subject for a sick leave application?'],[['Hello Sir','Application for sick leave','My fever','Dear Principal'],['Hello Sir','Application for sick leave','My fever','Dear Principal']],1,['Subject छोटा और साफ़ होना चाहिए।','The subject should be short and clear.'])]};
-CH['10-sanskrit-1']={
+CH['10-sanskritgr-1']={
   notes:[
    ['संस्कृत में संज्ञा के रूप 7 विभक्तियों (+ संबोधन) और 3 वचनों (एकवचन, द्विवचन, बहुवचन) में बदलते हैं।','In Sanskrit, nouns change in 7 cases (+ vocative) and 3 numbers (singular, dual, plural).'],
    ['बालक (अकारांत पुल्लिंग) प्रथमा: बालकः, बालकौ, बालकाः। द्वितीया: बालकम्, बालकौ, बालकान्।','Balak (masculine, a-ending) nominative: balakah, balakau, balakah. Accusative: balakam, balakau, balakan.'],
@@ -143,7 +143,7 @@ CH['10-sanskrit-1']={
    Q(['"बालक" षष्ठी एकवचन?','"Balak" genitive singular?'],[['बालकेन','बालकाय','बालकस्य','बालके'],['balakena','balakaya','balakasya','balake']],2,['षष्ठी (संबंध, "का/की/के") = बालकस्य।','Genitive ("of") = balakasya.']),
    Q(['"बालकेन" कौन सी विभक्ति है?','"Balakena" is which case?'],[['प्रथमा','द्वितीया','तृतीया','सप्तमी'],['Nominative','Accusative','Instrumental','Locative']],2,['तृतीया एकवचन (से/द्वारा)।','Instrumental singular ("by/with").']),
    Q(['"बालकेषु" कौन सा रूप है?','"Balakeshu" is which form?'],[['सप्तमी बहुवचन','षष्ठी बहुवचन','तृतीया बहुवचन','प्रथमा बहुवचन'],['Locative plural','Genitive plural','Instrumental plural','Nominative plural']],0,['सप्तमी (में/पर) बहुवचन।','Locative ("in/on") plural.'])]};
-CH['10-sanskrit-2']={
+CH['10-sanskritgr-2']={
   notes:[
    ['धातु = क्रिया का मूल रूप, जैसे पठ् (पढ़ना), गम् (जाना)। रूप लकार, पुरुष और वचन से बदलते हैं।','Dhatu = root of a verb, e.g. path (read), gam (go). Forms change by tense/mood (lakar), person and number.'],
    ['मुख्य लकार: लट् (वर्तमान), लृट् (भविष्य), लङ् (भूत), लोट् (आज्ञा), विधिलिङ् (चाहिए)।','Main lakars: lat (present), lrit (future), lang (past), lot (command), vidhiling (should).'],
@@ -155,7 +155,7 @@ CH['10-sanskrit-2']={
    Q(['"पठिष्यति" कौन सा लकार है?','"Pathishyati" is which lakar?'],[['लट्','लृट्','लङ्','लोट्'],['Lat','Lrit','Lang','Lot']],1,['"इष्य" भविष्य काल (लृट्) बताता है।','"ishya" marks the future (lrit).']),
    Q(['"अहम्" के साथ पठ् लट् का रूप?','With "aham", the form of path in lat?'],[['पठति','पठसि','पठामि','पठन्ति'],['pathati','pathasi','pathami','pathanti']],2,['अहम् पठामि = मैं पढ़ता हूँ।','Aham pathami = I read.']),
    Q(['"अपठत्" किस काल का रूप है?','"Apathat" is which tense?'],[['वर्तमान','भूत','भविष्य','आज्ञा'],['Present','Past','Future','Command']],1,['लङ् लकार = भूतकाल; शुरू में "अ" लगता है।','Lang lakar = past; it begins with "a".'])]};
-CH['10-sanskrit-3']={
+CH['10-sanskritgr-3']={
   notes:[
    ['कारक और विभक्ति: कर्ता-प्रथमा, कर्म-द्वितीया, करण-तृतीया, संप्रदान-चतुर्थी, अपादान-पंचमी, संबंध-षष्ठी, अधिकरण-सप्तमी, संबोधन-प्रथमा।','Karak and case: doer-nominative, object-accusative, instrument-instrumental, recipient-dative, separation-ablative, relation-genitive, location-locative, address-vocative.'],
    ['करण (साधन): कलमेन लिखति = कलम से लिखता है। अपादान (अलग होना): वृक्षात् पत्रं पतति = पेड़ से पत्ता गिरता है।','Instrument: kalamena likhati = writes with a pen. Separation: vrikshat patram patati = a leaf falls from the tree.'],
@@ -167,7 +167,7 @@ CH['10-sanskrit-3']={
    Q(['"नमः" के योग में कौन सी विभक्ति?','Which case goes with "namah"?'],[['प्रथमा','द्वितीया','चतुर्थी','षष्ठी'],['Nominative','Accusative','Dative','Genitive']],2,['गणेशाय नमः, गुरवे नमः।','Ganeshaya namah, gurave namah.']),
    Q(['"सह" के योग में कौन सी विभक्ति?','Which case goes with "saha"?'],[['तृतीया','पंचमी','सप्तमी','द्वितीया'],['Instrumental','Ablative','Locative','Accusative']],0,['रामेण सह सीता गच्छति।','Ramena saha Sita gachchhati.']),
    Q(['"कलमेन लिखति" में कलमेन कौन सा कारक है?','In "kalamena likhati", kalamena is which karak?'],[['कर्ता','करण','संप्रदान','अधिकरण'],['Doer','Instrument','Recipient','Location']],1,['कलम साधन है, इसलिए करण कारक (तृतीया)।','The pen is the instrument, so karan (instrumental).'])]};
-CH['10-sanskrit-4']={
+CH['10-sanskritgr-4']={
   notes:[
    ['प्रत्यय धातु के बाद लगकर नया शब्द बनाते हैं।','Pratyay (suffixes) are added after a root to form new words.'],
    ['क्त्वा = "करके": पठ् + क्त्वा = पठित्वा (पढ़कर), गम् + क्त्वा = गत्वा।','ktva = "having done": path + ktva = pathitva (having read), gam + ktva = gatva.'],

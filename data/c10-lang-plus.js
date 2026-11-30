@@ -1,5 +1,5 @@
 // Class 10 language grammar upgrade: more examples + extra questions (10 per topic).
-MORE('10-hindi-1',{ex:[
+MORE('10-hindigr-1',{ex:[
  ['पहचान का आसान तरीका: जुड़ने की जगह पर दो स्वर मिले? → स्वर संधि। व्यंजन बदला? → व्यंजन संधि। विसर्ग (ः) बदला? → विसर्ग संधि।','Easy way: two vowels met at the join? → vowel sandhi. A consonant changed? → consonant sandhi. Visarg (ः) changed? → visarg sandhi.'],
  ['और उदाहरण: हिम + आलय = हिमालय (दीर्घ), महा + उत्सव = महोत्सव (गुण), नमः + ते = नमस्ते (विसर्ग)।','More: him + aalay = himalay (deergh), maha + utsav = mahotsav (gun), namah + te = namaste (visarg).']],
  quiz:[
@@ -9,7 +9,7 @@ MORE('10-hindi-1',{ex:[
   Q(['"देवेंद्र" का संधि-विच्छेद?','Split "devendra".'],[['देव + इंद्र','देवे + इंद्र','देव + एंद्र','दे + वेंद्र'],['Dev + indra','Deve + indra','Dev + endra','De + vendra']],0,['अ + इ = ए, गुण संधि।','a + i = e, gun sandhi.']),
   Q(['"नयन" में कौन सी संधि?','Which sandhi is in "nayan"?'],[['गुण','अयादि','यण','दीर्घ'],['Gun','Ayadi','Yan','Deergh']],1,['ने + अन: ए + अ = अय, अयादि संधि।','Ne + an: e + a = ay, ayadi sandhi.']),
   Q(['"सदाचार" का संधि-विच्छेद?','Split "sadachar".'],[['सत् + आचार','सदा + चार','सद + आचार','स + दाचार'],['Sat + aachar','Sada + char','Sad + aachar','Sa + dachar']],0,['त् बदलकर द् हुआ, व्यंजन संधि।','t became d, consonant sandhi.'])]});
-MORE('10-hindi-2',{ex:[
+MORE('10-hindigr-2',{ex:[
  ['पहचान की कुंजी: बीच में "का/की/के/से/में" लगे → तत्पुरुष; "और" लगे → द्वंद्व; पहला शब्द संख्या → द्विगु; विशेषण + संज्ञा → कर्मधारय; किसी तीसरे का नाम निकले → बहुव्रीहि।','Key: "ka/ki/ke/se/mein" fits in the middle → tatpurush; "and" → dwandwa; first word a number → dwigu; adjective + noun → karmadharay; names someone else → bahuvreehi.'],
  ['और उदाहरण: रसोईघर = रसोई के लिए घर (तत्पुरुष), पीतांबर = पीला है जो वस्त्र (कर्मधारय), पंचवटी = पाँच वटों का समूह (द्विगु), लंबोदर = लंबा है उदर जिसका = गणेश (बहुव्रीहि)।','More: rasoighar = house for cooking (tatpurush), peetambar = cloth that is yellow (karmadharay), panchvati = group of five banyans (dwigu), lambodar = one with a big belly = Ganesh (bahuvreehi).']],
  quiz:[
@@ -19,7 +19,7 @@ MORE('10-hindi-2',{ex:[
   Q(['"नीलकमल" में कौन सा समास?','Which samas is "neelkamal"?'],[['कर्मधारय','द्वंद्व','बहुव्रीहि','द्विगु'],['Karmadharay','Dwandwa','Bahuvreehi','Dwigu']],0,['नीला (विशेषण) + कमल (संज्ञा)।','Blue (adjective) + lotus (noun).']),
   Q(['"राजपुत्र" का विग्रह?','Vigrah of "rajputra"?'],[['राजा का पुत्र','राजा और पुत्र','राजा है जो पुत्र','पुत्र का राजा'],['Son of the king','King and son','Son who is king','King of the son']],0,['"का" लगा, तत्पुरुष।','"ka" fits, tatpurush.']),
   Q(['"यथाशक्ति" में कौन सा समास?','Which samas is "yathashakti"?'],[['अव्ययीभाव','तत्पुरुष','द्वंद्व','बहुव्रीहि'],['Avyayibhav','Tatpurush','Dwandwa','Bahuvreehi']],0,['"यथा" अव्यय, शक्ति के अनुसार।','"Yatha" is indeclinable: as per strength.'])]});
-MORE('10-hindi-3',{ex:[
+MORE('10-hindigr-3',{ex:[
  ['पहचान: शब्द या वर्ण दोहराए गए → शब्दालंकार। तुलना या कल्पना है → अर्थालंकार।','Spot it: repeated letters or words → shabdalankar. A comparison or imagination → arthalankar.'],
  ['उत्प्रेक्षा उदाहरण: "सोहत ओढ़े पीत पट, स्याम सलोने गात। मनहुँ नीलमनि सैल पर, आतप परयो प्रभात।" यहाँ "मनहुँ" संभावना दिखाता है।','Utpreksha example: "sohat odhe peet pat ... manahun neelmani sail par" — "manahun" (as if) shows imagination.']],
  quiz:[
@@ -29,7 +29,7 @@ MORE('10-hindi-3',{ex:[
   Q(['यमक और श्लेष में अंतर?','Difference between yamak and shlesh?'],[['यमक में शब्द दोहराता है, श्लेष में एक बार आकर कई अर्थ','दोनों एक जैसे','श्लेष में शब्द दोहराता है','कोई नहीं'],['Yamak repeats the word; shlesh uses it once with many meanings','Both are the same','Shlesh repeats the word','None']],0,['यमक: कनक कनक; श्लेष: "पानी" (चमक, इज़्ज़त, जल)।','Yamak: kanak kanak; shlesh: "paani" (shine, honour, water).']),
   Q(['उपमा में "वाचक शब्द" कौन सा है?','Which is a "comparison word" in upma?'],[['सा, सी, सम, जैसा','मानो','और','लेकिन'],['Sa, si, sam, jaisa','Mano','And','But']],0,['"मानो" उत्प्रेक्षा का है।','"Mano" belongs to utpreksha.']),
   Q(['"मैया मैं तो चंद्र-खिलौना लैहों" में कौन सा अलंकार?','Which alankar is in "maiya main to chandra-khilauna laihon"?'],[['रूपक','यमक','अनुप्रास','उत्प्रेक्षा'],['Roopak','Yamak','Anupras','Utpreksha']],0,['चंद्रमा को ही खिलौना मान लिया।','The moon itself is taken as a toy.'])]});
-MORE('10-hindi-4',{ex:[
+MORE('10-hindigr-4',{ex:[
  ['रस समझने का तरीका: कविता पढ़कर दिल में क्या भाव जागा? हँसी आई → हास्य; दुख हुआ → करुण; जोश आया → वीर; डर लगा → भयानक।','How to find ras: what feeling did the poem raise? Laughter → hasya; sadness → karun; courage → veer; fear → bhayanak.'],
  ['वीर रस उदाहरण: "बुंदेले हरबोलों के मुँह हमने सुनी कहानी थी, खूब लड़ी मर्दानी वह तो झाँसी वाली रानी थी।"','Veer ras example: "khoob ladi mardani vah to Jhansi wali Rani thi" (she fought bravely, the Queen of Jhansi).']],
  quiz:[
@@ -39,7 +39,7 @@ MORE('10-hindi-4',{ex:[
   Q(['रौद्र रस का स्थायी भाव?','Sthayi bhav of raudra ras?'],[['क्रोध','भय','हास','शोक'],['Krodh (anger)','Bhay','Haas','Shok']],0,['गुस्से का वर्णन।','A description of anger.']),
   Q(['शांत रस का स्थायी भाव?','Sthayi bhav of shant ras?'],[['निर्वेद','रति','उत्साह','जुगुप्सा'],['Nirved (detachment)','Rati','Utsah','Jugupsa']],0,['संसार से विरक्ति, शांति।','Detachment from the world, peace.']),
   Q(['वात्सल्य रस किससे जुड़ा है?','Vatsalya ras is about?'],[['बच्चों के प्रति प्रेम','युद्ध','डर','घृणा'],['Love for children','War','Fear','Disgust']],0,['सूरदास के बाल-कृष्ण के पद इसके उदाहरण हैं।','Surdas\'s verses on child Krishna are examples.'])]});
-MORE('10-hindi-5',{ex:[
+MORE('10-hindigr-5',{ex:[
  ['बदलाव का अभ्यास: सरल "मेहनत करके वह पास हुआ" → संयुक्त "उसने मेहनत की और वह पास हो गया" → मिश्र "क्योंकि उसने मेहनत की, इसलिए वह पास हुआ"।','Conversion practice: simple "Working hard, he passed" → compound "He worked hard and he passed" → complex "Because he worked hard, he passed".'],
  ['आज्ञावाचक: "दरवाज़ा बंद करो।" इच्छावाचक: "भगवान आपका भला करे।" विस्मयादिबोधक: "वाह! कितना सुंदर दृश्य है!"','Imperative: "Shut the door." Wish: "May God bless you." Exclamatory: "Wow! What a lovely view!"']],
  quiz:[
@@ -49,7 +49,7 @@ MORE('10-hindi-5',{ex:[
   Q(['"यदि बारिश होगी तो फसल अच्छी होगी" कौन सा वाक्य?','"If it rains, the crop will be good" is which kind?'],[['संकेतवाचक','इच्छावाचक','प्रश्नवाचक','आज्ञावाचक'],['Conditional','Wish','Interrogative','Imperative']],0,['एक काम दूसरे पर निर्भर (यदि...तो)।','One action depends on another (if...then).']),
   Q(['"वह मेहनत करके पास हुआ" कौन सा वाक्य?','"Working hard, he passed" is which kind?'],[['सरल','संयुक्त','मिश्र','निषेधवाचक'],['Simple','Compound','Complex','Negative']],0,['"करके" से एक ही मुख्य क्रिया (पास हुआ)।','With "karke" there is one main verb (passed).']),
   Q(['"जो मेहनत करता है, वह सफल होता है" कौन सा वाक्य?','"One who works hard succeeds" is which kind?'],[['मिश्र','सरल','संयुक्त','आज्ञावाचक'],['Complex','Simple','Compound','Imperative']],0,['"जो...वह" से आश्रित उपवाक्य।','A dependent clause with "jo...vah".'])]});
-MORE('10-hindi-6',{ex:[
+MORE('10-hindigr-6',{ex:[
  ['वाक्य में प्रयोग: "परीक्षा का नाम सुनते ही रोहन के हाथ-पाँव फूल गए।" (घबरा गया)','In a sentence: "Hearing about the exam, Rohan\'s haath-paanv phool gaye." (he panicked)'],
  ['लोकोक्ति प्रयोग: "पढ़ाई तो की नहीं, अब कहते हो पेपर कठिन था, नाच न जाने आँगन टेढ़ा!"','Lokokti in use: "You did not study and now blame the hard paper: naach na jaane aangan tedha!"']],
  quiz:[
@@ -59,7 +59,7 @@ MORE('10-hindi-6',{ex:[
   Q(['"अंगूठा दिखाना" का अर्थ?','Meaning of "angootha dikhana"?'],[['मना कर देना','तारीफ़ करना','चोट लगना','गिनती करना'],['To refuse','To praise','To get hurt','To count']],0,['समय पर मदद से इनकार।','Refusing help when needed.']),
   Q(['"दूर के ढोल सुहावने" का अर्थ?','Meaning of "door ke dhol suhavane"?'],[['दूर की चीज़ें अच्छी लगती हैं','ढोल बजाना','संगीत सीखना','पास रहना'],['Distant things seem pleasant','Playing drums','Learning music','Staying close']],0,['पास जाकर असलियत पता चलती है।','The truth is known up close.']),
   Q(['मुहावरा और लोकोक्ति में अंतर?','Difference between muhavara and lokokti?'],[['मुहावरा वाक्यांश, लोकोक्ति पूरा वाक्य','दोनों एक','मुहावरा पूरा वाक्य','लोकोक्ति एक शब्द'],['Muhavara is a phrase, lokokti a full sentence','Both same','Muhavara is a full sentence','Lokokti is one word']],0,['मुहावरे को वाक्य में जोड़कर इस्तेमाल करते हैं।','A muhavara is used inside a sentence.'])]});
-MORE('10-english-1',{ex:[
+MORE('10-englishgr-1',{ex:[
  ['Tense table (play): Present — play/plays, is playing, has played, has been playing. Past — played, was playing, had played, had been playing. Future — will play, will be playing, will have played, will have been playing.','Tense table (play): Present — play/plays, is playing, has played, has been playing. Past — played, was playing, had played, had been playing. Future — will play, will be playing, will have played, will have been playing.'],
  ['since vs for: She has been studying since 7 o\'clock (समय का बिंदु)। She has been studying for two hours (अवधि)।','since vs for: She has been studying since 7 o\'clock (point of time). She has been studying for two hours (period).']],
  quiz:[
@@ -69,7 +69,7 @@ MORE('10-english-1',{ex:[
   Q(['I ___ my homework every evening.','I ___ my homework every evening.'],[['does','do','doing','did'],['does','do','doing','did']],1,['I के साथ V1 बिना s।','With I, V1 without s.']),
   Q(['She ___ dinner when the phone rang.','She ___ dinner when the phone rang.'],[['cooks','was cooking','is cooking','cooked'],['cooks','was cooking','is cooking','cooked']],1,['भूतकाल में चल रहा काम → Past Continuous।','An action going on in the past → Past Continuous.']),
   Q(['We ___ Patna next week.','We ___ Patna next week.'],[['visited','will visit','visit','have visited'],['visited','will visit','visit','have visited']],1,['next week → Future।','next week → Future.'])]});
-MORE('10-english-2',{ex:[
+MORE('10-englishgr-2',{ex:[
  ['Passive table: is/am/are + V3 (Present), was/were + V3 (Past), will be + V3 (Future), is being + V3 (Present Continuous), has been + V3 (Present Perfect)।','Passive table: is/am/are + V3 (Present), was/were + V3 (Past), will be + V3 (Future), is being + V3 (Present Continuous), has been + V3 (Present Perfect).'],
  ['उदाहरण: Mohan has done the work → The work has been done by Mohan.','Example: Mohan has done the work → The work has been done by Mohan.']],
  quiz:[
@@ -79,7 +79,7 @@ MORE('10-english-2',{ex:[
   Q(['"The letter is being written" किस tense का passive है?','"The letter is being written" is passive of which tense?'],[['Present Continuous','Simple Present','Simple Past','Future'],['Present Continuous','Simple Present','Simple Past','Future']],0,['is being + V3।','is being + V3.']),
   Q(['Passive में V का कौन सा रूप लगता है?','Which verb form is used in passive?'],[['V1','V2','V3','V-ing'],['V1','V2','V3','V-ing']],2,['हमेशा V3 (past participle)।','Always V3 (past participle).']),
   Q(['Passive of "Do not touch the wire."','Passive of "Do not touch the wire."'],[['Let the wire not be touched.','The wire is not touched.','Wire do not touch.','Let not touch wire.'],['Let the wire not be touched.','The wire is not touched.','Wire do not touch.','Let not touch wire.']],0,['Negative imperative → Let + object + not be + V3।','Negative imperative → Let + object + not be + V3.'])]});
-MORE('10-english-3',{ex:[
+MORE('10-englishgr-3',{ex:[
  ['Step by step: Ram said to me, "I am going to Patna today." → 1) said to → told 2) comma-quotes हटाओ, that लगाओ 3) I → he 4) am → was 5) today → that day → Ram told me that he was going to Patna that day.','Step by step: Ram said to me, "I am going to Patna today." → 1) said to → told 2) remove quotes, add that 3) I → he 4) am → was 5) today → that day → Ram told me that he was going to Patna that day.'],
  ['Yes/No question में "if/whether": He said to me, "Are you ready?" → He asked me if I was ready.','Yes/No questions take "if/whether": He said to me, "Are you ready?" → He asked me if I was ready.']],
  quiz:[
@@ -89,7 +89,7 @@ MORE('10-english-3',{ex:[
   Q(['"here" indirect में बनता है:','"here" in indirect speech becomes:'],[['there','now','then','that'],['there','now','then','that']],0,['here → there, now → then।','here → there, now → then.']),
   Q(['He says, "I am happy." (reporting verb present)','He says, "I am happy." (reporting verb present)'],[['He says that he is happy.','He said that he was happy.','He says that he was happy.','He told he is happy.'],['He says that he is happy.','He said that he was happy.','He says that he was happy.','He told he is happy.']],0,['Reporting verb present हो तो tense नहीं बदलता।','If the reporting verb is present, the tense does not change.']),
   Q(['She said, "I can swim."','She said, "I can swim."'],[['She said that she could swim.','She said that she can swim.','She said I could swim.','She told can swim.'],['She said that she could swim.','She said that she can swim.','She said I could swim.','She told can swim.']],0,['can → could।','can → could.'])]});
-MORE('10-english-4',{ex:[
+MORE('10-englishgr-4',{ex:[
  ['आवाज़ से सोचो: "an MLA" (एम), "a European" (यू), "a one-day match" (वन), "an hour" (ऑवर)।','Think of the sound: "an MLA" (em), "a European" (yoo), "a one-day match" (won), "an hour" (our).'],
  ['पहली बार ज़िक्र पर a/an, दूसरी बार the: I saw a dog. The dog was black.','First mention a/an, second mention the: I saw a dog. The dog was black.']],
  quiz:[
@@ -99,7 +99,7 @@ MORE('10-english-4',{ex:[
   Q(['___ Ganga is a holy river.','___ Ganga is a holy river.'],[['A','An','The','No article'],['A','An','The','No article']],2,['नदियों के नाम के साथ the।','Rivers take the.']),
   Q(['It was ___ one-day match.','It was ___ one-day match.'],[['a','an','the','no article'],['a','an','the','no article']],0,['one "वन" (consonant sound)।','one starts with a "won" (consonant) sound.']),
   Q(['He goes to school by ___ bus.','He goes to school by ___ bus.'],[['a','an','the','no article'],['a','an','the','no article']],3,['by + साधन (bus, train) में article नहीं।','No article with by + transport (bus, train).'])]});
-MORE('10-english-5',{ex:[
+MORE('10-englishgr-5',{ex:[
  ['नमूना: To, The Principal, Govt. High School, Patna. Date: 30 Nov 2026. Subject: Application for sick leave. Sir, I am suffering from fever since yesterday, so I cannot come to school for two days. Kindly grant me leave for 1st and 2nd December. Yours obediently, Rahul Kumar, Class X, Roll No. 15','Sample: To, The Principal, Govt. High School, Patna. Date: 30 Nov 2026. Subject: Application for sick leave. Sir, I am suffering from fever since yesterday, so I cannot come to school for two days. Kindly grant me leave for 1st and 2nd December. Yours obediently, Rahul Kumar, Class X, Roll No. 15'],
  ['दोस्त को पत्र की शुरुआत: Dear Amit, I am fine here and hope you are also fine. ... अंत: Your loving friend, Rahul।','Opening of a letter to a friend: Dear Amit, I am fine here and hope you are also fine. ... Ending: Your loving friend, Rahul.']],
  quiz:[
@@ -109,7 +109,7 @@ MORE('10-english-5',{ex:[
   Q(['Application की भाषा कैसी हो?','What should the language of an application be?'],[['विनम्र और छोटी','गुस्से वाली','बहुत लंबी','मज़ाकिया'],['Polite and short','Angry','Very long','Funny']],0,['साफ़, विनम्र, मुद्दे पर।','Clear, polite, to the point.']),
   Q(['"Kindly grant me leave" किस हिस्से में आता है?','"Kindly grant me leave" comes in which part?'],[['Body का अंत (निवेदन)','Subject','Address','Date'],['End of body (request)','Subject','Address','Date']],0,['पहले कारण, फिर निवेदन।','First the reason, then the request.']),
   Q(['Formal letter में "Yours faithfully" कब?','When is "Yours faithfully" used in a formal letter?'],[['किसी अधिकारी/संपादक को','दोस्त को','माँ को','भाई को'],['To an official/editor','To a friend','To mother','To a brother']],0,['Principal को student "Yours obediently" भी लिखते हैं।','Students also write "Yours obediently" to the principal.'])]});
-MORE('10-sanskrit-1',{ex:[
+MORE('10-sanskritgr-1',{ex:[
  ['वाक्य में प्रयोग: बालकः पठति (बालक पढ़ता है), बालकाः खेलन्ति (बालक खेलते हैं), बालकस्य पुस्तकम् (बालक की किताब)।','In sentences: balakah pathati (the boy reads), balakah khelanti (the boys play), balakasya pustakam (the boy\'s book).'],
  ['लता (आकारांत स्त्रीलिंग): लता, लते, लताः; लताम्; लतया; लतायै; लतायाः; लतायाम्।','Lata (aa-ending feminine): lata, late, latah; latam; lataya; latayai; latayah; latayam.']],
  quiz:[
@@ -119,7 +119,7 @@ MORE('10-sanskrit-1',{ex:[
   Q(['"बालकात्" कौन सी विभक्ति?','"Balakat" is which case?'],[['पंचमी','चतुर्थी','तृतीया','षष्ठी'],['Ablative','Dative','Instrumental','Genitive']],0,['पंचमी (से, अलग होना)।','Ablative ("from").']),
   Q(['"लता" तृतीया एकवचन?','"Lata" instrumental singular?'],[['लतया','लताम्','लतायाः','लते'],['lataya','latam','latayah','late']],0,['लतया = लता से/द्वारा।','Lataya = by/with the creeper.']),
   Q(['"बालकानाम्" कौन सा रूप?','"Balakanam" is which form?'],[['षष्ठी बहुवचन','सप्तमी बहुवचन','तृतीया बहुवचन','द्वितीया बहुवचन'],['Genitive plural','Locative plural','Instrumental plural','Accusative plural']],0,['बालकों का।','Of the boys.'])]});
-MORE('10-sanskrit-2',{ex:[
+MORE('10-sanskritgr-2',{ex:[
  ['गम् (जाना) लट्: गच्छति, गच्छतः, गच्छन्ति; गच्छसि; गच्छामि। उदाहरण: अहं विद्यालयं गच्छामि (मैं स्कूल जाता हूँ)।','Gam (go) lat: gachchhati, gachchhatah, gachchhanti; gachchhasi; gachchhami. Example: aham vidyalayam gachchhami (I go to school).'],
  ['पुरुष-वचन मिलाओ: सः → प्रथम एक (पठति), तौ → प्रथम द्वि (पठतः), ते → प्रथम बहु (पठन्ति), त्वम् → मध्यम एक (पठसि), वयम् → उत्तम बहु (पठामः)।','Match person and number: sah → 3rd sg (pathati), tau → 3rd dual (pathatah), te → 3rd pl (pathanti), tvam → 2nd sg (pathasi), vayam → 1st pl (pathamah).']],
  quiz:[
@@ -129,7 +129,7 @@ MORE('10-sanskrit-2',{ex:[
   Q(['"पठतु" कौन सा लकार?','"Pathatu" is which lakar?'],[['लोट् (आज्ञा)','लट्','लृट्','लङ्'],['Lot (command)','Lat','Lrit','Lang']],0,['वह पढ़े (आज्ञा/प्रार्थना)।','Let him read (command/request).']),
   Q(['"तौ" के साथ पठ् लट्?','With "tau", path in lat?'],[['पठतः','पठति','पठन्ति','पठावः'],['pathatah','pathati','pathanti','pathavah']],0,['प्रथम पुरुष द्विवचन।','3rd person dual.']),
   Q(['लृट् लकार किस काल के लिए?','Lrit lakar is for which time?'],[['भविष्य','वर्तमान','भूत','आज्ञा'],['Future','Present','Past','Command']],0,['पठिष्यति = पढ़ेगा।','Pathishyati = will read.'])]});
-MORE('10-sanskrit-3',{ex:[
+MORE('10-sanskritgr-3',{ex:[
  ['वाक्य: रामः (कर्ता) बाणेन (करण) रावणं (कर्म) हन्ति। राम बाण से रावण को मारता है।','Sentence: Ramah (doer) banena (instrument) Ravanam (object) hanti. Ram kills Ravan with an arrow.'],
  ['बालकः गृहात् (अपादान) विद्यालयं गच्छति। गुरवे (संप्रदान) नमः। वृक्षे (अधिकरण) खगाः सन्ति।','Balakah grihat (from home) vidyalayam gachchhati. Gurave (to the teacher) namah. Vrikshe (on the tree) khagah santi.']],
  quiz:[
@@ -139,7 +139,7 @@ MORE('10-sanskrit-3',{ex:[
   Q(['"ग्रामं परितः वृक्षाः सन्ति" में "परितः" के योग में?','In "gramam paritah vrikshah santi", "paritah" takes?'],[['द्वितीया','तृतीया','चतुर्थी','पंचमी'],['Accusative','Instrumental','Dative','Ablative']],0,['परितः (चारों ओर) के साथ द्वितीया।','Paritah (around) takes accusative.']),
   Q(['संबंध कारक की विभक्ति?','Case for relation (sambandh)?'],[['षष्ठी','सप्तमी','पंचमी','प्रथमा'],['Genitive','Locative','Ablative','Nominative']],0,['का, की, के।','"of".']),
   Q(['"हे राम!" में कौन सा कारक?','"He Ram!" is which karak?'],[['संबोधन','कर्ता','कर्म','करण'],['Vocative (address)','Doer','Object','Instrument']],0,['पुकारना = संबोधन (प्रथमा)।','Calling someone = vocative.'])]});
-MORE('10-sanskrit-4',{ex:[
+MORE('10-sanskritgr-4',{ex:[
  ['वाक्य: सः भोजनं कृत्वा विद्यालयं गच्छति (खाना खाकर स्कूल जाता है)। छात्रः पठितुं विद्यालयं गच्छति (पढ़ने के लिए)।','Sentences: sah bhojanam kritva vidyalayam gachchhati (having eaten, he goes to school). Chhatrah pathitum vidyalayam gachchhati (goes to school to study).'],
  ['उपसर्ग के साथ: प्र + नम् + ल्यप् = प्रणम्य (प्रणाम करके), सम् + पूज् + ल्यप् = सम्पूज्य।','With prefixes: pra + nam + lyap = pranamya (having bowed), sam + puj + lyap = sampujya.']],
  quiz:[
