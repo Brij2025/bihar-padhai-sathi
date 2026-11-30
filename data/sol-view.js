@@ -7,6 +7,9 @@
 // answer = 'same in both' | [hi,en].  In any text {a|b} draws a stacked fraction a over b.
 window.SOL=window.SOL||{};
 window.SX=(k,ex,qs)=>{(window.SOL[k]=window.SOL[k]||[]).push({ex,qs})};
+// Math lines are shared by both languages; these few Hindi words in them are swapped in English mode.
+window.SOLDICT=[[/वर्ग मीटर/g,'sq m'],[/वर्ग सेमी/g,'sq cm'],[/घन सेमी/g,'cu cm'],[/घन मीटर/g,'cu m'],[/सेमी/g,'cm'],[/किमी/g,'km'],[/मीटर/g,'m'],[/शून्यकों का योग/g,'Sum of zeroes'],[/शून्यकों का गुणनफल/g,'Product of zeroes'],[/(\S+) के गुणज/g,'Multiples of $1'],[/पहला साझा गुणज/g,'First common multiple'],[/मानक रूप/g,'Standard form'],[/गुणनफल/g,'Product'],[/योग/g,'Sum'],[/जाँच/g,'Check'],[/यहाँ/g,'Here'],[/ और /g,' and '],[/ या /g,' or '],[/(\S+) से गुणा/g,'multiply by $1'],[/इसलिए/g,'so'],[/अतः/g,'Hence'],[/मान लीजिए/g,'Let'],[/जहाँ/g,'where'],[/रखने पर/g,'putting'],[/उत्तर/g,'Answer'],[/सत्यापन/g,'Verification'],[/बायाँ पक्ष/g,'LHS'],[/दायाँ पक्ष/g,'RHS'],[/रुपये/g,'rupees'],[/घंटे/g,'hours'],[/मिनट/g,'minutes'],[/वर्ष/g,'years']];
+window.SOLEN=x=>window.SOLDICT.reduce((a,[r,v])=>a.replace(r,v),x);
 window.SOLVIEW=function(c,id,n,api){
  const {t,crumb,app,UI,s}=api;
  const key=c+'-'+id+'-'+n,E=window.SOL[key];
@@ -28,8 +31,9 @@ window.SOLVIEW=function(c,id,n,api){
  const sub=x=>(x==null?'':String(t(x))).replace(/<(?=[\s\d=(−-])/g,'&lt;').replace(/\{([^{}|]+)\|([^{}]+)\}/g,'<span class="fr"><span>$1</span><span>$2</span></span>');
  const U={sol:['हल देखें','See Solution'],hide:['हल छिपाएँ','Hide Solution'],c:['मूल बात (Concept)','Basic concept'],a:['उत्तर','Answer'],w:['ध्यान दें (आम गलती)','Watch out (common mistake)'],m:['तरीका','Method'],ex:['प्रश्नावली','Exercise'],
   head:['NCERT हल','NCERT Solutions'],tip:['पहले खुद हल करने की कोशिश करें, फिर "हल देखें" दबाकर मिलाएँ।','Try it yourself first, then press "See Solution" to check.'],none:['इस अध्याय के हल जल्दी आ रहे हैं।','Solutions for this chapter are coming soon.'],back:['अध्याय पर वापस','Back to chapter']};
- const steps=a=>'<ol class="stp">'+(a||[]).map(x=>{if(typeof x==='string')return '<li><div class="m">'+sub(x)+'</div></li>';if(x.length===2)return '<li>'+sub(x)+'</li>';return '<li><div class="m">'+sub(x[0])+'</div><div class="r">'+sub([x[1],x[2]])+'</div></li>'}).join('')+'</ol>';
- const ans=a=>a==null?'':'<div class="ans">✅ '+t(U.a)+': '+sub(a)+'</div>';
+ const mt=x=>typeof x==='string'&&t(['h','e'])==='e'?window.SOLEN(x):x;// a math line may also be [hi,en]
+ const steps=a=>'<ol class="stp">'+(a||[]).map(x=>{if(typeof x==='string')return '<li><div class="m">'+sub(mt(x))+'</div></li>';if(x.length===2)return '<li>'+sub(x)+'</li>';if(Array.isArray(x[0]))x=[t(x[0]),x[1],x[2]];return '<li><div class="m">'+sub(mt(x[0]))+'</div><div class="r">'+sub([x[1],x[2]])+'</div></li>'}).join('')+'</ol>';
+ const ans=a=>a==null?'':'<div class="ans">✅ '+t(U.a)+': '+sub(mt(a))+'</div>';
  const body=(q,par)=>{const c=q.c||(par&&par.c),w=q.w||(par&&par.w);let h=c?'<div class="cpt"><b>💡 '+t(U.c)+':</b> '+sub(c)+'</div>':'';
   if(q.m)h+=q.m.map((m,i)=>'<div class="mth"><h4>'+t(U.m)+' '+(i+1)+(m.t?': '+sub(m.t):'')+'</h4>'+steps(m.s)+ans(m.a)+'</div>').join('');else h+=steps(q.s)+ans(q.a);
   if(w)h+='<div class="wrn"><b>⚠️ '+t(U.w)+':</b> '+sub(w)+'</div>';return h};
