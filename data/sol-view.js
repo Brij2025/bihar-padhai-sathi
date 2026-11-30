@@ -25,10 +25,10 @@ window.SOLVIEW=function(c,id,n,api){
  '.stp{margin:0;padding-left:1.6em}.stp li{margin:8px 0}.stp .m{font-weight:700;font-size:17px;overflow-wrap:anywhere}.stp .r{color:var(--mut);font-size:15px}'+
  '.ans{margin-top:10px;padding:10px 12px;border-radius:10px;border:2px solid var(--grn);background:color-mix(in srgb,var(--grn) 13%,var(--bg));font-weight:700}'+
  '.wrn{margin-top:10px;padding:10px 12px;border-radius:10px;border:2px dashed var(--red);font-size:15px}'+
- '.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.15}.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}.fr>span:last-child{padding:0 3px}';
+ '.ov{text-decoration:overline}.fr sup,.m sup{font-size:.75em}.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.15}.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}.fr>span:last-child{padding:0 3px}';
  document.head.appendChild(st)}
  const ch=s&&s.ch?s.ch[n-1]:null;
- const sub=x=>(x==null?'':String(t(x))).replace(/<(?=[\s\d=(−-])/g,'&lt;').replace(/\{([^{}|]+)\|([^{}]+)\}/g,'<span class="fr"><span>$1</span><span>$2</span></span>');
+ const sub=x=>(x==null?'':String(t(x))).replace(/<(?=[\s\d=(−-])/g,'&lt;').replace(/\^\{([^{}]+)\}/g,(_,x)=>'<sup>'+x.replace(/\|/g,'/')+'</sup>').replace(/~\{([^{}]+)\}/g,'<span class="ov">$1</span>').replace(/\{([^{}|]+)\|([^{}]+)\}/g,'<span class="fr"><span>$1</span><span>$2</span></span>');
  const U={sol:['हल देखें','See Solution'],hide:['हल छिपाएँ','Hide Solution'],c:['मूल बात (Concept)','Basic concept'],a:['उत्तर','Answer'],w:['ध्यान दें (आम गलती)','Watch out (common mistake)'],m:['तरीका','Method'],ex:['प्रश्नावली','Exercise'],
   head:['NCERT हल','NCERT Solutions'],tip:['पहले खुद हल करने की कोशिश करें, फिर "हल देखें" दबाकर मिलाएँ।','Try it yourself first, then press "See Solution" to check.'],none:['इस अध्याय के हल जल्दी आ रहे हैं।','Solutions for this chapter are coming soon.'],back:['अध्याय पर वापस','Back to chapter']};
  const mt=x=>typeof x==='string'&&t(['h','e'])==='e'?window.SOLEN(x):x;// a math line may also be [hi,en]
