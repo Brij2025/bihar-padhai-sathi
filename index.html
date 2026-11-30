@@ -113,7 +113,7 @@ footer{color:var(--mut);font-size:14px;border-top:2px solid var(--line)}
 <script src="data/c9-english-1.js"></script>
 <script src="data/c9-english-2.js"></script>
 <script src="data/c9-sanskrit-1.js"></script>
-<script src="data/c6-lists.js"></script><script src="data/c6-science-1.js"></script><script src="data/c6-science-2.js"></script><script src="data/c6-maths.js"></script><script src="data/c6-sst-1.js"></script><script src="data/c6-sst-2.js"></script><script src="data/c6-hindi.js"></script><script src="data/c7-lists.js"></script>
+<script src="data/c6-lists.js"></script><script src="data/c6-science-1.js"></script><script src="data/c6-science-2.js"></script><script src="data/c6-maths.js"></script><script src="data/c6-sst-1.js"></script><script src="data/c6-sst-2.js"></script><script src="data/c6-hindi.js"></script><script src="data/c6-english.js"></script><script src="data/c7-lists.js"></script>
 <script src="data/c7-science.js"></script><script src="data/c7-maths-1.js"></script><script src="data/c7-maths-2.js"></script><script src="data/c7-sst-1.js"></script><script src="data/c7-sst-2.js"></script><script src="data/c7-hindi.js"></script><script src="data/c7-english.js"></script><script src="data/c7-sanskrit.js"></script>
 <script src="data/c8-lists.js"></script>
 <script src="data/c8-science-1.js"></script>
@@ -300,19 +300,21 @@ const NB={10:{
  science:[['fecu1','fecu1',12,['क्यूरियोसिटी (विज्ञान)','Curiosity (Science)'],1,12]],
  maths:[['fegp1','fegp1',10,['गणित प्रकाश','Ganita Prakash'],1,10]],
  sst:[['fhes1','fees1',14,['समाज की खोज: भारत और उससे आगे','Exploring Society: India and Beyond'],1,14]],
- hindi:[['fhml1','fhml1',13,['मल्हार','Malhar'],1,13]]}};
+ hindi:[['fhml1','fhml1',13,['मल्हार','Malhar'],1,13]],
+ english:[['fepr1','fepr1',5,['Poorvi','Poorvi'],1,16]]}};
 // First Flight poems sit inside the prose units of the book.
 // Class 10: First Flight poems; class 9: Beehive poems (site lesson -> book unit).
-const POEM={10:{10:1,11:1,12:2,13:3,14:3,15:4,16:4,17:5,18:6,19:7},9:{10:1,11:2,12:3,13:4,14:5,15:6,16:7,17:8},8:{1:1,2:1,3:1,4:2,5:2,6:2,7:3,8:3,9:3,10:4,11:4,12:4,13:5,14:5,15:5},7:{1:1,2:1,3:1,4:2,5:2,6:2,7:3,8:3,9:3,10:4,11:4,12:4,13:5,14:5,15:5}};
+const POEM={10:{10:1,11:1,12:2,13:3,14:3,15:4,16:4,17:5,18:6,19:7},9:{10:1,11:2,12:3,13:4,14:5,15:6,16:7,17:8},8:{1:1,2:1,3:1,4:2,5:2,6:2,7:3,8:3,9:3,10:4,11:4,12:4,13:5,14:5,15:5},7:{1:1,2:1,3:1,4:2,5:2,6:2,7:3,8:3,9:3,10:4,11:4,12:4,13:5,14:5,15:5},6:{1:1,2:1,3:1,4:2,5:2,6:2,7:3,8:3,9:3,10:4,11:4,12:4,13:5,14:5,15:5,16:5}};
 const SSTB={1:1,4:2,5:4,7:3,8:5,9:6,11:8,12:7,13:10,15:9,16:11,17:12,29:13,30:14,31:16,32:17,34:18,36:20,38:19,39:21,40:22};
-const nurl=(b,n)=>NCERT+'?'+b[L?1:0]+'='+n+'-'+b[2];
+// Direct chapter PDF on ncert.nic.in (e.g. textbook/pdf/jesc101.pdf); n=0 gives the book's contents pages (ps.pdf).
+const nurl=(b,n)=>'https://ncert.nic.in/textbook/pdf/'+b[L?1:0]+(n?String(n).padStart(2,'0'):'ps')+'.pdf';
 function bookFor(c,id,n){if(c==10&&id==='sstb'){if(!SSTB[n])return null;id='sst';n=SSTB[n]}
  const bs=(NB[c]||{})[id];if(!bs)return null;const P=POEM[c];if(id==='english'&&P&&P[n])return [bs[0],P[n]];
  const b=bs.find(b=>n>=b[4]&&n<=b[5]);return b?[b,n-b[4]+1]:null}
 function books(s,c,n){const a=u=>'<a class="btn" target="_blank" rel="noopener" href="'+u+'">📘 ';let h;
  const hit=n&&bookFor(c,s.id,n);
  if(hit)h=a(nurl(hit[0],hit[1]))+t(UI.ncertCh)+' ('+t(hit[0][3])+', '+t(UI.chapters)+' '+hit[1]+')</a>';
- else if(!n&&(NB[c]||{})[s.id])h=NB[c][s.id].map(b=>a(nurl(b,1))+t(b[3])+'</a>').join('');
+ else if(!n&&(NB[c]||{})[s.id])h=NB[c][s.id].map(b=>a(nurl(b,0))+t(b[3])+'</a>').join('');
  else h=a(NCERT)+t(UI.ncert)+'</a>';
  return '<div class="books">'+h+'<a class="btn alt" target="_blank" rel="noopener" href="'+BSEB+'">'+t(UI.bseb)+'</a></div>'}
 
