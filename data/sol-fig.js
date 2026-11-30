@@ -2,7 +2,7 @@
 // FIG(width, height, items) -> '<svg…>' string. Everything uses currentColor, so it follows dark mode.
 // items:
 //  ['L',x1,y1,x2,y2,'d'?]        line ('d' = dashed, 'r' = red/highlight, 'dr' both)
-//  ['P',[x1,y1,x2,y2,…],'f'?]    closed polygon ('f' = light fill, 'r' = red outline, 'fr' both)
+//  ['P',[x1,y1,x2,y2,…],'f'?]    closed polygon ('f' = light fill, 'w' = background fill to cut a hole, 'r' = red outline)
 //  ['O',[x1,y1,…],'d'?]          open polyline
 //  ['C',cx,cy,r,'d'|'f'?]        circle
 //  ['T',x,y,'text','s|m|e'?,sz?] text (anchor start/middle/end), default middle, size 13
@@ -18,7 +18,7 @@ const f=n=>Math.round(n*10)/10;
 const col=o=>o&&o.includes('r')?'#d9534f':'currentColor';
 function draw(it){const k=it[0];
  if(k==='L')return '<line x1="'+it[1]+'" y1="'+it[2]+'" x2="'+it[3]+'" y2="'+it[4]+'" stroke="'+col(it[5])+'" stroke-width="2"'+(it[5]&&it[5].includes('d')?' stroke-dasharray="5 4"':'')+'/>';
- if(k==='P'||k==='O')return '<'+(k==='P'?'polygon':'polyline')+' points="'+it[1].join(' ')+'" fill="'+(it[2]&&it[2].includes('f')?'currentColor':'none')+'" fill-opacity="0.12" stroke="'+col(it[2])+'" stroke-width="2" stroke-linejoin="round"'+(it[2]&&it[2].includes('d')?' stroke-dasharray="5 4"':'')+'/>';
+ if(k==='P'||k==='O')return '<'+(k==='P'?'polygon':'polyline')+' points="'+it[1].join(' ')+'" fill="'+(it[2]&&it[2].includes('f')?'currentColor':'none')+'" fill-opacity="0.12" stroke="'+col(it[2])+'" stroke-width="2" stroke-linejoin="round"'+(it[2]&&it[2].includes('w')?' style="fill:var(--card,#fff);fill-opacity:1"':'')+(it[2]&&it[2].includes('d')?' stroke-dasharray="5 4"':'')+'/>';
  if(k==='C')return '<circle cx="'+it[1]+'" cy="'+it[2]+'" r="'+it[3]+'" fill="'+(it[4]&&it[4].includes('f')?'currentColor':'none')+'" fill-opacity="0.12" stroke="'+col(it[4])+'" stroke-width="2"'+(it[4]&&it[4].includes('d')?' stroke-dasharray="5 4"':'')+'/>';
  if(k==='T')return '<text x="'+it[1]+'" y="'+it[2]+'" text-anchor="'+({s:'start',e:'end'}[it[4]]||'middle')+'" font-size="'+Math.max(it[5]||14,13)+'" font-weight="700" fill="currentColor" font-family="Mukta,sans-serif">'+it[3]+'</text>';
  if(k==='D')return '<circle cx="'+it[1]+'" cy="'+it[2]+'" r="3" fill="currentColor"/>';
