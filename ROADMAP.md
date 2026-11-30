@@ -13,7 +13,7 @@ Free padhai website for Bihar students, class 6 to 10. Hamesha free rahegi (free
 
 ## Status
 - [x] v1 site: Home → Class → Subject → Chapter, Current Affairs page, Hindi/English
-- [x] Class 10 Science: 13/13 chapters
+- [x] Class 10 Science: 13/13 chapters (upgraded: examples + 11 MCQ each)
 - [x] Class 10 Maths: 14/14 chapters
 - [x] Class 10 Social Science: 22/22 (History 5, Geography 7, Civics 5, Economics 5)
 - [x] Class 10 Hindi (6), English (5), Sanskrit (4): board grammar topics
