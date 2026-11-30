@@ -275,7 +275,9 @@ const LISTS=Object.assign({10:C10},window.LIST||{});
 // Only books used in Bihar government schools are shown. HIDE lists subjects whose book is not prescribed there (data kept, just not shown).
 const HIDE={10:['sst','hindi','english','sanskrit'],9:['sst','hindi','english','sanskrit']};
 const RN={sstb:['सामाजिक विज्ञान','Social Science'],hindib:['हिंदी','Hindi'],englishb:['अंग्रेज़ी','English'],sanskritb:['संस्कृत','Sanskrit']};
-const subjOf=c=>BASE.filter(s=>!(HIDE[c]||[]).includes(s.id)).map(s=>({...s,n:(HIDE[c]&&RN[s.id])||s.n,ch:(LISTS[c]&&LISTS[c][s.id])||null})).filter(s=>!s.opt||s.ch);
+// Grammar cards are not separate govt books: hidden in every class (data kept).
+const NOBOOK=['hindigr','englishgr','sanskritgr'];
+const subjOf=c=>BASE.filter(s=>!(HIDE[c]||[]).includes(s.id)&&!NOBOOK.includes(s.id)).map(s=>({...s,n:(HIDE[c]&&RN[s.id])||s.n,ch:(LISTS[c]&&LISTS[c][s.id])||null})).filter(s=>!s.opt||s.ch);
 
 // Madhubani-style border strip
 function border(){const s=document.getElementById('bd');const W=s.clientWidth||800;let h='';for(let x=0;x<W+22;x+=22){h+='<circle cx="'+(x+11)+'" cy="11" r="6" fill="#c0261c"/><circle cx="'+(x+11)+'" cy="11" r="2.4" fill="#f4b400"/><path d="M'+x+' 0 L'+(x+11)+' 5 L'+(x+22)+' 0 M'+x+' 22 L'+(x+11)+' 17 L'+(x+22)+' 22" stroke="#1d1410" stroke-width="2" fill="none"/>'}s.innerHTML=h}
