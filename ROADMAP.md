@@ -16,8 +16,8 @@ Free padhai website for Bihar students, class 6 to 10. Hamesha free rahegi (free
 - [x] Class 10 Science: 13/13 chapters (upgraded: examples + 11 MCQ each)
 - [x] Class 10 Maths: 14/14 chapters (upgraded: solved examples + 10-11 MCQ each)
 - [x] Class 10 Social Science: 22/22 (upgraded: examples + 10 MCQ each)
-- [x] Class 10 Hindi (6), English (5), Sanskrit (4): board grammar topics
-- [ ] Upgrade: har chapter me simple examples + kam se kam 10 MCQ (user ki maang, 30 Nov 2026)
+- [x] Class 10 Hindi (6), English (5), Sanskrit (4): board grammar topics (upgraded: examples + 10 MCQ each)
+- [x] Upgrade: har chapter me simple examples + kam se kam 10 MCQ (Class 10 done; naye chapters isi standard se)
 - [ ] Class 9, 8, 7, 6 — chapter lists + notes + MCQ
 - [ ] Real YouTube video IDs per chapter (`yt:'ID'`)
 - [ ] PYQ section (BSEB matric pichhle saal)
