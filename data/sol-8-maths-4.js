@@ -5,7 +5,9 @@ const PG=['समांतर चतुर्भुज: सम्मुख क�
 const DG=['विकर्णों से चतुर्भुज पहचानें: विकर्ण एक-दूसरे को समद्विभाजित करें ⇒ समांतर चतुर्भुज; साथ में बराबर ⇒ आयत; साथ में लंब ⇒ समचतुर्भुज; बराबर और लंब दोनों ⇒ वर्ग। पतंग में एक विकर्ण दूसरे का लंब समद्विभाजक होता है।','Identify by diagonals: diagonals bisect each other ⇒ parallelogram; also equal ⇒ rectangle; also perpendicular ⇒ rhombus; equal and perpendicular ⇒ square. In a kite one diagonal is the perpendicular bisector of the other.'];
 const T1=['आइए पता लगाएँ 1 (आयत और वर्ग)','Figure it Out 1 (Rectangles and Squares)'],T2=['आइए पता लगाएँ 2 (समांतर चतुर्भुज, समचतुर्भुज)','Figure it Out 2 (Parallelogram, Rhombus)'],T3=['आइए पता लगाएँ 3 (पतंग, समलंब)','Figure it Out 3 (Kite, Trapezium)'];
 SX('8-maths-4',T1,[
-{n:'1',q:['नीचे दिए आयतों के अंदर के बाकी सभी कोण ज्ञात कीजिए। (पुस्तक का चित्र देखें: (i) आयत ABCD, विकर्ण O पर मिलते हैं, ∠OBA = 30° (ii) आयत PQRS, विकर्ण O पर मिलते हैं, ∠POS = 110°)','Find all the other angles inside the given rectangles. (See the book: (i) rectangle ABCD, diagonals meet at O, ∠OBA = 30° (ii) rectangle PQRS, diagonals meet at O, ∠POS = 110°)'],
+{n:'1',f:FIG(330,150,[['P',[15,25,145,25,145,100,15,100]],['L',15,25,145,100,'d'],['L',145,25,15,100,'d'],['A',145,25,22,15,25,80,62.5],['T',112,40,'30°','m',12],['T',8,20,'A','e'],['T',152,20,'B','s'],['T',152,112,'C','s'],['T',8,112,'D','e'],['T',80,78,'O'],['T',80,135,'(i)'],
+['P',[195,10,279,10,279,130,195,130]],['L',195,10,279,130,'d'],['L',279,10,195,130,'d'],['A',237,70,16,195,10,195,130],['T',212,74,'110°','m',11],['T',190,10,'P','e'],['T',286,10,'Q','s'],['T',286,138,'R','s'],['T',190,138,'S','e'],['T',250,74,'O','s'],['T',237,147,'(ii)']]),
+ q:['नीचे दिए आयतों के अंदर के बाकी सभी कोण ज्ञात कीजिए। (पुस्तक का चित्र देखें: (i) आयत ABCD, विकर्ण O पर मिलते हैं, ∠OBA = 30° (ii) आयत PQRS, विकर्ण O पर मिलते हैं, ∠POS = 110°)','Find all the other angles inside the given rectangles. (See the book: (i) rectangle ABCD, diagonals meet at O, ∠OBA = 30° (ii) rectangle PQRS, diagonals meet at O, ∠POS = 110°)'],
  c:RECT,
  p:[
  {n:'(i)',q:['आयत ABCD, ∠OBA = 30°','Rectangle ABCD, ∠OBA = 30°'],s:[['∠OAB = ∠OBA = 30°','OA = OB, समद्विबाहु त्रिभुज','OA = OB, isosceles triangle'],['∠AOB = 180° − 30° − 30° = 120°','ΔAOB के कोणों का योग','angle sum of ΔAOB'],['∠DOC = 120°, ∠BOC = ∠AOD = 180° − 120° = 60°','शीर्षाभिमुख और रैखिक युग्म','vertically opposite and linear pair'],['∠OBC = ∠OCB = 90° − 30° = 60°','आयत का कोण 90°','rectangle angle is 90°'],['∠OAD = ∠ODA = 60°,  ∠ODC = ∠OCD = 30°','','']],a:'∠OAB = 30°, ∠AOB = ∠DOC = 120°, ∠BOC = ∠AOD = 60°, ∠OBC = ∠OCB = ∠OAD = ∠ODA = 60°, ∠ODC = ∠OCD = 30°'},
@@ -18,7 +20,8 @@ SX('8-maths-4',T1,[
   ['A, B, C, D को क्रम से मिलाएँ।','Join A, B, C, D in order.'],
   ['विकर्ण बराबर और एक-दूसरे को समद्विभाजित करते हैं, इसलिए हर बार आयत बनता है। 90° पर विकर्ण लंब भी हैं, इसलिए वहाँ वर्ग बनता है।','The diagonals are equal and bisect each other, so each time we get a rectangle. At 90° they are also perpendicular, so we get a square.']],
  a:['(i), (ii), (iv) में आयत; (iii) में वर्ग। (30° और 150° एक ही आयत देते हैं, इसलिए (iv) 140° वाला आयत (ii) 40° वाले जैसा ही है।)','(i), (ii), (iv) give rectangles; (iii) gives a square. (The 140° rectangle is the same shape as the 40° one, since 140° = 180° − 40°.)']},
-{n:'3',q:['केंद्र O वाले एक वृत्त में PL और AM दो परस्पर लंब व्यास हैं। आकृति APML क्या है? तर्क या प्रयोग से बताइए।','In a circle with centre O, PL and AM are two perpendicular diameters. What is the figure APML? Reason it out or experiment.'],
+{n:'3',f:FIG(180,170,[['C',90,85,65],['L',25,85,155,85,'d'],['L',90,20,90,150,'d'],['P',[90,20,155,85,90,150,25,85],'f'],['R',90,85,155,85,90,20],['D',90,85],['T',98,80,'O','s'],['T',90,14,'A'],['T',162,89,'P','s'],['T',90,164,'M'],['T',18,89,'L','e']]),
+ q:['केंद्र O वाले एक वृत्त में PL और AM दो परस्पर लंब व्यास हैं। आकृति APML क्या है? तर्क या प्रयोग से बताइए।','In a circle with centre O, PL and AM are two perpendicular diameters. What is the figure APML? Reason it out or experiment.'],
  c:DG,
  s:[['APML के विकर्ण AM और PL हैं, दोनों व्यास।','The diagonals of APML are AM and PL, both diameters.'],
   ['दोनों व्यास बराबर हैं (= 2 × त्रिज्या)।','Both diameters are equal (= 2 × radius).'],
@@ -41,7 +44,11 @@ SX('8-maths-4',T1,[
  a:['नहीं। ऐसा हर चतुर्भुज समांतर चतुर्भुज है, आयत नहीं।','No. Every such quadrilateral is a parallelogram, not necessarily a rectangle.']}
 ]);
 SX('8-maths-4',T2,[
-{n:'1',q:['नीचे के चतुर्भुजों के बाकी कोण ज्ञात कीजिए। (पुस्तक का चित्र देखें: (i) समांतर चतुर्भुज PEAR, ∠P = 40° (ii) समांतर चतुर्भुज PQRS, ∠P = 110° (iii) समचतुर्भुज UVWX, विकर्ण XV द्वारा X पर बना एक भाग 30° (iv) समचतुर्भुज AIOE, विकर्ण EO द्वारा O पर बना एक भाग 20°)','Find the remaining angles in the quadrilaterals. (See the book: (i) parallelogram PEAR, ∠P = 40° (ii) parallelogram PQRS, ∠P = 110° (iii) rhombus UVWX, the part of an angle at X made by diagonal XV is 30° (iv) rhombus AIOE, the part of an angle at O made by diagonal EO is 20°)'],
+{n:'1',f:FIG(330,240,[['P',[10,100,90,100,128,68,48,68]],['A',10,100,18,90,100,48,68],['T',40,95,'40°','m',11],['T',6,112,'P','e'],['T',94,112,'E','s'],['T',132,64,'A','s'],['T',44,62,'R','e'],['T',70,125,'(i)'],
+['P',[185,100,265,100,248,53,168,53]],['A',185,100,14,265,100,168,53],['T',197,88,'110°','s',11],['T',181,112,'P','e'],['T',269,112,'Q','s'],['T',252,48,'R','s'],['T',164,48,'S','e'],['T',225,125,'(ii)'],
+['P',[10,190,60,161,110,190,60,219]],['L',10,190,110,190,'d'],['A',10,190,26,110,190,60,161],['T',44,184,'30°','m',11],['T',6,194,'X','e'],['T',60,155,'U'],['T',116,194,'V','s'],['T',60,233,'W'],['T',140,215,'(iii)'],
+['P',[185,190,235,172,285,190,235,208]],['L',185,190,285,190,'d'],['A',285,190,30,185,190,235,172],['T',250,186,'20°','m',11],['T',181,194,'E','e'],['T',235,166,'A'],['T',291,194,'O','s'],['T',235,222,'I'],['T',300,225,'(iv)']]),
+ q:['नीचे के चतुर्भुजों के बाकी कोण ज्ञात कीजिए। (पुस्तक का चित्र देखें: (i) समांतर चतुर्भुज PEAR, ∠P = 40° (ii) समांतर चतुर्भुज PQRS, ∠P = 110° (iii) समचतुर्भुज UVWX, विकर्ण XV द्वारा X पर बना एक भाग 30° (iv) समचतुर्भुज AIOE, विकर्ण EO द्वारा O पर बना एक भाग 20°)','Find the remaining angles in the quadrilaterals. (See the book: (i) parallelogram PEAR, ∠P = 40° (ii) parallelogram PQRS, ∠P = 110° (iii) rhombus UVWX, the part of an angle at X made by diagonal XV is 30° (iv) rhombus AIOE, the part of an angle at O made by diagonal EO is 20°)'],
  c:PG,
  p:[
  {n:'(i)',q:['समांतर चतुर्भुज PEAR, ∠P = 40°','Parallelogram PEAR, ∠P = 40°'],s:[['∠A = ∠P = 40°','सम्मुख कोण','opposite angles'],['∠E = ∠R = 180° − 40° = 140°','आसन्न कोण','adjacent angles']],a:'∠E = 140°, ∠A = 40°, ∠R = 140°'},
@@ -78,7 +85,9 @@ SX('8-maths-4',T3,[
   ['इस रेखा पर O के एक ओर A (जैसे OA = 2 cm) और दूसरी ओर C (OC = 6 cm) लें, ताकि AC = 8 cm।','On this line take A on one side (e.g. OA = 2 cm) and C on the other (OC = 6 cm), so AC = 8 cm.'],
   ['ABCD मिलाएँ। AB = AD और CB = CD बनेंगे।','Join ABCD. Then AB = AD and CB = CD.']],
  a:['ABCD अभीष्ट पतंग है। (OA, OC बराबर न हों तो पतंग; बराबर हों तो समचतुर्भुज बन जाएगा।)','ABCD is the required kite. (If OA and OC were equal it would become a rhombus.)']},
-{n:'3',q:['नीचे के समलंबों के बाकी कोण ज्ञात कीजिए। (पुस्तक का चित्र देखें: (i) समलंब जिसमें असमांतर भुजाओं पर ऊपर के कोण 135° और 105° हैं (ii) समद्विबाहु समलंब जिसका एक ऊपरी कोण 100° है)','Find the remaining angles in the trapeziums. (See the book: (i) trapezium with angles 135° and 105° at the ends of one parallel side (ii) isosceles trapezium with one top angle 100°)'],
+{n:'3',f:FIG(330,130,[['P',[20,100,150,100,134,40,80,40]],['T',86,56,'135°','s',11],['T',128,56,'105°','e',11],['T',38,95,'?','m',12],['T',138,95,'?','m',12],['T',85,122,'(i)'],
+['P',[190,100,310,100,299,40,201,40]],['K',190,100,201,40],['K',310,100,299,40],['T',207,56,'100°','s',11],['T',250,122,'(ii)']]),
+ q:['नीचे के समलंबों के बाकी कोण ज्ञात कीजिए। (पुस्तक का चित्र देखें: (i) समलंब जिसमें असमांतर भुजाओं पर ऊपर के कोण 135° और 105° हैं (ii) समद्विबाहु समलंब जिसका एक ऊपरी कोण 100° है)','Find the remaining angles in the trapeziums. (See the book: (i) trapezium with angles 135° and 105° at the ends of one parallel side (ii) isosceles trapezium with one top angle 100°)'],
  c:['समलंब में समांतर भुजाओं के बीच, एक ही असमांतर भुजा पर बने दो कोणों का योग 180° होता है। समद्विबाहु समलंब में एक ही समांतर भुजा के दोनों कोण बराबर होते हैं।','In a trapezium, the two angles on the same non-parallel side (between the parallel sides) add to 180°. In an isosceles trapezium, the two angles on the same parallel side are equal.'],
  p:[
  {n:'(i)',q:['135° और 105°','135° and 105°'],s:['180° − 135° = 45°','180° − 105° = 75°'],a:['बाकी कोण 45° और 75°','Remaining angles 45° and 75°']},
@@ -103,7 +112,8 @@ SX('8-maths-4',T3,[
   ['O से 3 cm त्रिज्या का चाप लंब समद्विभाजक पर दोनों ओर लगाएँ: B और D।','With centre O and radius 3 cm, cut the bisector on both sides at B and D.'],
   ['ABCD मिलाएँ। विकर्ण बराबर (6 cm), समद्विभाजित और लंब ⇒ वर्ग।','Join ABCD. Diagonals equal (6 cm), bisecting and perpendicular ⇒ square.']],
  a:['ABCD अभीष्ट वर्ग है।','ABCD is the required square.']},
-{n:'7',q:['CASE एक वर्ग है और U, V, W, X इसकी भुजाओं के मध्य-बिंदु हैं। UVWX किस प्रकार का चतुर्भुज है? तर्क, रचना और माप से बताइए। वर्ग के अंदर ऐसा वर्ग बनाने के और तरीके खोजिए जिसके शीर्ष बाहरी वर्ग की भुजाओं पर हों।','CASE is a square and U, V, W, X are the mid-points of its sides. What type of quadrilateral is UVWX? Justify by reasoning, construction and measurement. Find other ways to make a square inside a square with its vertices on the sides of the outer square.'],
+{n:'7',f:FIG(200,180,[['P',[30,20,170,20,170,160,30,160]],['P',[100,20,170,90,100,160,30,90],'f'],['T',24,16,'C','e'],['T',176,16,'A','s'],['T',176,172,'S','s'],['T',24,172,'E','e'],['T',100,14,'U'],['T',180,94,'V','s'],['T',100,176,'W'],['T',20,94,'X','e']]),
+ q:['CASE एक वर्ग है और U, V, W, X इसकी भुजाओं के मध्य-बिंदु हैं। UVWX किस प्रकार का चतुर्भुज है? तर्क, रचना और माप से बताइए। वर्ग के अंदर ऐसा वर्ग बनाने के और तरीके खोजिए जिसके शीर्ष बाहरी वर्ग की भुजाओं पर हों।','CASE is a square and U, V, W, X are the mid-points of its sides. What type of quadrilateral is UVWX? Justify by reasoning, construction and measurement. Find other ways to make a square inside a square with its vertices on the sides of the outer square.'],
  c:['चारों कोनों पर बने छोटे त्रिभुज सर्वांगसम हों, तो अंदर की चारों भुजाएँ बराबर होंगी।','If the four small corner triangles are congruent, the four inner sides will be equal.'],
  s:[['मान लीजिए वर्ग की भुजा = 2a। हर कोने पर एक समकोण त्रिभुज बनता है जिसकी दोनों भुजाएँ a हैं।','Let the side of the square = 2a. At each corner there is a right triangle with both legs a.'],
   ['चारों कोने वाले त्रिभुज सर्वांगसम (SAS: a, 90°, a) ⇒ UV = VW = WX = XU','All four corner triangles are congruent (SAS: a, 90°, a) ⇒ UV = VW = WX = XU'],

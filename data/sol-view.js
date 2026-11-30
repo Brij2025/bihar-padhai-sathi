@@ -2,6 +2,7 @@
 // SX(key, exerciseName, [question,...]) adds one exercise to a chapter, e.g. SX('10-maths-1','1.1',[...]).
 // question = {n:'1', q:[hi,en], c:[hi,en] concept, s:[steps], a:answer, w:[hi,en] common mistake}
 //   several methods: m:[{t:[hi,en] method name, s:[steps], a:answer}, ...] instead of s/a
+//   figure: f:'<svg…>' (or [hi,en] svg) shown under the question (book figure); fs: same but only inside the solution; build with window.FIG (data/sol-fig.js). Use currentColor, no { } inside.
 //   parts (i),(ii)...: p:[{n:'(i)', q:..., s:..., a:...}, ...] (a part without c/w uses the parent's)
 // step = 'math only' | [hi,en] text only | ['math', hi reason, en reason]
 // answer = 'same in both' | [hi,en].  In any text {a|b} draws a stacked fraction a over b.
@@ -25,7 +26,7 @@ window.SOLVIEW=function(c,id,n,api){
  '.stp{margin:0;padding-left:1.6em}.stp li{margin:8px 0}.stp .m{font-weight:700;font-size:17px;overflow-wrap:anywhere}.stp .r{color:var(--mut);font-size:15px}'+
  '.ans{margin-top:10px;padding:10px 12px;border-radius:10px;border:2px solid var(--grn);background:color-mix(in srgb,var(--grn) 13%,var(--bg));font-weight:700}'+
  '.wrn{margin-top:10px;padding:10px 12px;border-radius:10px;border:2px dashed var(--red);font-size:15px}'+
- '.ov{text-decoration:overline}.fr sup,.m sup{font-size:.75em}.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.15}.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}.fr>span:last-child{padding:0 3px}';
+ '.fig{margin:6px 0 10px;text-align:center}.fig svg{max-width:100%;height:auto;max-height:260px;color:var(--ink,currentColor)}.ov{text-decoration:overline}.fr sup,.m sup{font-size:.75em}.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.15}.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}.fr>span:last-child{padding:0 3px}';
  document.head.appendChild(st)}
  const ch=s&&s.ch?s.ch[n-1]:null;
  const sub=x=>(x==null?'':String(t(x))).replace(/<(?=[\s\d=(−-])/g,'&lt;').replace(/\^\{([^{}]+)\}/g,(_,x)=>'<sup>'+x.replace(/\|/g,'/')+'</sup>').replace(/~\{([^{}]+)\}/g,'<span class="ov">$1</span>').replace(/\{([^{}|]+)\|([^{}]+)\}/g,'<span class="fr"><span>$1</span><span>$2</span></span>');
@@ -35,11 +36,14 @@ window.SOLVIEW=function(c,id,n,api){
  const steps=a=>'<ol class="stp">'+(a||[]).map(x=>{if(typeof x==='string')return '<li><div class="m">'+sub(mt(x))+'</div></li>';if(x.length===2)return '<li>'+sub(x)+'</li>';if(Array.isArray(x[0]))x=[t(x[0]),x[1],x[2]];return '<li><div class="m">'+sub(mt(x[0]))+'</div><div class="r">'+sub([x[1],x[2]])+'</div></li>'}).join('')+'</ol>';
  const ans=a=>a==null?'':'<div class="ans">✅ '+t(U.a)+': '+sub(mt(a))+'</div>';
  const body=(q,par)=>{const c=q.c||(par&&par.c),w=q.w||(par&&par.w);let h=c?'<div class="cpt"><b>💡 '+t(U.c)+':</b> '+sub(c)+'</div>':'';
-  if(q.m)h+=q.m.map((m,i)=>'<div class="mth"><h4>'+t(U.m)+' '+(i+1)+(m.t?': '+sub(m.t):'')+'</h4>'+steps(m.s)+ans(m.a)+'</div>').join('');else h+=steps(q.s)+ans(q.a);
+  if(q.fs)h+=fig(q.fs);
+  const M=q.m&&q.s?[{s:q.s,a:q.a}].concat(q.m):q.m;
+  if(M)h+=M.map((m,i)=>'<div class="mth"><h4>'+t(U.m)+' '+(i+1)+(m.t?': '+sub(m.t):'')+'</h4>'+steps(m.s)+ans(m.a)+'</div>').join('');else h+=steps(q.s)+ans(q.a);
   if(w)h+='<div class="wrn"><b>⚠️ '+t(U.w)+':</b> '+sub(w)+'</div>';return h};
  let uid=0;
- const card=(q,par)=>{const i='sl'+(uid++);return '<div class="qt">'+(par?'':'<span class="qn">'+q.n+'</span>')+(par?'<b>'+q.n+'</b> ':'')+sub(q.q)+'</div><button class="sb" aria-expanded="false" aria-controls="'+i+'">'+t(U.sol)+'</button><div class="sol" id="'+i+'" hidden>'+body(q,par)+'</div>'};
- const qhtml=q=>'<div class="sq">'+(q.p?'<div class="qt"><span class="qn">'+q.n+'</span>'+sub(q.q)+'</div>'+q.p.map(p=>'<div class="sp">'+card(p,q)+'</div>').join(''):card(q))+'</div>';
+ const fig=f=>f?'<div class="fig">'+(Array.isArray(f)?t(f):f)+'</div>':'';
+ const card=(q,par)=>{const i='sl'+(uid++);return '<div class="qt">'+(par?'':'<span class="qn">'+q.n+'</span>')+(par?'<b>'+q.n+'</b> ':'')+sub(q.q)+'</div>'+fig(q.f)+'<button class="sb" aria-expanded="false" aria-controls="'+i+'">'+t(U.sol)+'</button><div class="sol" id="'+i+'" hidden>'+body(q,par)+'</div>'};
+ const qhtml=q=>'<div class="sq">'+(q.p?'<div class="qt"><span class="qn">'+q.n+'</span>'+sub(q.q)+'</div>'+fig(q.f)+q.p.map(p=>'<div class="sp">'+card(p,q)+'</div>').join(''):card(q))+'</div>';
  let cur=Math.max(0,Math.min((window.SOLTAB&&window.SOLTAB[key])||0,(E||[1]).length-1));
  const draw=()=>{app.innerHTML='<section class="band"><div class="wrap">'+crumb([[t(UI.home),'home'],[t(UI.cls)+' '+c,'c'+c],[s?t(s.n):id,'c'+c+'-'+id],[t(UI.chapters)+' '+n,'c'+key],[t(U.head)]])+
   '<h1 class="lead" style="max-width:24ch">'+t(U.head)+': '+n+'. '+(ch?t(ch):'')+'</h1><p class="sub">'+t(U.tip)+'</p>'+

@@ -6,13 +6,15 @@ const T=(n,h,e)=>['आइए पता लगाएँ '+n+' ('+h+')','Figure it
 const P=(n,q,s,a)=>({n,q,s,a});
 
 SX('8-maths-9',T(1,'वर्ग को दोगुना करना','Doubling a Square'),[
-{n:'1',q:['दो एक जैसे वर्गों को टुकड़ों में काटकर क्या दोगुने क्षेत्रफल का एक वर्ग बना सकते हैं?','Can two identical squares be cut into pieces and rearranged into one square of double area?'],
+{n:'1',fs:FIG(330,150,[['P',[10,40,70,40,70,100,10,100]],['L',10,40,70,100,'d'],['P',[80,40,140,40,140,100,80,100]],['L',80,40,140,100,'d'],['T',75,125,'A + A'],['T',160,75,'→'],['P',[245,15,305,75,245,135,185,75],'f'],['L',185,75,305,75,'d'],['L',245,15,245,135,'d'],['R',245,75,305,75,245,15],['T',245,148,'2A']]),
+ q:['दो एक जैसे वर्गों को टुकड़ों में काटकर क्या दोगुने क्षेत्रफल का एक वर्ग बना सकते हैं?','Can two identical squares be cut into pieces and rearranged into one square of double area?'],
  c:BP,
  s:[['हर वर्ग को एक विकर्ण से काटें ⇒ 4 समकोण समद्विबाहु त्रिभुज।','Cut each square along a diagonal ⇒ 4 isosceles right triangles.'],
   ['चारों के समकोण एक बिंदु पर मिलाएँ; कर्ण बाहर की ओर — ये नए वर्ग की भुजाएँ बनते हैं।','Put the four right angles together at one point, hypotenuses outward — they form the sides of a new square.'],
   ['नया क्षेत्रफल = 4 × {A|2} = 2A','New area = 4 × {A|2} = 2A']],
  a:['हाँ; नए वर्ग की भुजा = पुराने वर्ग का विकर्ण, क्षेत्रफल 2A।','Yes; the new side = the old diagonal, area 2A.']},
-{n:'2',q:['समद्विबाहु समकोण त्रिभुज की बराबर भुजाएँ a हों, तो कर्ण c और उसकी एक दशमलव तक सीमाएँ: (i) a = 3 (ii) a = 4 (iii) a = 6 (iv) a = 8 (v) a = 9','Isosceles right triangle with equal sides a: find hypotenuse c and bounds to one decimal: (i) a = 3 (ii) a = 4 (iii) a = 6 (iv) a = 8 (v) a = 9'],
+{n:'2',f:FIG(200,140,[['P',[30,120,150,120,30,20],'f'],['R',30,120,150,120,30,20],['K',30,120,150,120],['K',30,120,30,20],['T',90,136,'a'],['T',18,74,'a','e'],['T',98,62,'c = ?','s']]),
+ q:['समद्विबाहु समकोण त्रिभुज की बराबर भुजाएँ a हों, तो कर्ण c और उसकी एक दशमलव तक सीमाएँ: (i) a = 3 (ii) a = 4 (iii) a = 6 (iv) a = 8 (v) a = 9','Isosceles right triangle with equal sides a: find hypotenuse c and bounds to one decimal: (i) a = 3 (ii) a = 4 (iii) a = 6 (iv) a = 8 (v) a = 9'],
  c:BP,
  p:[P('(i)','a = 3',['c² = 9 + 9 = 18','4.2² = 17.64 < 18 < 4.3² = 18.49'],'c = √18,  4.2 < c < 4.3'),
   P('(ii)','a = 4',['c² = 32','5.6² = 31.36 < 32 < 5.7² = 32.49'],'c = √32,  5.6 < c < 5.7'),
@@ -26,9 +28,12 @@ SX('8-maths-9',T(1,'वर्ग को दोगुना करना','Doubli
 ]);
 
 SX('8-maths-9',T(2,'प्रमेय का प्रयोग','Using the Theorem'),[
-{n:'1',q:['समकोण त्रिभुज की भुजाएँ 5 cm और 12 cm। कर्ण?','Right triangle legs 5 cm and 12 cm. Hypotenuse?'],c:BP,s:['c² = 25 + 144 = 169','c = 13'],a:'13 cm'},
-{n:'2',q:['छोटी भुजा 8 cm, कर्ण 17 cm। तीसरी भुजा?','Short side 8 cm, hypotenuse 17 cm. Third side?'],c:BP,s:['b² = 289 − 64 = 225','b = 15'],a:'15 cm',w:['17² + 8² जोड़ना गलत है; कर्ण दिया हो तो घटाएँ।','Adding 17² + 8² is wrong; subtract when the hypotenuse is given.']},
-{n:'3',q:['दिए वर्ग से 3 गुना और 5 गुना क्षेत्रफल वाले वर्ग बनाइए (शुल्ब सूत्र)।','Construct squares with 3 times and 5 times the area of a given square (Sulba-Sutra).'],
+{n:'1',f:FIG(220,130,[['P',[30,110,190,110,30,40]],['R',30,110,190,110,30,40],['T',110,126,'12 cm'],['T',24,80,'5 cm','e'],['T',118,66,'?','s']]),
+ q:['समकोण त्रिभुज की भुजाएँ 5 cm और 12 cm। कर्ण?','Right triangle legs 5 cm and 12 cm. Hypotenuse?'],c:BP,s:['c² = 25 + 144 = 169','c = 13'],a:'13 cm'},
+{n:'2',f:FIG(220,130,[['P',[30,110,190,110,30,40]],['R',30,110,190,110,30,40],['T',110,126,'?'],['T',24,80,'8 cm','e'],['T',118,66,'17 cm','s']]),
+ q:['छोटी भुजा 8 cm, कर्ण 17 cm। तीसरी भुजा?','Short side 8 cm, hypotenuse 17 cm. Third side?'],c:BP,s:['b² = 289 − 64 = 225','b = 15'],a:'15 cm',w:['17² + 8² जोड़ना गलत है; कर्ण दिया हो तो घटाएँ।','Adding 17² + 8² is wrong; subtract when the hypotenuse is given.']},
+{n:'3',fs:FIG(330,150,[['P',[20,120,80,120,80,60,20,60]],['T',50,95,'a²'],['L',20,60,80,120,'r'],['T',58,82,'√2a','s',12],['P',[150,130,235,130,150,70]],['R',150,130,235,130,150,70],['T',192,145,'√2 a'],['T',144,104,'a','e'],['T',200,92,'√3 a','s'],['P',[250,130,320,130,250,95]],['R',250,130,320,130,250,95],['T',285,145,'2a'],['T',244,116,'a','e'],['T',290,104,'√5 a','s']]),
+ q:['दिए वर्ग से 3 गुना और 5 गुना क्षेत्रफल वाले वर्ग बनाइए (शुल्ब सूत्र)।','Construct squares with 3 times and 5 times the area of a given square (Sulba-Sutra).'],
  c:BP,
  s:[['भुजा a। पहले a और a से समकोण त्रिभुज ⇒ कर्ण √2 a (क्षेत्रफल 2a²)।','Side a. Right triangle with legs a, a ⇒ hypotenuse √2 a (area 2a²).'],
   ['अब भुजाएँ √2 a और a से समकोण त्रिभुज ⇒ कर्ण² = 2a² + a² = 3a²','Now right triangle with legs √2 a and a ⇒ hypotenuse² = 2a² + a² = 3a²'],
@@ -68,7 +73,8 @@ SX('8-maths-9',T(4,'अध्याय के अंत में','End of Chapt
  p:[P('(i)','7, 9',['49 + 81 = 130'],'√130'),P('(ii)','4, 10',['16 + 100 = 116'],'√116 = 2√29'),P('(iii)','41, 40',['1681 − 1600 = 81'],'9'),
   P('(iv)','√200, 10',['200 − 100 = 100'],'10'),P('(v)','10, √150',['100 + 150 = 250'],'√250 = 5√10'),P('(vi)','45, 27',['2025 − 729 = 1296'],'36')],
  a:'√130,  2√29,  9,  10,  5√10,  36'},
-{n:'3',q:['समचतुर्भुज के विकर्ण 24 और 70 हैं। भुजा?','A rhombus has diagonals 24 and 70. Find its side.'],
+{n:'3',f:FIG(260,120,[['P',[20,60,130,20,240,60,130,100]],['L',20,60,240,60,'d'],['L',130,20,130,100,'d'],['R',130,60,240,60,130,20],['T',185,74,'35'],['T',138,44,'12','s'],['T',188,34,'?','s']]),
+ q:['समचतुर्भुज के विकर्ण 24 और 70 हैं। भुजा?','A rhombus has diagonals 24 and 70. Find its side.'],
  c:['समचतुर्भुज के विकर्ण एक-दूसरे को समकोण पर समद्विभाजित करते हैं।','The diagonals of a rhombus bisect each other at right angles.'],
  s:[['आधे विकर्ण: 12 और 35','Half-diagonals: 12 and 35'],'s² = 144 + 1225 = 1369','s = 37'],a:'37',w:['24 और 70 सीधे लेना गलत है; आधे लें।','Using 24 and 70 directly is wrong; take halves.']},
 {n:'4',q:['दिखाइए कि कर्ण समकोण त्रिभुज की सबसे लंबी भुजा है।','Show that the hypotenuse is the longest side of a right triangle.'],
@@ -83,12 +89,14 @@ SX('8-maths-9',T(4,'अध्याय के अंत में','End of Chapt
   ['कर्ण 7 और एक भुजा 5 वाला समकोण त्रिभुज बनाएँ: 5 cm की रेखा, उसके सिरे पर समकोण, दूसरे सिरे से 7 cm का चाप।','Draw a right triangle with hypotenuse 7 and leg 5: 5 cm line, right angle at one end, 7 cm arc from the other end.'],
   ['तीसरी भुजा² = 49 − 25 = 24; इस भुजा पर वर्ग बनाएँ।','Third side² = 49 − 25 = 24; draw a square on it.']],
  a:['भुजा √24 ≈ 4.9 cm, क्षेत्रफल 24 वर्ग इकाई','Side √24 ≈ 4.9 cm, area 24 square units']},
-{n:'8',q:['बिंदु-ग्रिड पर कोनों को बिंदुओं पर रखते हुए (i) क्षेत्रफल 2, 3, 4, 5 वाले वर्ग बन सकते हैं? (ii) कौन-कौन से पूर्णांक क्षेत्रफल संभव हैं?','On a dot grid with corners on dots: (i) can you make squares of area 2, 3, 4, 5? (ii) which whole-number areas are possible?'],
+{n:'8',fs:FIG(300,110,[['G',10,10,9,3,30],['P',[10,40,40,10,70,40,40,70],'f'],['T',40,100,'1² + 1² = 2'],['P',[130,70,190,40,160,-20+30,100,40],'f'],['T',160,100,'2² + 1² = 5']]),
+ q:['बिंदु-ग्रिड पर कोनों को बिंदुओं पर रखते हुए (i) क्षेत्रफल 2, 3, 4, 5 वाले वर्ग बन सकते हैं? (ii) कौन-कौन से पूर्णांक क्षेत्रफल संभव हैं?','On a dot grid with corners on dots: (i) can you make squares of area 2, 3, 4, 5? (ii) which whole-number areas are possible?'],
  c:['तिरछे वर्ग की भुजा एक समकोण त्रिभुज का कर्ण है जिसकी भुजाएँ a, b ग्रिड-खाने हैं; क्षेत्रफल = a² + b²।','A tilted square\'s side is the hypotenuse of a right triangle with legs a, b grid units; area = a² + b².'],
  p:[P('(i)','2, 3, 4, 5',['2 = 1² + 1² ✓','3 ✗','4 = 2² + 0² ✓','5 = 2² + 1² ✓'],['2 हाँ, 3 नहीं, 4 हाँ, 5 हाँ','2 yes, 3 no, 4 yes, 5 yes']),
   P('(ii)',['संभव क्षेत्रफल','Possible areas'],[['जो दो पूर्ण वर्गों का योग हों','Those that are sums of two squares']],'1, 2, 4, 5, 8, 9, 10, 13, 16, 17, 18, 20, 25, …')],
  a:['3 छोड़कर बाकी; सामान्य: a² + b² वाले क्षेत्रफल (अनंत)।','All except 3; in general areas of the form a² + b² (infinitely many).']},
-{n:'9',q:['6 भुजा वाले समबाहु त्रिभुज की ऊँचाई और क्षेत्रफल?','Height and area of an equilateral triangle of side 6?'],
+{n:'9',f:FIG(200,150,[['P',[30,130,170,130,100,8.8]],['L',100,8.8,100,130,'d'],['R',100,130,170,130,100,8.8],['T',65,146,'3'],['T',135,146,'3'],['T',142,66,'6','s'],['T',106,90,'h','s']]),
+ q:['6 भुजा वाले समबाहु त्रिभुज की ऊँचाई और क्षेत्रफल?','Height and area of an equilateral triangle of side 6?'],
  c:BP,s:[['ऊँचाई आधार को 3-3 में बाँटती है','The height splits the base into 3 and 3'],'h² = 36 − 9 = 27 ⇒ h = 3√3 ≈ 5.2',['क्षेत्रफल = {1|2} × 6 × 3√3 = 9√3 ≈ 15.6','Area = {1|2} × 6 × 3√3 = 9√3 ≈ 15.6']],
  a:['ऊँचाई 3√3, क्षेत्रफल 9√3 वर्ग इकाई','Height 3√3, area 9√3 square units']}
 ]);
