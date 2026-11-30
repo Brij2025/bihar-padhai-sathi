@@ -43,7 +43,7 @@ window.SOLVIEW=function(c,id,n,api){
  let cur=Math.max(0,Math.min((window.SOLTAB&&window.SOLTAB[key])||0,(E||[1]).length-1));
  const draw=()=>{app.innerHTML='<section class="band"><div class="wrap">'+crumb([[t(UI.home),'home'],[t(UI.cls)+' '+c,'c'+c],[s?t(s.n):id,'c'+c+'-'+id],[t(UI.chapters)+' '+n,'c'+key],[t(U.head)]])+
   '<h1 class="lead" style="max-width:24ch">'+t(U.head)+': '+n+'. '+(ch?t(ch):'')+'</h1><p class="sub">'+t(U.tip)+'</p>'+
-  (E?'<div class="tabs">'+E.map((e,i)=>'<button data-e="'+i+'" aria-pressed="'+(i===cur)+'">'+t(U.ex)+' '+e.ex+'</button>').join('')+'</div><div style="margin-top:8px">'+E[cur].qs.map(qhtml).join('')+'</div>':'<p class="note">'+t(U.none)+'</p>')+
+  (E?'<div class="tabs">'+E.map((e,i)=>'<button data-e="'+i+'" aria-pressed="'+(i===cur)+'">'+(Array.isArray(e.ex)?t(e.ex):t(U.ex)+' '+e.ex)+'</button>').join('')+'</div><div style="margin-top:8px">'+E[cur].qs.map(qhtml).join('')+'</div>':'<p class="note">'+t(U.none)+'</p>')+
   '<div class="books"><a class="btn alt" href="#c'+key+'">← '+t(U.back)+'</a></div></div></section>';
   app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{cur=+b.dataset.e;(window.SOLTAB=window.SOLTAB||{})[key]=cur;draw();window.scrollTo(0,0)});
   app.querySelectorAll('.sb').forEach(b=>b.onclick=()=>{const d=document.getElementById(b.getAttribute('aria-controls')),o=d.hidden;d.hidden=!o;b.setAttribute('aria-expanded',o);b.textContent=t(o?U.hide:U.sol)})};
