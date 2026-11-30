@@ -113,7 +113,7 @@ footer{color:var(--mut);font-size:14px;border-top:2px solid var(--line)}
 <script src="data/c9-english-1.js"></script>
 <script src="data/c9-english-2.js"></script>
 <script src="data/c9-sanskrit-1.js"></script>
-<script src="data/c6-lists.js"></script><script src="data/c6-science-1.js"></script><script src="data/c6-science-2.js"></script><script src="data/c6-maths.js"></script><script src="data/c6-sst-1.js"></script><script src="data/c6-sst-2.js"></script><script src="data/c6-hindi.js"></script><script src="data/c6-english.js"></script><script src="data/c7-lists.js"></script>
+<script src="data/c6-lists.js"></script><script src="data/c6-science-1.js"></script><script src="data/c6-science-2.js"></script><script src="data/c6-maths.js"></script><script src="data/c6-sst-1.js"></script><script src="data/c6-sst-2.js"></script><script src="data/c6-hindi.js"></script><script src="data/c6-english.js"></script><script src="data/c6-sanskrit.js"></script><script src="data/c7-lists.js"></script>
 <script src="data/c7-science.js"></script><script src="data/c7-maths-1.js"></script><script src="data/c7-maths-2.js"></script><script src="data/c7-sst-1.js"></script><script src="data/c7-sst-2.js"></script><script src="data/c7-hindi.js"></script><script src="data/c7-english.js"></script><script src="data/c7-sanskrit.js"></script>
 <script src="data/c8-lists.js"></script>
 <script src="data/c8-science-1.js"></script>
@@ -188,7 +188,7 @@ const UI={home:['होम','Home'],ca:['करेंट अफेयर्स',
  caNote:['अभी यहाँ नमूने के तौर पर ज़रूरी GK तथ्य हैं। असली रोज़ की खबरें बाद में यहीं जोड़ी जाएँगी।','These are sample GK facts for now. Real daily news will be added here later.'],
  caQuiz:['GK क्विज़','GK Quiz'],caBtn:['करेंट अफेयर्स पढ़ें','Read current affairs'],
  foot:['मुफ़्त शिक्षा, बिहार के हर बच्चे के लिए। किताबें NCERT/BSEB की आधिकारिक साइट से।','Free learning for every child in Bihar. Books link to official NCERT/BSEB sites.'],
- sample:['कक्षा 7, 8, 9 और 10 के सभी विषय भरे हैं। कक्षा 6 जल्द आ रही है।','Classes 7, 8, 9 and 10 are filled for all subjects. Class 6 is coming soon.']};
+ sample:['कक्षा 6 से 10 तक के सभी विषय भरे हैं।','All subjects of Classes 6 to 10 are filled.']};
 
 // Subjects for every class. Classes 6-9 get book links now; chapters are added later.
 const BASE=[
@@ -301,7 +301,8 @@ const NB={10:{
  maths:[['fegp1','fegp1',10,['गणित प्रकाश','Ganita Prakash'],1,10]],
  sst:[['fhes1','fees1',14,['समाज की खोज: भारत और उससे आगे','Exploring Society: India and Beyond'],1,14]],
  hindi:[['fhml1','fhml1',13,['मल्हार','Malhar'],1,13]],
- english:[['fepr1','fepr1',5,['Poorvi','Poorvi'],1,16]]}};
+ english:[['fepr1','fepr1',5,['Poorvi','Poorvi'],1,16]],
+ sanskrit:[['fsde1','fsde1',16,['दीपकम्','Deepakam'],1,16]]}};
 // First Flight poems sit inside the prose units of the book.
 // Class 10: First Flight poems; class 9: Beehive poems (site lesson -> book unit).
 const POEM={10:{10:1,11:1,12:2,13:3,14:3,15:4,16:4,17:5,18:6,19:7},9:{10:1,11:2,12:3,13:4,14:5,15:6,16:7,17:8},8:{1:1,2:1,3:1,4:2,5:2,6:2,7:3,8:3,9:3,10:4,11:4,12:4,13:5,14:5,15:5},7:{1:1,2:1,3:1,4:2,5:2,6:2,7:3,8:3,9:3,10:4,11:4,12:4,13:5,14:5,15:5},6:{1:1,2:1,3:1,4:2,5:2,6:2,7:3,8:3,9:3,10:4,11:4,12:4,13:5,14:5,15:5,16:5}};
