@@ -1,0 +1,264 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bihar Padhai Sathi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, for school kids of Bihar
+   IDEA a Mithila (Madhubani) painted school notebook: bold borders, flat red/yellow/green fields
+   PICTURE the class cover cards (6-10) as painted notebook covers; chapter quiz as a large card
+   COLOUR white ground, sindoor red lead, haldi yellow support, leaf green accent for correct
+   TYPE Baloo 2 display + Mukta text (both Devanagari)
+   LAYOUT laptop: title row then 5 covers in a row; phone: 2 per row, everything stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16110f);--ink:light-dark(#1d1410,#f6ece4);--mut:light-dark(#6b5a50,#b9a69a);--red:light-dark(#c0261c,#ef5a4c);--yel:light-dark(#f4b400,#f6c33a);--grn:light-dark(#1d7a46,#4cc27e);--card:light-dark(#fff7ec,#231a16);--line:light-dark(#ecdccb,#3a2c25)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Mukta,system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Mukta,sans-serif;line-height:1.1;letter-spacing:-.01em;margin:0}
+a{color:var(--red)}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+.top{background:var(--red);color:#fff;padding-block:12px}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:24px;color:#fff;text-decoration:none}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav a,.lang button{color:#fff;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:999px;border:2px solid rgba(255,255,255,.5);background:none;font:600 15px Mukta,sans-serif;cursor:pointer;min-height:40px}
+.lang{display:flex;gap:4px}
+.lang button[aria-pressed=true]{background:#fff;color:var(--red);border-color:#fff}
+.border{height:22px;background:var(--yel)}
+.border svg{display:block;width:100%;height:22px}
+.crumb{font-size:15px;color:var(--mut);margin-bottom:10px}
+.crumb a{color:var(--mut)}
+.lead{font-size:clamp(32px,5vw,50px);font-weight:800;max-width:16ch}
+.sub{color:var(--mut);max-width:60ch;margin:10px 0 0}
+.covers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:24px}
+.cover{position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:3/4;border-radius:14px;padding:14px;text-decoration:none;color:#fff;overflow:hidden;border:4px solid var(--ink)}
+.cover svg{position:absolute;inset:0;width:100%;height:100%}
+.cover b{position:relative;font:800 clamp(44px,6vw,72px)/1 "Baloo 2",sans-serif}
+.cover span{position:relative;font-weight:700;font-size:16px}
+.cover:hover,.cover:focus-visible{transform:translateY(-3px);outline:3px solid var(--yel)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:20px}
+.tile{display:block;background:var(--card);border:2px solid var(--line);border-left:8px solid var(--c,var(--red));border-radius:12px;padding:16px;text-decoration:none;color:var(--ink)}
+.tile h3{font-size:22px}
+.tile p{margin:4px 0 0;color:var(--mut);font-size:15px}
+.tile:hover{border-color:var(--c,var(--red))}
+.books{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;border-radius:10px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;border:0;font-size:16px;font-family:inherit;cursor:pointer}
+.btn.alt{background:none;color:var(--ink);border:2px solid var(--ink)}
+.chs{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:8px}
+.chs a,.chs div{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:10px;background:var(--card);border:2px solid var(--line);text-decoration:none;color:var(--ink)}
+.chs .n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--yel);color:#1d1410;display:grid;place-items:center;font-weight:800}
+.chs .tag{margin-left:auto;font-size:13px;font-weight:700;color:var(--grn);white-space:nowrap}
+.chs .soon{color:var(--mut)}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;margin-top:20px;align-items:start}
+.box{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:18px}
+.box h2{font-size:24px;margin-bottom:8px}
+.box ul{margin:0;padding-left:20px}
+.box li{margin:6px 0}
+.vid{display:flex;align-items:center;gap:14px;margin-top:16px;padding:14px;border-radius:12px;background:#1d1410;color:#fff;text-decoration:none}
+.vid i{flex:none;width:54px;height:38px;border-radius:10px;background:#e62117;display:grid;place-items:center;font-style:normal;font-size:18px}
+.vid iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px}
+.quiz .q{font-size:20px;font-weight:700;margin:6px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;min-height:48px;padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px Mukta,sans-serif;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt.ok{border-color:var(--grn);background:color-mix(in srgb,var(--grn) 15%,var(--bg))}
+.opt.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--bg))}
+.exp{margin-top:12px;padding:12px;border-radius:10px;background:color-mix(in srgb,var(--yel) 22%,var(--bg))}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-bottom:10px}
+.bar>div{height:100%;background:var(--grn)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.small{font-size:14px;color:var(--mut)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.tabs button{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--ink);background:none;color:var(--ink);font:700 16px Mukta,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.facts{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.facts li{padding:12px 14px;border-radius:10px;background:var(--bg);border:2px solid var(--line)}
+.note{margin-top:14px;padding:10px 14px;border-radius:10px;border:2px dashed var(--line);font-size:15px;color:var(--mut)}
+.cab{background:var(--yel);color:#1d1410}
+.cab .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.cab h2{font-size:clamp(26px,4vw,36px)}
+.cab .btn{background:#1d1410}
+footer{color:var(--mut);font-size:14px;border-top:2px solid var(--line)}
+@media(max-width:820px){.covers{grid-template-columns:repeat(3,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.covers{grid-template-columns:repeat(2,minmax(0,1fr))}.top .nav a{padding:6px 10px}}
+@media(prefers-reduced-motion:reduce){.cover:hover{transform:none}}
+</style>
+</head><body>
+
+<header class="top band"><div class="wrap">
+  <a class="logo" href="#home" id="logo">Bihar Padhai Sathi</a>
+  <nav class="nav"><a href="#home" data-k="home">Home</a><a href="#current-affairs" data-k="ca">Current Affairs</a></nav>
+  <div class="lang" role="group" aria-label="Language"><button id="l-hi" aria-pressed="true">हिंदी</button><button id="l-en" aria-pressed="false">English</button></div>
+</div></header>
+<div class="border" aria-hidden="true"><svg id="bd"></svg></div>
+<main id="app"></main>
+<footer class="band"><div class="wrap" id="foot"></div></footer>
+
+<script>
+{
+const K=['#c0261c','#1d7a46','#1f4fa8','#7a2a8c','#d9580f'];
+const NCERT='https://ncert.nic.in/textbook.php';
+const BSEB='https://biharboardonline.bihar.gov.in';
+const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+let L=0;
+try{L=localStorage.getItem('lang')==='en'?1:0}catch(e){}
+const t=x=>Array.isArray(x)?x[L]:x;
+
+const UI={home:['होम','Home'],ca:['करेंट अफेयर्स','Current Affairs'],
+ lead:['अपनी कक्षा चुनें','Choose your class'],
+ sub:['बिहार के कक्षा 6 से 10 के छात्रों के लिए — सरल नोट्स, वीडियो, और हर अध्याय का टेस्ट। बिल्कुल मुफ़्त।','For Bihar students of class 6 to 10: simple notes, videos and a test for every chapter. Completely free.'],
+ cls:['कक्षा','Class'],subjects:['विषय','subjects'],chapters:['अध्याय','chapters'],
+ ncert:['NCERT किताब पढ़ें','Read NCERT book'],bseb:['BSEB (बिहार बोर्ड) साइट','BSEB (Bihar Board) site'],
+ ready:['नोट्स + टेस्ट','Notes + Test'],soon:['जल्द आ रहा है','Coming soon'],
+ notes:['आसान नोट्स','Simple notes'],remember:['याद रखें','Remember'],
+ video:['वीडियो देखें (YouTube)','Watch video (YouTube)'],test:['अध्याय टेस्ट','Chapter test'],
+ next:['अगला सवाल','Next question'],score:['आपका स्कोर','Your score'],again:['फिर से करें','Try again'],
+ right:['सही जवाब!','Correct!'],wrong:['गलत। सही जवाब:','Wrong. Correct answer:'],
+ soonTxt:['इस कक्षा/विषय के अध्याय जल्द जोड़े जाएँगे। तब तक नीचे दी गई किताब पढ़ें।','Chapters for this will be added soon. Till then, read the book below.'],
+ caLead:['करेंट अफेयर्स','Current Affairs'],caSub:['बिहार स्पेशल, भारत और दुनिया। रोज़, हफ्ते और महीने की खबरें + क्विज़।','Bihar special, India and the world. Daily, weekly and monthly news + quiz.'],
+ bihar:['बिहार स्पेशल','Bihar Special'],india:['भारत','India'],world:['अंतरराष्ट्रीय','International'],
+ caNote:['अभी यहाँ नमूने के तौर पर ज़रूरी GK तथ्य हैं। असली रोज़ की खबरें बाद में यहीं जोड़ी जाएँगी।','These are sample GK facts for now. Real daily news will be added here later.'],
+ caQuiz:['GK क्विज़','GK Quiz'],caBtn:['करेंट अफेयर्स पढ़ें','Read current affairs'],
+ foot:['मुफ़्त शिक्षा, बिहार के हर बच्चे के लिए। किताबें NCERT/BSEB की आधिकारिक साइट से।','Free learning for every child in Bihar. Books link to official NCERT/BSEB sites.'],
+ sample:['यह शुरुआती वर्ज़न है: अभी कक्षा 10 के 4 अध्याय पूरे भरे हैं।','This is an early version: 4 chapters of class 10 are filled for now.']};
+
+// Subjects for every class. Classes 6-9 get book links now; chapters are added later.
+const BASE=[
+ {id:'science',n:['विज्ञान','Science']},{id:'maths',n:['गणित','Mathematics']},
+ {id:'sst',n:['सामाजिक विज्ञान','Social Science']},{id:'hindi',n:['हिंदी','Hindi']},
+ {id:'english',n:['अंग्रेज़ी','English']},{id:'sanskrit',n:['संस्कृत','Sanskrit']}];
+
+const Q=(q,o,a,e)=>({q,o,a,e});
+// Class 10 chapters (NCERT rationalised syllabus). "full" = notes + quiz filled.
+const C10={
+ science:[
+  ['रासायनिक अभिक्रियाएँ एवं समीकरण','Chemical Reactions and Equations'],['अम्ल, क्षारक एवं लवण','Acids, Bases and Salts'],['धातु एवं अधातु','Metals and Non-metals'],['कार्बन एवं उसके यौगिक','Carbon and its Compounds'],['जैव प्रक्रम','Life Processes'],['नियंत्रण एवं समन्वय','Control and Coordination'],['जीव जनन कैसे करते हैं','How do Organisms Reproduce?'],['आनुवंशिकता','Heredity'],['प्रकाश: परावर्तन एवं अपवर्तन','Light: Reflection and Refraction'],['मानव नेत्र तथा रंगबिरंगा संसार','The Human Eye and the Colourful World'],['विद्युत','Electricity'],['विद्युत धारा के चुंबकीय प्रभाव','Magnetic Effects of Electric Current'],['हमारा पर्यावरण','Our Environment']],
+ maths:[
+  ['वास्तविक संख्याएँ','Real Numbers'],['बहुपद','Polynomials'],['दो चर वाले रैखिक समीकरण युग्म','Pair of Linear Equations in Two Variables'],['द्विघात समीकरण','Quadratic Equations'],['समांतर श्रेढ़ियाँ','Arithmetic Progressions'],['त्रिभुज','Triangles'],['निर्देशांक ज्यामिति','Coordinate Geometry'],['त्रिकोणमिति का परिचय','Introduction to Trigonometry'],['त्रिकोणमिति के कुछ अनुप्रयोग','Some Applications of Trigonometry'],['वृत्त','Circles'],['वृत्तों से संबंधित क्षेत्रफल','Areas Related to Circles'],['पृष्ठीय क्षेत्रफल और आयतन','Surface Areas and Volumes'],['सांख्यिकी','Statistics'],['प्रायिकता','Probability']],
+ sst:[
+  ['यूरोप में राष्ट्रवाद का उदय','The Rise of Nationalism in Europe'],['भारत में राष्ट्रवाद','Nationalism in India'],['भूमंडलीकृत विश्व का बनना','The Making of a Global World'],['औद्योगीकरण का युग','The Age of Industrialisation'],['मुद्रण संस्कृति और आधुनिक दुनिया','Print Culture and the Modern World']]
+};
+const FULL={
+ 'science-1':{v:'Class 10 Chemical Reactions and Equations Hindi',
+  notes:[
+   ['रासायनिक अभिक्रिया में पुराने पदार्थ (अभिकारक) मिलकर नए पदार्थ (उत्पाद) बनाते हैं।','In a chemical reaction, old substances (reactants) change into new substances (products).'],
+   ['पहचान: रंग बदलना, गैस निकलना, गर्मी निकलना या अवक्षेप (ठोस) बनना।','Signs: change in colour, gas released, heat change, or a precipitate (solid) forms.'],
+   ['संतुलित समीकरण में दोनों तरफ हर तत्व के परमाणु बराबर होते हैं (द्रव्यमान संरक्षण का नियम)।','A balanced equation has equal atoms of each element on both sides (law of conservation of mass).'],
+   ['प्रकार: संयोजन, वियोजन, विस्थापन, द्वि-विस्थापन, और रेडॉक्स (ऑक्सीकरण-अपचयन)।','Types: combination, decomposition, displacement, double displacement, and redox (oxidation-reduction).'],
+   ['संक्षारण (लोहे पर जंग) और विकृतगंधिता (तेल वाला खाना खराब होना) ऑक्सीकरण के उदाहरण हैं।','Corrosion (rust on iron) and rancidity (oily food going bad) are examples of oxidation.']],
+  key:['CaO + H₂O → Ca(OH)₂ + ऊष्मा (बुझा हुआ चूना, संयोजन अभिक्रिया)','CaO + H₂O → Ca(OH)₂ + heat (slaked lime, combination reaction)'],
+  quiz:[
+   Q(['Fe + CuSO₄ → FeSO₄ + Cu किस प्रकार की अभिक्रिया है?','Fe + CuSO₄ → FeSO₄ + Cu is which type of reaction?'],[['संयोजन','वियोजन','विस्थापन','द्वि-विस्थापन'],['Combination','Decomposition','Displacement','Double displacement']],2,['लोहा, कॉपर से ज़्यादा क्रियाशील है, इसलिए वह कॉपर को उसके लवण से हटा देता है। इसे विस्थापन कहते हैं।','Iron is more reactive than copper, so it pushes copper out of its salt. This is displacement.']),
+   Q(['चिप्स के पैकेट में कौन सी गैस भरी जाती है ताकि वे खराब न हों?','Which gas is filled in chips packets so they do not go bad?'],[['ऑक्सीजन','नाइट्रोजन','हाइड्रोजन','कार्बन डाइऑक्साइड'],['Oxygen','Nitrogen','Hydrogen','Carbon dioxide']],1,['नाइट्रोजन क्रिया नहीं करती, इसलिए तेल का ऑक्सीकरण (विकृतगंधिता) रुक जाता है।','Nitrogen does not react, so oxidation of oil (rancidity) is stopped.']),
+   Q(['लोहे पर जंग लगने के लिए क्या ज़रूरी है?','What is needed for iron to rust?'],[['सिर्फ पानी','सिर्फ हवा','हवा और नमी दोनों','सिर्फ धूप'],['Only water','Only air','Both air and moisture','Only sunlight']],2,['जंग तब लगता है जब लोहा ऑक्सीजन (हवा) और नमी दोनों के संपर्क में आता है।','Rusting happens when iron meets both oxygen (air) and moisture.']),
+   Q(['2H₂O → 2H₂ + O₂ (बिजली से) किस प्रकार की अभिक्रिया है?','2H₂O → 2H₂ + O₂ (using electricity) is which type?'],[['वियोजन','संयोजन','विस्थापन','उदासीनीकरण'],['Decomposition','Combination','Displacement','Neutralisation']],0,['एक पदार्थ (पानी) टूटकर दो पदार्थ बनाता है, यह वियोजन है।','One substance (water) breaks into two, so it is decomposition.']),
+   Q(['रासायनिक समीकरण को संतुलित क्यों करते हैं?','Why do we balance a chemical equation?'],[['रंग दिखाने के लिए','द्रव्यमान संरक्षण के नियम के लिए','गैस दिखाने के लिए','ताप बताने के लिए'],['To show colour','To follow the law of conservation of mass','To show gas','To show temperature']],1,['अभिक्रिया में द्रव्यमान न बनता है न नष्ट होता है, इसलिए दोनों तरफ परमाणु बराबर होने चाहिए।','Mass is neither created nor destroyed, so atoms must be equal on both sides.'])]},
+ 'science-5':{v:'Class 10 Life Processes Hindi',
+  notes:[
+   ['जैव प्रक्रम वे काम हैं जो जीवन बनाए रखते हैं: पोषण, श्वसन, परिवहन और उत्सर्जन।','Life processes keep us alive: nutrition, respiration, transportation and excretion.'],
+   ['पौधे प्रकाश संश्लेषण से भोजन बनाते हैं: CO₂ + पानी + धूप + क्लोरोफिल → ग्लूकोज़ + ऑक्सीजन।','Plants make food by photosynthesis: CO₂ + water + sunlight + chlorophyll → glucose + oxygen.'],
+   ['मनुष्य में पाचन मुँह से शुरू होता है; छोटी आँत में भोजन पूरी तरह पचता और सोखा जाता है।','In humans, digestion starts in the mouth; food is fully digested and absorbed in the small intestine.'],
+   ['हृदय में 4 कक्ष होते हैं, जो साफ़ और गंदे खून को अलग रखते हैं।','The heart has 4 chambers that keep oxygen-rich and oxygen-poor blood apart.'],
+   ['वृक्क (किडनी) की इकाई नेफ्रॉन है, जो खून को छानकर मूत्र बनाती है।','The unit of the kidney is the nephron, which filters blood to make urine.']],
+  key:['पौधे में पानी जाइलम से और भोजन फ्लोएम से चलता है।','In plants, water moves through xylem and food through phloem.'],
+  quiz:[
+   Q(['मनुष्य के हृदय में कितने कक्ष होते हैं?','How many chambers does the human heart have?'],[['2','3','4','5'],['2','3','4','5']],2,['दो अलिंद और दो निलय, कुल 4 कक्ष।','Two atria and two ventricles, 4 chambers in all.']),
+   Q(['किडनी की संरचनात्मक और कार्यात्मक इकाई क्या है?','What is the structural and functional unit of the kidney?'],[['न्यूरॉन','नेफ्रॉन','एल्वियोलाई','विलाई'],['Neuron','Nephron','Alveoli','Villi']],1,['नेफ्रॉन खून को छानते हैं। न्यूरॉन तंत्रिका कोशिका है।','Nephrons filter the blood. A neuron is a nerve cell.']),
+   Q(['पौधों में पानी किससे ऊपर जाता है?','Through which tissue does water move up in plants?'],[['फ्लोएम','जाइलम','रंध्र','मूल रोम'],['Phloem','Xylem','Stomata','Root hair']],1,['जाइलम पानी और खनिज ले जाता है; फ्लोएम भोजन ले जाता है।','Xylem carries water and minerals; phloem carries food.']),
+   Q(['भोजन का सबसे ज़्यादा अवशोषण कहाँ होता है?','Where is most of the food absorbed?'],[['आमाशय','छोटी आँत','बड़ी आँत','मुँह'],['Stomach','Small intestine','Large intestine','Mouth']],1,['छोटी आँत की दीवार पर विलाई (उँगली जैसे उभार) अवशोषण बढ़ाते हैं।','Villi (finger-like folds) on the small intestine wall increase absorption.']),
+   Q(['प्रकाश संश्लेषण में कौन सी गैस निकलती है?','Which gas is released in photosynthesis?'],[['ऑक्सीजन','कार्बन डाइऑक्साइड','नाइट्रोजन','हाइड्रोजन'],['Oxygen','Carbon dioxide','Nitrogen','Hydrogen']],0,['पौधा CO₂ लेता है और ऑक्सीजन छोड़ता है।','The plant takes in CO₂ and releases oxygen.'])]},
+ 'maths-1':{v:'Class 10 Real Numbers Hindi',
+  notes:[
+   ['अंकगणित की आधारभूत प्रमेय: हर भाज्य संख्या को अभाज्य संख्याओं के गुणनफल के रूप में एक ही तरह से लिखा जा सकता है।','Fundamental Theorem of Arithmetic: every composite number can be written as a product of primes in exactly one way.'],
+   ['उदाहरण: 60 = 2 × 2 × 3 × 5 = 2² × 3 × 5।','Example: 60 = 2 × 2 × 3 × 5 = 2² × 3 × 5.'],
+   ['दो संख्याओं के लिए: HCF × LCM = दोनों संख्याओं का गुणनफल।','For two numbers: HCF × LCM = product of the two numbers.'],
+   ['√2, √3, √5 अपरिमेय संख्याएँ हैं; इन्हें p/q के रूप में नहीं लिखा जा सकता।','√2, √3, √5 are irrational; they cannot be written as p/q.']],
+  key:['HCF = सबसे छोटी घात वाले साझा अभाज्य; LCM = सबसे बड़ी घात वाले सभी अभाज्य।','HCF = common primes with smallest power; LCM = all primes with greatest power.'],
+  quiz:[
+   Q(['12 और 18 का HCF क्या है?','What is the HCF of 12 and 18?'],[['2','3','6','36'],['2','3','6','36']],2,['12 = 2²×3, 18 = 2×3²। साझा: 2×3 = 6।','12 = 2²×3, 18 = 2×3². Common: 2×3 = 6.']),
+   Q(['अगर HCF(a,b)=4 और a×b=96, तो LCM क्या होगा?','If HCF(a,b)=4 and a×b=96, what is the LCM?'],[['24','12','48','92'],['24','12','48','92']],0,['LCM = (a×b) ÷ HCF = 96 ÷ 4 = 24।','LCM = (a×b) ÷ HCF = 96 ÷ 4 = 24.']),
+   Q(['इनमें से कौन अपरिमेय संख्या है?','Which of these is irrational?'],[['√4','√9','√5','0.25'],['√4','√9','√5','0.25']],2,['√4=2 और √9=3 परिमेय हैं; √5 पूर्ण वर्ग नहीं है, इसलिए अपरिमेय है।','√4=2 and √9=3 are rational; 5 is not a perfect square, so √5 is irrational.']),
+   Q(['140 का अभाज्य गुणनखंड क्या है?','What is the prime factorisation of 140?'],[['2×70','2²×5×7','4×5×7','2×5×14'],['2×70','2²×5×7','4×5×7','2×5×14']],1,['140 = 2×2×5×7 = 2²×5×7। बाकी में 70, 4, 14 अभाज्य नहीं हैं।','140 = 2×2×5×7 = 2²×5×7. In others, 70, 4, 14 are not prime.'])]},
+ 'sst-2':{v:'Class 10 Nationalism in India Hindi',
+  notes:[
+   ['1915 में गांधीजी दक्षिण अफ्रीका से भारत लौटे और सत्याग्रह का तरीका लाए।','Gandhiji returned from South Africa in 1915 and brought the method of Satyagraha.'],
+   ['1917 में चंपारण (बिहार) में नील किसानों के लिए गांधीजी का पहला सत्याग्रह हुआ।','In 1917, Gandhiji\'s first satyagraha in India was at Champaran (Bihar) for indigo farmers.'],
+   ['13 अप्रैल 1919 को अमृतसर के जलियाँवाला बाग में जनरल डायर ने गोली चलवाई।','On 13 April 1919, General Dyer ordered firing at Jallianwala Bagh, Amritsar.'],
+   ['1920 में असहयोग आंदोलन शुरू हुआ; 1922 में चौरी-चौरा घटना के बाद वापस लिया गया।','The Non-Cooperation Movement began in 1920 and was withdrawn in 1922 after Chauri Chaura.'],
+   ['1930 में दांडी मार्च (नमक सत्याग्रह) से सविनय अवज्ञा आंदोलन शुरू हुआ।','In 1930 the Dandi March (Salt Satyagraha) started the Civil Disobedience Movement.']],
+  key:['चंपारण 1917 → खेड़ा 1918 → अहमदाबाद 1918 → असहयोग 1920 → दांडी 1930','Champaran 1917 → Kheda 1918 → Ahmedabad 1918 → Non-Cooperation 1920 → Dandi 1930'],
+  quiz:[
+   Q(['गांधीजी का भारत में पहला सत्याग्रह कहाँ हुआ?','Where was Gandhiji\'s first satyagraha in India?'],[['खेड़ा','चंपारण','दांडी','अहमदाबाद'],['Kheda','Champaran','Dandi','Ahmedabad']],1,['1917 में बिहार के चंपारण में नील किसानों के लिए।','In 1917 at Champaran, Bihar, for indigo farmers.']),
+   Q(['असहयोग आंदोलन किस घटना के बाद वापस लिया गया?','After which event was the Non-Cooperation Movement withdrawn?'],[['जलियाँवाला बाग','चौरी-चौरा','दांडी मार्च','साइमन कमीशन'],['Jallianwala Bagh','Chauri Chaura','Dandi March','Simon Commission']],1,['1922 में चौरी-चौरा में हिंसा हुई, इसलिए गांधीजी ने आंदोलन रोक दिया।','Violence at Chauri Chaura in 1922 made Gandhiji stop the movement.']),
+   Q(['दांडी मार्च किस वर्ष हुआ?','In which year was the Dandi March?'],[['1919','1920','1930','1942'],['1919','1920','1930','1942']],2,['12 मार्च 1930 को साबरमती से शुरू, नमक कानून तोड़ने के लिए।','Started on 12 March 1930 from Sabarmati to break the salt law.']),
+   Q(['जलियाँवाला बाग हत्याकांड कब हुआ?','When did the Jallianwala Bagh massacre happen?'],[['13 अप्रैल 1919','15 अगस्त 1947','26 जनवरी 1930','8 अगस्त 1942'],['13 April 1919','15 August 1947','26 January 1930','8 August 1942']],0,['बैसाखी के दिन, अमृतसर में।','On Baisakhi day, in Amritsar.'])]}
+};
+
+// Current affairs: sample static GK until real news entries are added.
+const CA={
+ bihar:{facts:[['बिहार की राजधानी पटना है (पुराना नाम पाटलिपुत्र)।','Patna is the capital of Bihar (old name Pataliputra).'],['बिहार दिवस 22 मार्च को मनाया जाता है; 1912 में बिहार बंगाल से अलग हुआ।','Bihar Diwas is on 22 March; Bihar separated from Bengal in 1912.'],['नालंदा महाविहार के खंडहर 2016 में UNESCO विश्व धरोहर बने।','Nalanda Mahavihara ruins became a UNESCO World Heritage Site in 2016.'],['बोधगया का महाबोधि मंदिर 2002 में UNESCO विश्व धरोहर बना।','Mahabodhi Temple, Bodh Gaya became a UNESCO World Heritage Site in 2002.'],['मधुबनी (मिथिला) चित्रकला बिहार के मिथिला क्षेत्र की प्रसिद्ध लोक कला है।','Madhubani (Mithila) painting is a famous folk art of the Mithila region of Bihar.']],
+  quiz:[Q(['बिहार दिवस कब मनाया जाता है?','When is Bihar Diwas celebrated?'],[['22 मार्च','15 अगस्त','26 जनवरी','2 अक्टूबर'],['22 March','15 August','26 January','2 October']],0,['1912 में इसी दिन बिहार बंगाल प्रेसिडेंसी से अलग हुआ था।','On this day in 1912, Bihar was separated from the Bengal Presidency.']),
+   Q(['महाबोधि मंदिर कहाँ है?','Where is the Mahabodhi Temple?'],[['राजगीर','वैशाली','बोधगया','पटना'],['Rajgir','Vaishali','Bodh Gaya','Patna']],2,['बोधगया (गया ज़िला) में, जहाँ बुद्ध को ज्ञान मिला।','In Bodh Gaya (Gaya district), where Buddha attained enlightenment.'])]},
+ india:{facts:[['भारत का संविधान 26 जनवरी 1950 को लागू हुआ।','The Constitution of India came into force on 26 January 1950.'],['चंद्रयान-3 ने 23 अगस्त 2023 को चाँद के दक्षिणी ध्रुव के पास लैंडिंग की; यह दिन राष्ट्रीय अंतरिक्ष दिवस है।','Chandrayaan-3 landed near the Moon\'s south pole on 23 August 2023; that day is National Space Day.'],['ISRO का मुख्यालय बेंगलुरु में है।','ISRO\'s headquarters is in Bengaluru.'],['भारत का राष्ट्रीय पशु बाघ है।','India\'s national animal is the tiger.']],
+  quiz:[Q(['भारत का संविधान कब लागू हुआ?','When did India\'s Constitution come into force?'],[['15 अगस्त 1947','26 नवंबर 1949','26 जनवरी 1950','2 अक्टूबर 1950'],['15 August 1947','26 November 1949','26 January 1950','2 October 1950']],2,['26 नवंबर 1949 को अपनाया गया, 26 जनवरी 1950 को लागू हुआ।','Adopted on 26 November 1949, came into force on 26 January 1950.'])]},
+ world:{facts:[['संयुक्त राष्ट्र (UN) 1945 में बना; मुख्यालय न्यूयॉर्क में है।','The United Nations (UN) was formed in 1945; HQ is in New York.'],['विश्व स्वास्थ्य संगठन (WHO) का मुख्यालय जिनेवा में है।','The World Health Organization (WHO) is headquartered in Geneva.'],['G20 शिखर सम्मेलन 2023 नई दिल्ली में हुआ था।','The 2023 G20 Summit was held in New Delhi.']],
+  quiz:[Q(['WHO का मुख्यालय कहाँ है?','Where is the WHO headquarters?'],[['न्यूयॉर्क','पेरिस','जिनेवा','लंदन'],['New York','Paris','Geneva','London']],2,['WHO स्विट्ज़रलैंड के जिनेवा शहर में है।','WHO is in Geneva, Switzerland.'])]}
+};
+
+const app=document.getElementById('app');
+const crumb=a=>'<div class="crumb">'+a.map(x=>x[1]?'<a href="#'+x[1]+'">'+x[0]+'</a>':x[0]).join(' › ')+'</div>';
+const subjOf=c=>BASE.map(s=>({...s,ch:c===10?C10[s.id]:null}));
+
+// Madhubani-style border strip
+function border(){const s=document.getElementById('bd');const W=s.clientWidth||800;let h='';for(let x=0;x<W+22;x+=22){h+='<circle cx="'+(x+11)+'" cy="11" r="6" fill="#c0261c"/><circle cx="'+(x+11)+'" cy="11" r="2.4" fill="#f4b400"/><path d="M'+x+' 0 L'+(x+11)+' 5 L'+(x+22)+' 0 M'+x+' 22 L'+(x+11)+' 17 L'+(x+22)+' 22" stroke="#1d1410" stroke-width="2" fill="none"/>'}s.innerHTML=h}
+const ro=new ResizeObserver(border);ro.observe(document.getElementById('bd'));
+
+function cover(c,i){const col=K[i%5];let p='';for(let k=0;k<6;k++)p+='<circle cx="'+(20+k*32)+'" cy="18" r="9" fill="#f4b400"/><circle cx="'+(20+k*32)+'" cy="18" r="3.5" fill="#1d1410"/>';
+ return '<a class="cover" href="#c'+c+'" style="background:'+col+'"><svg viewBox="0 0 180 240" preserveAspectRatio="xMidYMin slice" aria-hidden="true">'+p+'<path d="M0 34 H180" stroke="#1d1410" stroke-width="3"/><path d="M30 120 q30 -40 60 0 q30 40 60 0" stroke="#fff" stroke-opacity=".35" stroke-width="5" fill="none"/><ellipse cx="90" cy="120" rx="22" ry="12" fill="#fff" fill-opacity=".25"/></svg><b>'+c+'</b><span>'+t(UI.cls)+' '+c+'</span></a>'}
+
+function home(){app.innerHTML='<section class="band"><div class="wrap"><h1 class="lead">'+t(UI.lead)+'</h1><p class="sub">'+t(UI.sub)+'</p><div class="covers">'+[6,7,8,9,10].map(cover).join('')+'</div><p class="small" style="margin-top:14px">'+t(UI.sample)+'</p></div></section><section class="band cab"><div class="wrap"><div><h2>'+t(UI.caLead)+'</h2><p style="margin:4px 0 0">'+t(UI.caSub)+'</p></div><a class="btn" href="#current-affairs">'+t(UI.caBtn)+' →</a></div></section>'}
+
+function cls(c){const S=subjOf(c);app.innerHTML='<section class="band"><div class="wrap">'+crumb([[t(UI.home),'home'],[t(UI.cls)+' '+c]])+'<h1 class="lead">'+t(UI.cls)+' '+c+'</h1><p class="sub">'+S.length+' '+t(UI.subjects)+'</p><div class="grid">'+S.map((s,i)=>'<a class="tile" style="--c:'+K[i%5]+'" href="#c'+c+'-'+s.id+'"><h3>'+t(s.n)+'</h3><p>'+(s.ch?s.ch.length+' '+t(UI.chapters):t(UI.soon))+'</p></a>').join('')+'</div></div></section>'}
+
+function books(s,c){return '<div class="books"><a class="btn" href="'+NCERT+'">📘 '+t(UI.ncert)+'</a><a class="btn alt" href="'+BSEB+'">'+t(UI.bseb)+'</a></div>'}
+
+function subj(c,id){const s=subjOf(c).find(x=>x.id===id);if(!s)return home();
+ let body;if(s.ch){body='<ul class="chs">'+s.ch.map((ch,i)=>{const f=FULL[id+'-'+(i+1)];return '<li>'+(f?'<a href="#c'+c+'-'+id+'-'+(i+1)+'">':'<div>')+'<span class="n">'+(i+1)+'</span><span>'+t(ch)+'</span><span class="tag'+(f?'':' soon')+'">'+(f?t(UI.ready):t(UI.soon))+'</span>'+(f?'</a>':'</div>')+'</li>'}).join('')+'</ul>'}
+ else body='<p class="note">'+t(UI.soonTxt)+'</p>';
+ app.innerHTML='<section class="band"><div class="wrap">'+crumb([[t(UI.home),'home'],[t(UI.cls)+' '+c,'c'+c],[t(s.n)]])+'<h1 class="lead">'+t(s.n)+'</h1>'+books(s,c)+body+'</div></section>'}
+
+function quizBox(qs,el){let i=0,sc=0;
+ const draw=()=>{if(i>=qs.length){el.innerHTML='<h2>'+t(UI.score)+': '+sc+' / '+qs.length+'</h2><div class="bar"><div style="width:'+(sc/qs.length*100)+'%"></div></div><button class="btn" id="qa">'+t(UI.again)+'</button>';el.querySelector('#qa').onclick=()=>{i=0;sc=0;draw()};return}
+  const q=qs[i];el.innerHTML='<h2>'+t(UI.test)+'</h2><div class="bar"><div style="width:'+(i/qs.length*100)+'%"></div></div><div class="small">'+(i+1)+' / '+qs.length+'</div><div class="q">'+t(q.q)+'</div><div class="opts">'+t(q.o).map((o,k)=>'<button class="opt" data-i="'+k+'">'+'ABCD'[k]+'. '+o+'</button>').join('')+'</div><div id="ex"></div>';
+  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.i;el.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.i===q.a)x.classList.add('ok')});if(k===q.a)sc++;else b.classList.add('bad');
+   el.querySelector('#ex').innerHTML='<div class="exp"><b>'+(k===q.a?t(UI.right):t(UI.wrong)+' '+'ABCD'[q.a])+'</b><br>'+t(q.e)+'</div><div class="row"><span></span><button class="btn" id="qn">'+t(UI.next)+' →</button></div>';el.querySelector('#qn').onclick=()=>{i++;draw()}})};
+ draw()}
+
+function chap(c,id,n){const s=subjOf(c).find(x=>x.id===id);const f=FULL[id+'-'+n];if(!s||!f)return subj(c,id);const ch=s.ch[n-1];
+ const vid=f.yt?'<div class="vid" style="display:block"><iframe src="https://www.youtube-nocookie.com/embed/'+f.yt+'" allowfullscreen title="video"></iframe></div>':'<a class="vid" href="'+yt(f.v)+'"><i>▶</i><span><b>'+t(UI.video)+'</b><br><span class="small" style="color:#d8c9bf">'+f.v+'</span></span></a>';
+ app.innerHTML='<section class="band"><div class="wrap">'+crumb([[t(UI.home),'home'],[t(UI.cls)+' '+c,'c'+c],[t(s.n),'c'+c+'-'+id],[t(UI.chapters)+' '+n]])+'<h1 class="lead" style="max-width:22ch">'+n+'. '+t(ch)+'</h1><div class="two"><div><div class="box"><h2>'+t(UI.notes)+'</h2><ul>'+f.notes.map(x=>'<li>'+t(x)+'</li>').join('')+'</ul><div class="exp"><b>'+t(UI.remember)+':</b> '+t(f.key)+'</div></div>'+vid+books(s,c)+'</div><div class="box quiz" id="qz"></div></div></div></section>';
+ quizBox(f.quiz,document.getElementById('qz'))}
+
+let caTab='bihar';
+function ca(){const d=CA[caTab];app.innerHTML='<section class="band"><div class="wrap">'+crumb([[t(UI.home),'home'],[t(UI.ca)]])+'<h1 class="lead">'+t(UI.caLead)+'</h1><p class="sub">'+t(UI.caSub)+'</p><div class="tabs">'+['bihar','india','world'].map(k=>'<button data-t="'+k+'" aria-pressed="'+(k===caTab)+'">'+t(UI[k])+'</button>').join('')+'</div><div class="two"><div class="box"><h2>'+t(UI[caTab])+'</h2><ul class="facts">'+d.facts.map(x=>'<li>'+t(x)+'</li>').join('')+'</ul><p class="note">'+t(UI.caNote)+'</p></div><div class="box quiz" id="qz"></div></div></div></section>';
+ app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{caTab=b.dataset.t;ca()});quizBox(d.quiz,document.getElementById('qz'))}
+
+function route(){const h=location.hash.slice(1);let m;
+ if(h==='current-affairs')ca();
+ else if(m=h.match(/^c(\d+)-(\w+)-(\d+)$/))chap(+m[1],m[2],+m[3]);
+ else if(m=h.match(/^c(\d+)-(\w+)$/))subj(+m[1],m[2]);
+ else if((m=h.match(/^c(\d+)$/))&&+m[1]>=6&&+m[1]<=10)cls(+m[1]);
+ else home();
+ document.querySelectorAll('[data-k]').forEach(a=>a.textContent=t(UI[a.dataset.k]));
+ document.getElementById('foot').textContent=t(UI.foot);
+ document.documentElement.lang=L?'en':'hi';window.scrollTo(0,0)}
+
+function setL(v){L=v;try{localStorage.setItem('lang',v?'en':'hi')}catch(e){}document.getElementById('l-hi').setAttribute('aria-pressed',!v);document.getElementById('l-en').setAttribute('aria-pressed',!!v);route()}
+document.getElementById('l-hi').onclick=()=>setL(0);
+document.getElementById('l-en').onclick=()=>setL(1);
+addEventListener('hashchange',route);
+setL(L);
+}
+</script>
+</body></html>
