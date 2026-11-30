@@ -117,6 +117,7 @@ footer{color:var(--mut);font-size:14px;border-top:2px solid var(--line)}
 <script src="data/c9-hindib-1.js"></script>
 <script src="data/c9-hindib-2.js"></script>
 <script src="data/c9-englishb.js"></script>
+<script src="data/c9-sanskritb.js"></script>
 <script src="data/c9-hindi-1.js"></script>
 <script src="data/c9-hindi-2.js"></script>
 <script src="data/c9-english-1.js"></script>
@@ -271,7 +272,7 @@ const app=document.getElementById('app');
 const crumb=a=>'<div class="crumb">'+a.map(x=>x[1]?'<a href="#'+x[1]+'">'+x[0]+'</a>':x[0]).join(' › ')+'</div>';
 const LISTS=Object.assign({10:C10},window.LIST||{});
 // Only books used in Bihar government schools are shown. HIDE lists subjects whose book is not prescribed there (data kept, just not shown).
-const HIDE={10:['sst','hindi','english','sanskrit'],9:['sst','hindi','english']};
+const HIDE={10:['sst','hindi','english','sanskrit'],9:['sst','hindi','english','sanskrit']};
 const RN={sstb:['सामाजिक विज्ञान','Social Science'],hindib:['हिंदी','Hindi'],englishb:['अंग्रेज़ी','English'],sanskritb:['संस्कृत','Sanskrit']};
 const subjOf=c=>BASE.filter(s=>!(HIDE[c]||[]).includes(s.id)).map(s=>({...s,n:(HIDE[c]&&RN[s.id])||s.n,ch:(LISTS[c]&&LISTS[c][s.id])||null})).filter(s=>!s.opt||s.ch);
 
@@ -324,7 +325,7 @@ const NB={10:{
  english:[['fepr1','fepr1',5,['Poorvi','Poorvi'],1,16]],
  sanskrit:[['fsde1','fsde1',16,['दीपकम्','Deepakam'],1,16]]}};
 // Book names shown on subject cards and pages. NCERT names come from NB; BSEB-only books are listed here.
-const BN={9:{englishb:[['Panorama Part I','Panorama Part I'],['Panorama English Reader Part I','Panorama English Reader Part I']],hindib:[['गोधूलि भाग-1','Godhuli Part 1'],['वर्णिका भाग-1','Varnika Part 1']],sstb:[['इतिहास की दुनिया भाग-1','Itihas ki Duniya Part 1'],['भारत: भूमि एवं लोग','Bharat: Bhumi evam Log'],['लोकतांत्रिक राजनीति भाग-1','Loktantrik Rajniti Part 1'],['हमारी अर्थव्यवस्था भाग-1','Hamari Arthvyavastha Part 1']]},10:{sstb:[['इतिहास की दुनिया भाग-2','Itihas ki Duniya Part 2'],['भारत: संसाधन एवं उपयोग','Bharat: Sansadhan evam Upyog'],['आपदा प्रबंधन','Aapda Prabandhan'],['लोकतांत्रिक राजनीति भाग-2','Loktantrik Rajniti Part 2'],['हमारी अर्थव्यवस्था भाग-2','Hamari Arthvyavastha Part 2']],hindib:[['गोधूलि भाग-2','Godhuli Part 2'],['वर्णिका भाग-2','Varnika Part 2']],englishb:[['Panorama Part II','Panorama Part II']],sanskritb:[['पीयूषम् द्वितीयो भागः','Piyusham Part 2']]}};
+const BN={9:{sanskritb:[['पीयूषम् प्रथमो भागः','Piyusham Part 1']],englishb:[['Panorama Part I','Panorama Part I'],['Panorama English Reader Part I','Panorama English Reader Part I']],hindib:[['गोधूलि भाग-1','Godhuli Part 1'],['वर्णिका भाग-1','Varnika Part 1']],sstb:[['इतिहास की दुनिया भाग-1','Itihas ki Duniya Part 1'],['भारत: भूमि एवं लोग','Bharat: Bhumi evam Log'],['लोकतांत्रिक राजनीति भाग-1','Loktantrik Rajniti Part 1'],['हमारी अर्थव्यवस्था भाग-1','Hamari Arthvyavastha Part 1']]},10:{sstb:[['इतिहास की दुनिया भाग-2','Itihas ki Duniya Part 2'],['भारत: संसाधन एवं उपयोग','Bharat: Sansadhan evam Upyog'],['आपदा प्रबंधन','Aapda Prabandhan'],['लोकतांत्रिक राजनीति भाग-2','Loktantrik Rajniti Part 2'],['हमारी अर्थव्यवस्था भाग-2','Hamari Arthvyavastha Part 2']],hindib:[['गोधूलि भाग-2','Godhuli Part 2'],['वर्णिका भाग-2','Varnika Part 2']],englishb:[['Panorama Part II','Panorama Part II']],sanskritb:[['पीयूषम् द्वितीयो भागः','Piyusham Part 2']]}};
 // Small line under the book name: when the book/pattern came in. Only filled where known.
 const RAT=['NCERT पाठ्यक्रम संशोधन (कटौती): सत्र 2023-24 से','NCERT syllabus rationalised: from session 2023-24'];
 const B68=['NCERT नई किताब (NCF-2023) · बिहार सरकारी स्कूल में सत्र 2025-26 से लागू','NCERT new book (NCF-2023) · in Bihar govt schools from session 2025-26'];
