@@ -322,7 +322,7 @@ function books(s,c,n){const a=u=>'<a class="btn" target="_blank" rel="noopener" 
  return '<div class="books">'+h+'<a class="btn alt" target="_blank" rel="noopener" href="'+BSEB+'">'+t(UI.bseb)+'</a></div>'}
 
 function subj(c,id){const s=subjOf(c).find(x=>x.id===id);if(!s)return home();
- let body;if(s.ch){body='<ul class="chs">'+s.ch.map((ch,i)=>{const f=FULL[c+'-'+id+'-'+(i+1)];return '<li>'+(f?'<a href="#c'+c+'-'+id+'-'+(i+1)+'">':'<div>')+'<span class="n">'+(i+1)+'</span><span>'+t(ch)+'</span><span class="tag'+(f?'':' soon')+'">'+(f?t(UI.ready):t(UI.soon))+'</span>'+(f?'</a>':'</div>')+'</li>'}).join('')+'</ul>'}
+ let body;if(s.ch){body='<ul class="chs">'+s.ch.map((ch,i)=>{const f=FULL[c+'-'+id+'-'+(i+1)];return '<li>'+(f?'<a href="#c'+c+'-'+id+'-'+(i+1)+'">':'<div>')+'<span class="n">'+(i+1)+'</span><span>'+t(ch)+'</span><span class="tag'+(f?'':' soon')+'">'+(f?t(UI.ready):t(UI.soon))+'</span>'+(f?'</a>':'</div>')+'</li>'}).join('')+(id==='maths'&&(NB[c]||{}).maths?NB[c].maths.map(b=>'<li><a href="https://ncert.nic.in/textbook/pdf/'+b[L?1:0]+'an.pdf" target="_blank" rel="noopener"><span class="n">🔑</span><span><b>'+t(['उत्तर कुंजी (Answer Key)','Answer Key'])+'</b>'+(NB[c].maths.length>1?' – '+t(b[3]):'')+'</span><span class="tag">'+t(['NCERT PDF ↗','NCERT PDF ↗'])+'</span></a></li>').join(''):'')+'</ul>'}
  else body='<p class="note">'+t(UI.soonTxt)+'</p>';
  if(s.ch&&['hindi','english','sanskrit','hindib','englishb','sanskritb','sstb'].includes(id))body='<p class="note">'+t(UI.langNote)+'</p>'+body;
  app.innerHTML='<section class="band"><div class="wrap">'+crumb([[t(UI.home),'home'],[t(UI.cls)+' '+c,'c'+c],[t(s.n)]])+'<h1 class="lead">'+t(s.n)+'</h1>'+books(s,c)+body+'</div></section>'}
