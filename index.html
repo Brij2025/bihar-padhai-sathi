@@ -132,6 +132,8 @@ footer{color:var(--mut);font-size:14px;border-top:2px solid var(--line)}
 <script src="data/c10-maths.js"></script>
 <script src="data/c10-maths-plus.js"></script>
 <script src="data/c10-maths-terms.js"></script>
+<script src="data/sol-view.js"></script>
+<script src="data/sol-10-maths-1.js"></script>
 <script src="data/c10-sst.js"></script>
 <script src="data/c10-sst-plus.js"></script>
 <script src="data/c10-sst-terms.js"></script>
@@ -338,7 +340,7 @@ function quizBox(qs,el){qs=qs.map(mix);let i=0,sc=0;
 
 function chap(c,id,n){const s=subjOf(c).find(x=>x.id===id);const f=FULL[c+'-'+id+'-'+n];if(!s||!f)return subj(c,id);const ch=s.ch[n-1];const vq=f.v||('Class '+c+' '+ch[1].replace(/^[^:]+: /,'')+' Hindi');
  const vid=f.yt?'<div class="vid" style="display:block"><iframe src="https://www.youtube-nocookie.com/embed/'+f.yt+'" allowfullscreen title="video"></iframe></div>':'<a class="vid" href="'+yt(vq)+'"><i>▶</i><span><b>'+t(UI.video)+'</b><br><span class="small" style="color:#d8c9bf">'+vq+'</span></span></a>';
- app.innerHTML='<section class="band"><div class="wrap">'+crumb([[t(UI.home),'home'],[t(UI.cls)+' '+c,'c'+c],[t(s.n),'c'+c+'-'+id],[t(UI.chapters)+' '+n]])+'<h1 class="lead" style="max-width:22ch">'+n+'. '+t(ch)+'</h1><div class="two"><div><div class="box"><h2>'+t(UI.notes)+'</h2><ul>'+f.notes.map(x=>'<li>'+t(x)+'</li>').join('')+'</ul>'+(f.ex?'<h2 style="margin-top:16px">'+t(UI.examples)+'</h2><ul class="exl">'+f.ex.map(x=>'<li>'+t(x)+'</li>').join('')+'</ul>':'')+(f.terms?'<h2 style="margin-top:16px">'+t(UI.terms)+'</h2><ul class="terms">'+f.terms.map(x=>{const v=t(x),i=v.indexOf(':');return '<li>'+(i>0?'<b>'+v.slice(0,i)+'</b>'+v.slice(i):v)+'</li>'}).join('')+'</ul>':'')+'<div class="exp"><b>'+t(UI.remember)+':</b> '+t(f.key)+'</div></div>'+vid+books(s,c,n)+'</div><div class="box quiz" id="qz"></div></div></div></section>';
+ app.innerHTML='<section class="band"><div class="wrap">'+crumb([[t(UI.home),'home'],[t(UI.cls)+' '+c,'c'+c],[t(s.n),'c'+c+'-'+id],[t(UI.chapters)+' '+n]])+'<h1 class="lead" style="max-width:22ch">'+n+'. '+t(ch)+'</h1><div class="two"><div><div class="box"><h2>'+t(UI.notes)+'</h2><ul>'+f.notes.map(x=>'<li>'+t(x)+'</li>').join('')+'</ul>'+(f.ex?'<h2 style="margin-top:16px">'+t(UI.examples)+'</h2><ul class="exl">'+f.ex.map(x=>'<li>'+t(x)+'</li>').join('')+'</ul>':'')+(f.terms?'<h2 style="margin-top:16px">'+t(UI.terms)+'</h2><ul class="terms">'+f.terms.map(x=>{const v=t(x),i=v.indexOf(':');return '<li>'+(i>0?'<b>'+v.slice(0,i)+'</b>'+v.slice(i):v)+'</li>'}).join('')+'</ul>':'')+'<div class="exp"><b>'+t(UI.remember)+':</b> '+t(f.key)+'</div></div>'+vid+books(s,c,n)+(window.SOL&&SOL[c+'-'+id+'-'+n]?'<div class="books"><a class="btn" style="background:var(--grn)" href="#c'+c+'-'+id+'-'+n+'-sol">✍️ '+t(['NCERT प्रश्नावली के हल (स्टेप बाय स्टेप)','NCERT Exercise Solutions (step by step)'])+'</a></div>':'')+'</div><div class="box quiz" id="qz"></div></div></div></section>';
  quizBox(f.quiz,document.getElementById('qz'))}
 
 let caTab='bihar';
@@ -348,6 +350,7 @@ function ca(){const d=CA[caTab];app.innerHTML='<section class="band"><div class=
 function route(){const h=location.hash.slice(1);let m;
  if(h==='current-affairs')ca();
  else if(h==='gk'||h.startsWith('gk-'))window.GKVIEW(h,{t,quizBox,crumb,app,UI});
+ else if((m=h.match(/^c(\d+)-(\w+)-(\d+)-sol$/))&&window.SOLVIEW)window.SOLVIEW(+m[1],m[2],+m[3],{t,crumb,app,UI,s:subjOf(+m[1]).find(x=>x.id===m[2])});
  else if(m=h.match(/^c(\d+)-(\w+)-(\d+)$/))chap(+m[1],m[2],+m[3]);
  else if(m=h.match(/^c(\d+)-(\w+)$/))subj(+m[1],m[2]);
  else if((m=h.match(/^c(\d+)$/))&&+m[1]>=6&&+m[1]<=10)cls(+m[1]);
